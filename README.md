@@ -28,7 +28,7 @@ Output: `build/web/`.
 **Notes:**
 
 - Game catalog JSON no longer uses Freezed (Dart 3.13 + web compiler fix).
-- SQLite on web uses Drift WASM (`sqlite3.wasm` + `drift_worker.js` in `web/`). If profiles fail to load in the browser, copy WASM assets per [Drift web docs](https://drift.simonbinder.eu/web/) into `web/` and rebuild.
+- SQLite on web requires `web/sqlite3.wasm` and `web/drift_worker.js` (committed in repo). Regenerate worker after drift upgrade: `dart compile js -O2 -o web/drift_worker.js tool/compile_drift_worker.dart`
 
 Default parent PIN: `1234` (change in parent dashboard).
 
