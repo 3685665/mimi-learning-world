@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -13,6 +14,9 @@ CATALOG = ROOT / "assets" / "data" / "game_catalog.json"
 OUT_VISUALS = ROOT / "assets" / "data" / "mimi_visuals.json"
 CAT_DIR = ROOT / "assets" / "mimi" / "categories"
 GAME_DIR = ROOT / "assets" / "mimi" / "games"
+PRODUCT_DIR = ROOT / "assets" / "mimi" / "products"
+
+GAMEPLAY_ITEM_COUNT = 6
 
 PROJECTS = {
     "animals": DESKTOP / "mimi-kids-animals-world",
@@ -44,7 +48,27 @@ CATEGORY_SOURCES = {
     "shopping": PROJECTS["supermarket"] / "assets/supermarket/images/categories/bakery.webp",
 }
 
-# Per-game overrides (relative to a project root key).
+# Source product aisles (15 items each) from sibling Mimi games.
+CATEGORY_PRODUCT_SOURCES: dict[str, list[tuple[str, str]]] = {
+    "animals": [("animals", "assets/animals/images/products/pets")],
+    "food": [("supermarket", "assets/supermarket/images/products/fruits")],
+    "daily_routines": [("daily", "assets/daily/images/products/wash_care")],
+    "clothes": [("clothes", "assets/clothes/images/products/tops")],
+    "colors_shapes": [
+        ("myworld", "assets/images/items"),  # filtered below
+    ],
+    "vehicles": [("vehicles", "assets/vehicles/images/products/road")],
+    "emotions": [("people", "assets/people_feelings/images/products/feelings")],
+    "home": [("home", "assets/home/images/products/living_room")],
+    "social_skills": [("people", "assets/people_feelings/images/products/social_verbs")],
+    "alphabet": [("myworld", "assets/images/items")],
+    "numbers": [("myworld", "assets/images/items")],
+    "body": [("people", "assets/people_feelings/images/products/body")],
+    "weather": [("myworld", "assets/images/items")],
+    "professions": [("people", "assets/people_feelings/images/products/jobs")],
+    "shopping": [("supermarket", "assets/supermarket/images/products/bakery")],
+}
+
 GAME_OVERRIDES: dict[str, tuple[str, str]] = {
     "match_animals": ("animals", "assets/animals/images/products/pets/cat.webp"),
     "animal_shadows": ("animals", "assets/animals/images/products/pets/dog.webp"),
@@ -150,6 +174,48 @@ def copy_asset(src: Path, dest: Path) -> str:
     return f"assets/{dest.relative_to(ROOT / 'assets').as_posix()}"
 
 
+def _filter_myworld_items(category_id: str, files: list[Path]) -> list[Path]:
+    if category_id == "colors_shapes":
+        colors = sorted(f for f in files if f.name.startswith("color"))
+        shapes = sorted(f for f in files if f.name.startswith("shape"))
+        merged = colors[:8] + shapes[:7]
+        return merged[:15]
+    if category_id == "alphabet":
+        letters = [f for f in files if re.match(r"letter[A-Z]\.webp$", f.name)]
+        return sorted(letters, key=lambda p: p.name)[:15]
+    if category_id == "numbers":
+        nums = [f for f in files if re.match(r"number\d+\.webp$", f.name)]
+
+        def num_key(p: Path) -> int:
+            m = re.search(r"number(\d+)", p.name)
+            return int(m.group(1)) if m else 0
+
+        return sorted(nums, key=num_key)[:15]
+    if category_id == "weather":
+        picked: list[Path] = []
+        for prefix in ("weather", "season", "time"):
+            picked.extend(sorted(f for f in files if f.name.startswith(prefix)))
+        return picked[:15]
+    return sorted(files)[:15]
+
+
+def collect_category_products(category_id: str) -> list[Path]:
+    specs = CATEGORY_PRODUCT_SOURCES.get(category_id, [])
+    collected: list[Path] = []
+    for pkey, rel in specs:
+        folder = resolve_path(pkey, rel)
+        if not folder.is_dir():
+            continue
+        files = list(folder.glob("*.webp"))
+        if category_id in ("colors_shapes", "alphabet", "numbers", "weather") and rel.endswith("items"):
+            collected.extend(_filter_myworld_items(category_id, files))
+        else:
+            collected.extend(sorted(files))
+        if len(collected) >= 15:
+            break
+    return collected[:15]
+
+
 def pick_fallback(category_id: str, index: int) -> Path:
     pool = CATEGORY_POOLS.get(category_id, [])
     if pool:
@@ -160,39 +226,79 @@ def pick_fallback(category_id: str, index: int) -> Path:
 
 def main() -> None:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    visuals = {"categories": {}, "games": {}}
+    visuals: dict = {
+        "categories": {},
+        "games": {},
+        "categoryProducts": {},
+        "gameItems": {},
+    }
     missing: list[str] = []
 
     CAT_DIR.mkdir(parents=True, exist_ok=True)
+
+    category_product_assets: dict[str, list[str]] = {}
 
     for cat in catalog["categories"]:
         cid = cat["id"]
         src = CATEGORY_SOURCES.get(cid)
         if src and src.is_file():
-            asset = copy_asset(src, CAT_DIR / f"{cid}.webp")
-            visuals["categories"][cid] = asset
+            visuals["categories"][cid] = copy_asset(src, CAT_DIR / f"{cid}.webp")
         else:
             missing.append(f"category:{cid}:{src}")
 
-    per_cat_index: dict[str, int] = {}
+        product_entries = []
+        product_paths: list[str] = []
+        for src_file in collect_category_products(cid):
+            pid = src_file.stem
+            try:
+                asset = copy_asset(src_file, PRODUCT_DIR / cid / f"{pid}.webp")
+                product_entries.append({"id": pid, "asset": asset})
+                product_paths.append(asset)
+            except FileNotFoundError as exc:
+                missing.append(f"product:{cid}:{pid}:{exc}")
+        visuals["categoryProducts"][cid] = product_entries
+        category_product_assets[cid] = product_paths
+
+    thumb_index: dict[str, int] = {}
+    game_slot: dict[str, int] = {}
     for game in sorted(catalog["games"], key=lambda g: g["sortOrder"]):
         gid = game["id"]
         cid = game["categoryId"]
+        slot = game_slot.get(cid, 0)
+        game_slot[cid] = slot + 1
         try:
             if gid in GAME_OVERRIDES:
                 pkey, rel = GAME_OVERRIDES[gid]
                 src = resolve_path(pkey, rel)
             else:
-                i = per_cat_index.get(cid, 0)
-                per_cat_index[cid] = i + 1
+                i = thumb_index.get(cid, 0)
+                thumb_index[cid] = i + 1
                 src = pick_fallback(cid, i)
-            dest = GAME_DIR / cid / f"{gid}.webp"
-            visuals["games"][gid] = copy_asset(src, dest)
+            visuals["games"][gid] = copy_asset(src, GAME_DIR / cid / f"{gid}.webp")
         except (FileNotFoundError, KeyError) as exc:
             missing.append(f"game:{gid}:{exc}")
 
+        pool = category_product_assets.get(cid) or []
+        if pool:
+            start = (slot * GAMEPLAY_ITEM_COUNT) % len(pool)
+            items = [pool[(start + i) % len(pool)] for i in range(GAMEPLAY_ITEM_COUNT)]
+            visuals["gameItems"][gid] = items
+        elif gid in GAME_OVERRIDES:
+            pkey, rel = GAME_OVERRIDES[gid]
+            try:
+                asset = copy_asset(resolve_path(pkey, rel), PRODUCT_DIR / cid / f"{gid}_0.webp")
+                visuals["gameItems"][gid] = [asset] * GAMEPLAY_ITEM_COUNT
+            except FileNotFoundError as exc:
+                missing.append(f"gameItems:{gid}:{exc}")
+
     OUT_VISUALS.write_text(json.dumps(visuals, indent=2), encoding="utf-8")
-    print(f"Categories: {len(visuals['categories'])}, games: {len(visuals['games'])}")
+    product_count = sum(len(v) for v in visuals["categoryProducts"].values())
+    print(
+        f"Categories: {len(visuals['categories'])}, "
+        f"games: {len(visuals['games'])}, "
+        f"category products: {product_count}, "
+        f"game item sets: {len(visuals['gameItems'])}"
+    )
     if missing:
         print("MISSING:")
         for line in missing:

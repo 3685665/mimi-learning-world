@@ -31,4 +31,15 @@ class MimiVisualsRepository {
     return doc.gameImage(gameId) ??
         CatalogAssets.gameImage(categoryId: categoryId, gameId: gameId);
   }
+
+  List<String> gameplayItems(
+    MimiVisualsDocument doc, {
+    required String categoryId,
+    required String gameId,
+  }) {
+    final items = doc.itemsForGame(gameId);
+    if (items.isNotEmpty) return items;
+    final hero = gameAsset(doc, categoryId: categoryId, gameId: gameId);
+    return List.filled(6, hero);
+  }
 }

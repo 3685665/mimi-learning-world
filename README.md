@@ -40,7 +40,14 @@ Default UI language: **English** (`tr` still supported via device locale).
 python tool/sync_mimi_visuals.py
 ```
 
-Copies WebP art from sibling projects on your Desktop (`mimi-kids-home`, `mimi-kids-clothes`, `mimi-kids-animals-world`, `mimi-kids-supermarket`, `mimi-kids-vehicles`, `mimi-kids-daily-routine`, `mimi-kids-people-feelings`, `MyWorld`) into `assets/mimi/`. Manifest: `assets/data/mimi_visuals.json`.
+Copies WebP art from sibling projects on your Desktop (`mimi-kids-home`, `mimi-kids-clothes`, `mimi-kids-animals-world`, `mimi-kids-supermarket`, `mimi-kids-vehicles`, `mimi-kids-daily-routine`, `mimi-kids-people-feelings`, `MyWorld`) into `assets/mimi/`:
+
+- `categories/` — aisle icons
+- `products/<category>/` — 15 product images per category (from source game aisles)
+- `games/<category>/` — mini-game thumbnails
+- `gameItems` in manifest — 6 distinct product images per mini-game for tap choices
+
+Manifest: `assets/data/mimi_visuals.json`.
 
 ## Project layout
 

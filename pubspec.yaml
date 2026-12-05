@@ -45,6 +45,7 @@ flutter:
   assets:
     - assets/data/
     - assets/mimi/categories/
+    - assets/mimi/products/
     - assets/mimi/games/
     - assets/mimi/characters/
     - assets/images/ui/

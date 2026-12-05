@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/mimi_colors.dart';
 import '../../../core/assets/catalog_assets.dart';
 import '../../../core/l10n/catalog_copy.dart';
+import '../../../core/l10n/product_copy.dart';
 import '../../../data/repositories/mimi_visuals_repository.dart';
 import '../../../shared/models/difficulty_level.dart';
 import '../../../shared/widgets/catalog_image.dart';
@@ -58,6 +59,13 @@ class _GenericMiniGameScreenState extends ConsumerState<GenericMiniGameScreen> {
             categoryId: definition.categoryId,
             gameId: definition.id,
           );
+    final itemPaths = visuals != null
+        ? visualsRepo.gameplayItems(
+            visuals,
+            categoryId: definition.categoryId,
+            gameId: definition.id,
+          )
+        : List.filled(6, heroPath);
     final options = widget.config.difficulty.optionCount;
 
     return Column(
@@ -72,33 +80,56 @@ class _GenericMiniGameScreenState extends ConsumerState<GenericMiniGameScreen> {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 160,
+          height: 140,
           child: CatalogImage(
             assetPath: heroPath,
             emojiFallback: '🎮',
             borderRadius: BorderRadius.circular(20),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Expanded(
           child: GridView.builder(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 1,
+              childAspectRatio: 0.9,
             ),
             itemCount: options,
             itemBuilder: (context, index) {
+              final path = itemPaths[index % itemPaths.length];
+              final productId = path.split('/').last.split('.').first;
               return Material(
                 clipBehavior: Clip.antiAlias,
                 borderRadius: BorderRadius.circular(16),
                 child: InkWell(
                   onTap: () => _onChoice(index == 0),
-                  child: CatalogImage(
-                    assetPath: heroPath,
-                    emojiFallback: '⭐',
-                    borderRadius: BorderRadius.circular(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: CatalogImage(
+                          assetPath: path,
+                          emojiFallback: '⭐',
+                          borderRadius: BorderRadius.zero,
+                        ),
+                      ),
+                      Container(
+                        color: MimiColors.surface,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 6,
+                        ),
+                        child: Text(
+                          ProductCopy.name(context, productId),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );
@@ -106,10 +137,7 @@ class _GenericMiniGameScreenState extends ConsumerState<GenericMiniGameScreen> {
           ),
         ),
         if (_feedback == GameFeedbackKind.tryAgain)
-          const Text(
-            'Let\'s try again',
-            textAlign: TextAlign.center,
-          ),
+          const Text("Let's try again", textAlign: TextAlign.center),
         if (_feedback == GameFeedbackKind.correct)
           Text(
             'Nice!',
