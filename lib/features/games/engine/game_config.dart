@@ -1,50 +1,72 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
 import '../../../shared/models/difficulty_level.dart';
 import 'game_mechanic.dart';
 
-part 'game_config.freezed.dart';
 part 'game_config.g.dart';
 
-@freezed
-abstract class GameCatalogDocument with _$GameCatalogDocument {
-  const factory GameCatalogDocument({
-    required int version,
-    required List<CategoryDefinition> categories,
-    required List<GameDefinition> games,
-  }) = _GameCatalogDocument;
+@JsonSerializable(explicitToJson: true)
+class GameCatalogDocument {
+  const GameCatalogDocument({
+    required this.version,
+    required this.categories,
+    required this.games,
+  });
+
+  final int version;
+  final List<CategoryDefinition> categories;
+  final List<GameDefinition> games;
 
   factory GameCatalogDocument.fromJson(Map<String, dynamic> json) =>
       _$GameCatalogDocumentFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GameCatalogDocumentToJson(this);
 }
 
-@freezed
-abstract class CategoryDefinition with _$CategoryDefinition {
-  const factory CategoryDefinition({
-    required String id,
-    required String titleKey,
-    required String themeColor,
-    required int sortOrder,
-  }) = _CategoryDefinition;
+@JsonSerializable()
+class CategoryDefinition {
+  const CategoryDefinition({
+    required this.id,
+    required this.titleKey,
+    required this.themeColor,
+    required this.sortOrder,
+  });
+
+  final String id;
+  final String titleKey;
+  final String themeColor;
+  final int sortOrder;
 
   factory CategoryDefinition.fromJson(Map<String, dynamic> json) =>
       _$CategoryDefinitionFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CategoryDefinitionToJson(this);
 }
 
-@freezed
-abstract class GameDefinition with _$GameDefinition {
-  const factory GameDefinition({
-    required String id,
-    required String categoryId,
-    required String titleKey,
-    required String descriptionKey,
-    required String mechanic,
-    required int sortOrder,
-    @Default(true) bool offlineAvailable,
-  }) = _GameDefinition;
+@JsonSerializable()
+class GameDefinition {
+  const GameDefinition({
+    required this.id,
+    required this.categoryId,
+    required this.titleKey,
+    required this.descriptionKey,
+    required this.mechanic,
+    required this.sortOrder,
+    this.offlineAvailable = true,
+  });
+
+  final String id;
+  final String categoryId;
+  final String titleKey;
+  final String descriptionKey;
+  final String mechanic;
+  final int sortOrder;
+  final bool offlineAvailable;
 
   factory GameDefinition.fromJson(Map<String, dynamic> json) =>
       _$GameDefinitionFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GameDefinitionToJson(this);
 }
 
 extension GameDefinitionX on GameDefinition {
@@ -52,15 +74,22 @@ extension GameDefinitionX on GameDefinition {
       GameMechanicJson.fromWire(mechanic) ?? GameMechanic.tapSelection;
 }
 
-@freezed
-abstract class GameConfig with _$GameConfig {
-  const factory GameConfig({
-    required GameDefinition definition,
-    required DifficultyLevel difficulty,
-    required String localeCode,
-    @Default(true) bool soundEnabled,
-    @Default(true) bool voiceEnabled,
-    @Default(false) bool reducedMotion,
-    @Default(true) bool hintsEnabled,
-  }) = _GameConfig;
+class GameConfig {
+  const GameConfig({
+    required this.definition,
+    required this.difficulty,
+    required this.localeCode,
+    this.soundEnabled = true,
+    this.voiceEnabled = true,
+    this.reducedMotion = false,
+    this.hintsEnabled = true,
+  });
+
+  final GameDefinition definition;
+  final DifficultyLevel difficulty;
+  final String localeCode;
+  final bool soundEnabled;
+  final bool voiceEnabled;
+  final bool reducedMotion;
+  final bool hintsEnabled;
 }

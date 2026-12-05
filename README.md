@@ -12,10 +12,23 @@ See [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) for the full product and techni
 
 ```bash
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 flutter gen-l10n
 flutter run
 ```
+
+### Web build
+
+```bash
+flutter build web --no-wasm-dry-run
+```
+
+Output: `build/web/`.
+
+**Notes:**
+
+- Game catalog JSON no longer uses Freezed (Dart 3.13 + web compiler fix).
+- SQLite on web uses Drift WASM (`sqlite3.wasm` + `drift_worker.js` in `web/`). If profiles fail to load in the browser, copy WASM assets per [Drift web docs](https://drift.simonbinder.eu/web/) into `web/` and rebuild.
 
 Default parent PIN: `1234` (change in parent dashboard).
 

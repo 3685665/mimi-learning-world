@@ -6,8 +6,8 @@ part of 'game_config.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_GameCatalogDocument _$GameCatalogDocumentFromJson(Map<String, dynamic> json) =>
-    _GameCatalogDocument(
+GameCatalogDocument _$GameCatalogDocumentFromJson(Map<String, dynamic> json) =>
+    GameCatalogDocument(
       version: (json['version'] as num).toInt(),
       categories: (json['categories'] as List<dynamic>)
           .map((e) => CategoryDefinition.fromJson(e as Map<String, dynamic>))
@@ -18,22 +18,22 @@ _GameCatalogDocument _$GameCatalogDocumentFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$GameCatalogDocumentToJson(
-  _GameCatalogDocument instance,
+  GameCatalogDocument instance,
 ) => <String, dynamic>{
   'version': instance.version,
-  'categories': instance.categories,
-  'games': instance.games,
+  'categories': instance.categories.map((e) => e.toJson()).toList(),
+  'games': instance.games.map((e) => e.toJson()).toList(),
 };
 
-_CategoryDefinition _$CategoryDefinitionFromJson(Map<String, dynamic> json) =>
-    _CategoryDefinition(
+CategoryDefinition _$CategoryDefinitionFromJson(Map<String, dynamic> json) =>
+    CategoryDefinition(
       id: json['id'] as String,
       titleKey: json['titleKey'] as String,
       themeColor: json['themeColor'] as String,
       sortOrder: (json['sortOrder'] as num).toInt(),
     );
 
-Map<String, dynamic> _$CategoryDefinitionToJson(_CategoryDefinition instance) =>
+Map<String, dynamic> _$CategoryDefinitionToJson(CategoryDefinition instance) =>
     <String, dynamic>{
       'id': instance.id,
       'titleKey': instance.titleKey,
@@ -41,8 +41,8 @@ Map<String, dynamic> _$CategoryDefinitionToJson(_CategoryDefinition instance) =>
       'sortOrder': instance.sortOrder,
     };
 
-_GameDefinition _$GameDefinitionFromJson(Map<String, dynamic> json) =>
-    _GameDefinition(
+GameDefinition _$GameDefinitionFromJson(Map<String, dynamic> json) =>
+    GameDefinition(
       id: json['id'] as String,
       categoryId: json['categoryId'] as String,
       titleKey: json['titleKey'] as String,
@@ -52,7 +52,7 @@ _GameDefinition _$GameDefinitionFromJson(Map<String, dynamic> json) =>
       offlineAvailable: json['offlineAvailable'] as bool? ?? true,
     );
 
-Map<String, dynamic> _$GameDefinitionToJson(_GameDefinition instance) =>
+Map<String, dynamic> _$GameDefinitionToJson(GameDefinition instance) =>
     <String, dynamic>{
       'id': instance.id,
       'categoryId': instance.categoryId,
