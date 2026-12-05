@@ -9,7 +9,7 @@ class ChildProfiles extends Table {
 
   TextColumn get avatarId => text()();
 
-  TextColumn get languageCode => text().withDefault(const Constant('tr'))();
+  TextColumn get languageCode => text().withDefault(const Constant('en'))();
 
   TextColumn get ageRange => text().nullable()();
 

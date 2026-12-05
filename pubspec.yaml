@@ -44,7 +44,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - assets/mimi/categories/
+    - assets/mimi/games/
+    - assets/mimi/characters/
     - assets/images/ui/
-    - assets/images/categories/
-    - assets/images/characters/
     - assets/audio/feedback/

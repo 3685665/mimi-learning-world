@@ -32,6 +32,16 @@ Output: `build/web/`.
 
 Default parent PIN: `1234` (change in parent dashboard).
 
+Default UI language: **English** (`tr` still supported via device locale).
+
+### Art from other Mimi apps + MyWorld
+
+```bash
+python tool/sync_mimi_visuals.py
+```
+
+Copies WebP art from sibling projects on your Desktop (`mimi-kids-home`, `mimi-kids-clothes`, `mimi-kids-animals-world`, `mimi-kids-supermarket`, `mimi-kids-vehicles`, `mimi-kids-daily-routine`, `mimi-kids-people-feelings`, `MyWorld`) into `assets/mimi/`. Manifest: `assets/data/mimi_visuals.json`.
+
 ## Project layout
 
 Feature-first clean architecture under `lib/`:

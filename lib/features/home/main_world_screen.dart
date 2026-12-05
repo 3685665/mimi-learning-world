@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/theme/mimi_colors.dart';
-import '../../core/utils/humanize_id.dart';
+import '../../core/assets/catalog_assets.dart';
+import '../../core/l10n/catalog_copy.dart';
 import '../../data/repositories/game_catalog_repository.dart';
+import '../../data/repositories/mimi_visuals_repository.dart';
 import '../../features/parent_dashboard/parent_dashboard_screen.dart';
+import '../../shared/widgets/catalog_image.dart';
 import '../../shared/widgets/child_shell.dart';
 
 class MainWorldScreen extends ConsumerWidget {
@@ -14,28 +16,16 @@ class MainWorldScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final catalogAsync = ref.watch(gameCatalogProvider);
+    final visualsAsync = ref.watch(mimiVisualsProvider);
 
     return ChildShell(
-      title: 'Mimi Dünyası',
-      actions: [
-        IconButton(
-          tooltip: 'Ebeveyn',
-          icon: const Icon(Icons.lock_outline_rounded),
-          onPressed: () => ParentDashboardScreen.openGated(context),
-        ),
-        IconButton(
-          icon: const Icon(Icons.favorite_rounded),
-          onPressed: () => context.push('/favorites'),
-        ),
-        IconButton(
-          icon: const Icon(Icons.spa_rounded),
-          onPressed: () => context.push('/calm'),
-        ),
-      ],
+      title: 'Mimi World',
       body: catalogAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (doc) {
+          final visuals = visualsAsync.asData?.value;
+          final visualsRepo = ref.read(mimiVisualsRepositoryProvider);
           final categories = [...doc.categories]
             ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
           return GridView.builder(
@@ -44,35 +34,42 @@ class MainWorldScreen extends ConsumerWidget {
               crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 1.05,
+              childAspectRatio: 0.88,
             ),
             itemCount: categories.length,
             itemBuilder: (context, index) {
               final cat = categories[index];
+              final imagePath = visuals != null
+                  ? visualsRepo.categoryAsset(visuals, cat.id)
+                  : CatalogAssets.categoryImage(cat.id);
               return Material(
-                color: MimiColors.surface,
+                elevation: 0,
+                clipBehavior: Clip.antiAlias,
                 borderRadius: BorderRadius.circular(20),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
                   onTap: () => context.push('/category/${cat.id}'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.category_rounded,
-                          size: 40,
-                          color: MimiColors.secondary,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: CatalogImage(
+                          assetPath: imagePath,
+                          emojiFallback: '🎮',
+                          borderRadius: BorderRadius.zero,
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          humanizeId(cat.id),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(
+                          CatalogCopy.category(context, cat.id),
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style:
+                              Theme.of(context).textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                  ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               );

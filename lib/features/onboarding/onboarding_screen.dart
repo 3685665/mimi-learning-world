@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme/mimi_colors.dart';
+import '../../core/assets/catalog_assets.dart';
+import '../../shared/widgets/catalog_image.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -16,9 +18,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _index = 0;
 
   static const _pages = [
-    ('Sakin öğrenme', 'Zaman baskısı yok. Yanlış cevap ceza değil.'),
-    ('Seç ve keşfet', 'İstediğin oyunu tekrar tekrar oynayabilirsin.'),
-    ('Ebeveyn kontrolü', 'Ses ve hareket ayarları büyükler için.'),
+    ('Calm learning', 'No time pressure. Mistakes are okay.'),
+    ('Choose & explore', 'Play your favorite games again and again.'),
+    ('Grown-up settings', 'Sound and motion are controlled by parents.'),
   ];
 
   Future<void> _finish() async {
@@ -47,10 +49,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.favorite_rounded,
-                          size: 64,
-                          color: MimiColors.softPink,
+                        SizedBox(
+                          height: 120,
+                          width: 120,
+                          child: CatalogImage(
+                            assetPath: CatalogAssets.mimiIdle,
+                            emojiFallback: '🐰',
+                            borderRadius: BorderRadius.circular(60),
+                          ),
                         ),
                         const SizedBox(height: 24),
                         Text(
@@ -79,7 +85,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           curve: Curves.easeOut,
                         )
                     : _finish,
-                child: Text(_index < _pages.length - 1 ? 'İleri' : 'Başla'),
+                child: Text(_index < _pages.length - 1 ? 'Next' : 'Start'),
               ),
             ),
           ],

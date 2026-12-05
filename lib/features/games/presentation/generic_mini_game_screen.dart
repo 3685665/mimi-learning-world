@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/mimi_colors.dart';
-import '../../../core/utils/humanize_id.dart';
+import '../../../core/assets/catalog_assets.dart';
+import '../../../core/l10n/catalog_copy.dart';
+import '../../../data/repositories/mimi_visuals_repository.dart';
 import '../../../shared/models/difficulty_level.dart';
+import '../../../shared/widgets/catalog_image.dart';
 import '../engine/game_config.dart';
-import '../engine/game_mechanic.dart';
 import '../engine/game_state.dart';
 
-/// Scaffold play surface until per-game art and logic ship.
-/// Honors PRD: no punishment, neutral try-again, repeatable completion.
-class GenericMiniGameScreen extends StatefulWidget {
+class GenericMiniGameScreen extends ConsumerStatefulWidget {
   const GenericMiniGameScreen({
     super.key,
     required this.config,
@@ -20,17 +21,19 @@ class GenericMiniGameScreen extends StatefulWidget {
   final VoidCallback onCompleted;
 
   @override
-  State<GenericMiniGameScreen> createState() => _GenericMiniGameScreenState();
+  ConsumerState<GenericMiniGameScreen> createState() =>
+      _GenericMiniGameScreenState();
 }
 
-class _GenericMiniGameScreenState extends State<GenericMiniGameScreen> {
+class _GenericMiniGameScreenState extends ConsumerState<GenericMiniGameScreen> {
   GameFeedbackKind _feedback = GameFeedbackKind.neutral;
   int _step = 0;
   final int _stepsRequired = 2;
 
   void _onChoice(bool correct) {
     setState(() {
-      _feedback = correct ? GameFeedbackKind.correct : GameFeedbackKind.tryAgain;
+      _feedback =
+          correct ? GameFeedbackKind.correct : GameFeedbackKind.tryAgain;
       if (correct) {
         _step++;
         if (_step >= _stepsRequired) {
@@ -42,60 +45,60 @@ class _GenericMiniGameScreenState extends State<GenericMiniGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final title = humanizeId(widget.config.definition.id);
+    final definition = widget.config.definition;
+    final visuals = ref.watch(mimiVisualsProvider).asData?.value;
+    final visualsRepo = ref.read(mimiVisualsRepositoryProvider);
+    final heroPath = visuals != null
+        ? visualsRepo.gameAsset(
+            visuals,
+            categoryId: definition.categoryId,
+            gameId: definition.id,
+          )
+        : CatalogAssets.gameImage(
+            categoryId: definition.categoryId,
+            gameId: definition.id,
+          );
     final options = widget.config.difficulty.optionCount;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          title,
+          CatalogCopy.game(context, definition.id),
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 8),
-        Text(
-          widget.config.definition.mechanicEnum.wireName.replaceAll('_', ' '),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: MimiColors.text.withValues(alpha: 0.7),
-              ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 160,
+          child: CatalogImage(
+            assetPath: heroPath,
+            emojiFallback: '🎮',
+            borderRadius: BorderRadius.circular(20),
+          ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         Expanded(
           child: GridView.builder(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: options <= 2 ? 2 : 2,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
-              childAspectRatio: 1.1,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1,
             ),
             itemCount: options,
             itemBuilder: (context, index) {
               return Material(
-                color: MimiColors.surface,
-                borderRadius: BorderRadius.circular(20),
+                clipBehavior: Clip.antiAlias,
+                borderRadius: BorderRadius.circular(16),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
                   onTap: () => _onChoice(index == 0),
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: MimiColors.secondary.withValues(alpha: 0.4),
-                        width: 2,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.star_rounded,
-                      size: 48,
-                      color: MimiColors.softPurple.withValues(
-                        alpha: 0.5 + index * 0.1,
-                      ),
-                    ),
+                  child: CatalogImage(
+                    assetPath: heroPath,
+                    emojiFallback: '⭐',
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
               );
@@ -103,22 +106,19 @@ class _GenericMiniGameScreenState extends State<GenericMiniGameScreen> {
           ),
         ),
         if (_feedback == GameFeedbackKind.tryAgain)
-          Text(
-            'Bir daha deneyelim',
+          const Text(
+            'Let\'s try again',
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: MimiColors.text,
-                ),
           ),
         if (_feedback == GameFeedbackKind.correct)
           Text(
-            'Güzel!',
+            'Nice!',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: MimiColors.success,
                 ),
           ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
       ],
     );
   }

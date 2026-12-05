@@ -17,8 +17,18 @@ class MimiLearningWorldApp extends ConsumerWidget {
       title: 'Mimi Learning World',
       debugShowCheckedModeBanner: false,
       theme: MimiTheme.light(),
-      locale: const Locale('tr'),
+      locale: const Locale('en'),
       supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: (locale, supported) {
+        if (locale != null) {
+          for (final item in supported) {
+            if (item.languageCode == locale.languageCode) {
+              return item;
+            }
+          }
+        }
+        return const Locale('en');
+      },
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

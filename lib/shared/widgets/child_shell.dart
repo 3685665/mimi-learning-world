@@ -25,7 +25,7 @@ class ChildShell extends StatelessWidget {
         title: Text(title),
         leading: showHome
             ? IconButton(
-                tooltip: 'Ana dünya',
+                tooltip: 'Home',
                 icon: const Icon(Icons.home_rounded),
                 onPressed: () => context.go('/world'),
               )
@@ -33,18 +33,18 @@ class ChildShell extends StatelessWidget {
         actions: [
           ...?actions,
           IconButton(
-            tooltip: 'Duraklat',
+            tooltip: 'Pause',
             icon: const Icon(Icons.pause_circle_outline_rounded),
             onPressed: () {
               showDialog<void>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: const Text('Ara'),
-                  content: const Text('İstediğin zaman devam edebilirsin.'),
+                  title: const Text('Pause'),
+                  content: const Text('Take your time. Come back when you are ready.'),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx),
-                      child: const Text('Tamam'),
+                      child: const Text('OK'),
                     ),
                   ],
                 ),

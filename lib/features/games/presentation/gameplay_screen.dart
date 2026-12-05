@@ -79,7 +79,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> {
           final config = GameConfig(
             definition: definition,
             difficulty: difficulty,
-            localeCode: 'tr',
+            localeCode: 'en',
           );
           return Padding(
             padding: const EdgeInsets.all(16),

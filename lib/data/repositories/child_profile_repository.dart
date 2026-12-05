@@ -35,7 +35,7 @@ class ChildProfileRepository {
   Future<ChildProfile> create({
     required String displayName,
     String avatarId = 'mimi_default',
-    String languageCode = 'tr',
+    String languageCode = 'en',
     String? ageRange,
   }) async {
     final id = _uuid.v4();
