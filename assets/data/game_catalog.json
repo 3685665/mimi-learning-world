@@ -1,0 +1,772 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "animals",
+      "titleKey": "category_animals",
+      "themeColor": "#83C9BB",
+      "sortOrder": 0
+    },
+    {
+      "id": "food",
+      "titleKey": "category_food",
+      "themeColor": "#83C9BB",
+      "sortOrder": 1
+    },
+    {
+      "id": "daily_routines",
+      "titleKey": "category_daily_routines",
+      "themeColor": "#83C9BB",
+      "sortOrder": 2
+    },
+    {
+      "id": "clothes",
+      "titleKey": "category_clothes",
+      "themeColor": "#83C9BB",
+      "sortOrder": 3
+    },
+    {
+      "id": "colors_shapes",
+      "titleKey": "category_colors_shapes",
+      "themeColor": "#83C9BB",
+      "sortOrder": 4
+    },
+    {
+      "id": "vehicles",
+      "titleKey": "category_vehicles",
+      "themeColor": "#83C9BB",
+      "sortOrder": 5
+    },
+    {
+      "id": "emotions",
+      "titleKey": "category_emotions",
+      "themeColor": "#83C9BB",
+      "sortOrder": 6
+    },
+    {
+      "id": "home",
+      "titleKey": "category_home",
+      "themeColor": "#83C9BB",
+      "sortOrder": 7
+    },
+    {
+      "id": "social_skills",
+      "titleKey": "category_social_skills",
+      "themeColor": "#83C9BB",
+      "sortOrder": 8
+    },
+    {
+      "id": "alphabet",
+      "titleKey": "category_alphabet",
+      "themeColor": "#83C9BB",
+      "sortOrder": 9
+    },
+    {
+      "id": "numbers",
+      "titleKey": "category_numbers",
+      "themeColor": "#83C9BB",
+      "sortOrder": 10
+    },
+    {
+      "id": "body",
+      "titleKey": "category_body",
+      "themeColor": "#83C9BB",
+      "sortOrder": 11
+    },
+    {
+      "id": "weather",
+      "titleKey": "category_weather",
+      "themeColor": "#83C9BB",
+      "sortOrder": 12
+    },
+    {
+      "id": "professions",
+      "titleKey": "category_professions",
+      "themeColor": "#83C9BB",
+      "sortOrder": 13
+    },
+    {
+      "id": "shopping",
+      "titleKey": "category_shopping",
+      "themeColor": "#83C9BB",
+      "sortOrder": 14
+    }
+  ],
+  "games": [
+    {
+      "id": "match_animals",
+      "categoryId": "animals",
+      "titleKey": "game_match_animals",
+      "descriptionKey": "game_match_animals_desc",
+      "mechanic": "matching",
+      "sortOrder": 1,
+      "offlineAvailable": true
+    },
+    {
+      "id": "animal_shadows",
+      "categoryId": "animals",
+      "titleKey": "game_animal_shadows",
+      "descriptionKey": "game_animal_shadows_desc",
+      "mechanic": "shadow_matching",
+      "sortOrder": 2,
+      "offlineAvailable": true
+    },
+    {
+      "id": "animal_homes",
+      "categoryId": "animals",
+      "titleKey": "game_animal_homes",
+      "descriptionKey": "game_animal_homes_desc",
+      "mechanic": "matching",
+      "sortOrder": 3,
+      "offlineAvailable": true
+    },
+    {
+      "id": "animal_sounds",
+      "categoryId": "animals",
+      "titleKey": "game_animal_sounds",
+      "descriptionKey": "game_animal_sounds_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 4,
+      "offlineAvailable": true
+    },
+    {
+      "id": "animal_food",
+      "categoryId": "animals",
+      "titleKey": "game_animal_food",
+      "descriptionKey": "game_animal_food_desc",
+      "mechanic": "matching",
+      "sortOrder": 5,
+      "offlineAvailable": true
+    },
+    {
+      "id": "fruit_match",
+      "categoryId": "food",
+      "titleKey": "game_fruit_match",
+      "descriptionKey": "game_fruit_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 6,
+      "offlineAvailable": true
+    },
+    {
+      "id": "fruit_or_vegetable",
+      "categoryId": "food",
+      "titleKey": "game_fruit_or_vegetable",
+      "descriptionKey": "game_fruit_or_vegetable_desc",
+      "mechanic": "matching",
+      "sortOrder": 7,
+      "offlineAvailable": true
+    },
+    {
+      "id": "make_a_plate",
+      "categoryId": "food",
+      "titleKey": "game_make_a_plate",
+      "descriptionKey": "game_make_a_plate_desc",
+      "mechanic": "simulation",
+      "sortOrder": 8,
+      "offlineAvailable": true
+    },
+    {
+      "id": "grocery_shopping",
+      "categoryId": "food",
+      "titleKey": "game_grocery_shopping",
+      "descriptionKey": "game_grocery_shopping_desc",
+      "mechanic": "simulation",
+      "sortOrder": 9,
+      "offlineAvailable": true
+    },
+    {
+      "id": "food_by_color",
+      "categoryId": "food",
+      "titleKey": "game_food_by_color",
+      "descriptionKey": "game_food_by_color_desc",
+      "mechanic": "matching",
+      "sortOrder": 10,
+      "offlineAvailable": true
+    },
+    {
+      "id": "brush_teeth",
+      "categoryId": "daily_routines",
+      "titleKey": "game_brush_teeth",
+      "descriptionKey": "game_brush_teeth_desc",
+      "mechanic": "sequencing",
+      "sortOrder": 11,
+      "offlineAvailable": true
+    },
+    {
+      "id": "wash_hands",
+      "categoryId": "daily_routines",
+      "titleKey": "game_wash_hands",
+      "descriptionKey": "game_wash_hands_desc",
+      "mechanic": "sequencing",
+      "sortOrder": 12,
+      "offlineAvailable": true
+    },
+    {
+      "id": "morning_routine",
+      "categoryId": "daily_routines",
+      "titleKey": "game_morning_routine",
+      "descriptionKey": "game_morning_routine_desc",
+      "mechanic": "sequencing",
+      "sortOrder": 13,
+      "offlineAvailable": true
+    },
+    {
+      "id": "bedtime_routine",
+      "categoryId": "daily_routines",
+      "titleKey": "game_bedtime_routine",
+      "descriptionKey": "game_bedtime_routine_desc",
+      "mechanic": "sequencing",
+      "sortOrder": 14,
+      "offlineAvailable": true
+    },
+    {
+      "id": "toilet_routine",
+      "categoryId": "daily_routines",
+      "titleKey": "game_toilet_routine",
+      "descriptionKey": "game_toilet_routine_desc",
+      "mechanic": "sequencing",
+      "sortOrder": 15,
+      "offlineAvailable": true
+    },
+    {
+      "id": "dress_up",
+      "categoryId": "clothes",
+      "titleKey": "game_dress_up",
+      "descriptionKey": "game_dress_up_desc",
+      "mechanic": "simulation",
+      "sortOrder": 16,
+      "offlineAvailable": true
+    },
+    {
+      "id": "sock_match",
+      "categoryId": "clothes",
+      "titleKey": "game_sock_match",
+      "descriptionKey": "game_sock_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 17,
+      "offlineAvailable": true
+    },
+    {
+      "id": "weather_clothes",
+      "categoryId": "clothes",
+      "titleKey": "game_weather_clothes",
+      "descriptionKey": "game_weather_clothes_desc",
+      "mechanic": "matching",
+      "sortOrder": 18,
+      "offlineAvailable": true
+    },
+    {
+      "id": "sort_clothes",
+      "categoryId": "clothes",
+      "titleKey": "game_sort_clothes",
+      "descriptionKey": "game_sort_clothes_desc",
+      "mechanic": "sorting",
+      "sortOrder": 19,
+      "offlineAvailable": true
+    },
+    {
+      "id": "organize_wardrobe",
+      "categoryId": "clothes",
+      "titleKey": "game_organize_wardrobe",
+      "descriptionKey": "game_organize_wardrobe_desc",
+      "mechanic": "sorting",
+      "sortOrder": 20,
+      "offlineAvailable": true
+    },
+    {
+      "id": "color_match",
+      "categoryId": "colors_shapes",
+      "titleKey": "game_color_match",
+      "descriptionKey": "game_color_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 21,
+      "offlineAvailable": true
+    },
+    {
+      "id": "shape_puzzle",
+      "categoryId": "colors_shapes",
+      "titleKey": "game_shape_puzzle",
+      "descriptionKey": "game_shape_puzzle_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 22,
+      "offlineAvailable": true
+    },
+    {
+      "id": "find_the_color",
+      "categoryId": "colors_shapes",
+      "titleKey": "game_find_the_color",
+      "descriptionKey": "game_find_the_color_desc",
+      "mechanic": "sorting",
+      "sortOrder": 23,
+      "offlineAvailable": true
+    },
+    {
+      "id": "build_a_picture",
+      "categoryId": "colors_shapes",
+      "titleKey": "game_build_a_picture",
+      "descriptionKey": "game_build_a_picture_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 24,
+      "offlineAvailable": true
+    },
+    {
+      "id": "shape_sorting",
+      "categoryId": "colors_shapes",
+      "titleKey": "game_shape_sorting",
+      "descriptionKey": "game_shape_sorting_desc",
+      "mechanic": "sorting",
+      "sortOrder": 25,
+      "offlineAvailable": true
+    },
+    {
+      "id": "vehicle_match",
+      "categoryId": "vehicles",
+      "titleKey": "game_vehicle_match",
+      "descriptionKey": "game_vehicle_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 26,
+      "offlineAvailable": true
+    },
+    {
+      "id": "land_air_sea",
+      "categoryId": "vehicles",
+      "titleKey": "game_land_air_sea",
+      "descriptionKey": "game_land_air_sea_desc",
+      "mechanic": "sorting",
+      "sortOrder": 27,
+      "offlineAvailable": true
+    },
+    {
+      "id": "complete_vehicle",
+      "categoryId": "vehicles",
+      "titleKey": "game_complete_vehicle",
+      "descriptionKey": "game_complete_vehicle_desc",
+      "mechanic": "matching",
+      "sortOrder": 28,
+      "offlineAvailable": true
+    },
+    {
+      "id": "vehicle_sounds",
+      "categoryId": "vehicles",
+      "titleKey": "game_vehicle_sounds",
+      "descriptionKey": "game_vehicle_sounds_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 29,
+      "offlineAvailable": true
+    },
+    {
+      "id": "traffic_puzzle",
+      "categoryId": "vehicles",
+      "titleKey": "game_traffic_puzzle",
+      "descriptionKey": "game_traffic_puzzle_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 30,
+      "offlineAvailable": true
+    },
+    {
+      "id": "emotion_match",
+      "categoryId": "emotions",
+      "titleKey": "game_emotion_match",
+      "descriptionKey": "game_emotion_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 31,
+      "offlineAvailable": true
+    },
+    {
+      "id": "name_emotion",
+      "categoryId": "emotions",
+      "titleKey": "game_name_emotion",
+      "descriptionKey": "game_name_emotion_desc",
+      "mechanic": "matching",
+      "sortOrder": 32,
+      "offlineAvailable": true
+    },
+    {
+      "id": "how_do_i_feel",
+      "categoryId": "emotions",
+      "titleKey": "game_how_do_i_feel",
+      "descriptionKey": "game_how_do_i_feel_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 33,
+      "offlineAvailable": true
+    },
+    {
+      "id": "what_helps_me",
+      "categoryId": "emotions",
+      "titleKey": "game_what_helps_me",
+      "descriptionKey": "game_what_helps_me_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 34,
+      "offlineAvailable": true
+    },
+    {
+      "id": "emotion_stories",
+      "categoryId": "emotions",
+      "titleKey": "game_emotion_stories",
+      "descriptionKey": "game_emotion_stories_desc",
+      "mechanic": "matching",
+      "sortOrder": 35,
+      "offlineAvailable": true
+    },
+    {
+      "id": "room_sorting",
+      "categoryId": "home",
+      "titleKey": "game_room_sorting",
+      "descriptionKey": "game_room_sorting_desc",
+      "mechanic": "sorting",
+      "sortOrder": 36,
+      "offlineAvailable": true
+    },
+    {
+      "id": "clean_my_room",
+      "categoryId": "home",
+      "titleKey": "game_clean_my_room",
+      "descriptionKey": "game_clean_my_room_desc",
+      "mechanic": "sorting",
+      "sortOrder": 37,
+      "offlineAvailable": true
+    },
+    {
+      "id": "find_object",
+      "categoryId": "home",
+      "titleKey": "game_find_object",
+      "descriptionKey": "game_find_object_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 38,
+      "offlineAvailable": true
+    },
+    {
+      "id": "kitchen_helper",
+      "categoryId": "home",
+      "titleKey": "game_kitchen_helper",
+      "descriptionKey": "game_kitchen_helper_desc",
+      "mechanic": "simulation",
+      "sortOrder": 39,
+      "offlineAvailable": true
+    },
+    {
+      "id": "home_safety",
+      "categoryId": "home",
+      "titleKey": "game_home_safety",
+      "descriptionKey": "game_home_safety_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 40,
+      "offlineAvailable": true
+    },
+    {
+      "id": "say_hello",
+      "categoryId": "social_skills",
+      "titleKey": "game_say_hello",
+      "descriptionKey": "game_say_hello_desc",
+      "mechanic": "communication",
+      "sortOrder": 41,
+      "offlineAvailable": true
+    },
+    {
+      "id": "ask_for_help",
+      "categoryId": "social_skills",
+      "titleKey": "game_ask_for_help",
+      "descriptionKey": "game_ask_for_help_desc",
+      "mechanic": "communication",
+      "sortOrder": 42,
+      "offlineAvailable": true
+    },
+    {
+      "id": "taking_turns",
+      "categoryId": "social_skills",
+      "titleKey": "game_taking_turns",
+      "descriptionKey": "game_taking_turns_desc",
+      "mechanic": "communication",
+      "sortOrder": 43,
+      "offlineAvailable": true
+    },
+    {
+      "id": "everyday_conversations",
+      "categoryId": "social_skills",
+      "titleKey": "game_everyday_conversations",
+      "descriptionKey": "game_everyday_conversations_desc",
+      "mechanic": "communication",
+      "sortOrder": 44,
+      "offlineAvailable": true
+    },
+    {
+      "id": "personal_space",
+      "categoryId": "social_skills",
+      "titleKey": "game_personal_space",
+      "descriptionKey": "game_personal_space_desc",
+      "mechanic": "communication",
+      "sortOrder": 45,
+      "offlineAvailable": true
+    },
+    {
+      "id": "letter_match",
+      "categoryId": "alphabet",
+      "titleKey": "game_letter_match",
+      "descriptionKey": "game_letter_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 46,
+      "offlineAvailable": true
+    },
+    {
+      "id": "find_letter",
+      "categoryId": "alphabet",
+      "titleKey": "game_find_letter",
+      "descriptionKey": "game_find_letter_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 47,
+      "offlineAvailable": true
+    },
+    {
+      "id": "letter_sounds",
+      "categoryId": "alphabet",
+      "titleKey": "game_letter_sounds",
+      "descriptionKey": "game_letter_sounds_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 48,
+      "offlineAvailable": true
+    },
+    {
+      "id": "first_letter",
+      "categoryId": "alphabet",
+      "titleKey": "game_first_letter",
+      "descriptionKey": "game_first_letter_desc",
+      "mechanic": "matching",
+      "sortOrder": 49,
+      "offlineAvailable": true
+    },
+    {
+      "id": "letter_puzzle",
+      "categoryId": "alphabet",
+      "titleKey": "game_letter_puzzle",
+      "descriptionKey": "game_letter_puzzle_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 50,
+      "offlineAvailable": true
+    },
+    {
+      "id": "number_match",
+      "categoryId": "numbers",
+      "titleKey": "game_number_match",
+      "descriptionKey": "game_number_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 51,
+      "offlineAvailable": true
+    },
+    {
+      "id": "count_objects",
+      "categoryId": "numbers",
+      "titleKey": "game_count_objects",
+      "descriptionKey": "game_count_objects_desc",
+      "mechanic": "counting",
+      "sortOrder": 52,
+      "offlineAvailable": true
+    },
+    {
+      "id": "number_quantity",
+      "categoryId": "numbers",
+      "titleKey": "game_number_quantity",
+      "descriptionKey": "game_number_quantity_desc",
+      "mechanic": "matching",
+      "sortOrder": 53,
+      "offlineAvailable": true
+    },
+    {
+      "id": "missing_number",
+      "categoryId": "numbers",
+      "titleKey": "game_missing_number",
+      "descriptionKey": "game_missing_number_desc",
+      "mechanic": "matching",
+      "sortOrder": 54,
+      "offlineAvailable": true
+    },
+    {
+      "id": "simple_addition",
+      "categoryId": "numbers",
+      "titleKey": "game_simple_addition",
+      "descriptionKey": "game_simple_addition_desc",
+      "mechanic": "counting",
+      "sortOrder": 55,
+      "offlineAvailable": true
+    },
+    {
+      "id": "body_parts_match",
+      "categoryId": "body",
+      "titleKey": "game_body_parts_match",
+      "descriptionKey": "game_body_parts_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 56,
+      "offlineAvailable": true
+    },
+    {
+      "id": "complete_face",
+      "categoryId": "body",
+      "titleKey": "game_complete_face",
+      "descriptionKey": "game_complete_face_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 57,
+      "offlineAvailable": true
+    },
+    {
+      "id": "body_puzzle",
+      "categoryId": "body",
+      "titleKey": "game_body_puzzle",
+      "descriptionKey": "game_body_puzzle_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 58,
+      "offlineAvailable": true
+    },
+    {
+      "id": "five_senses",
+      "categoryId": "body",
+      "titleKey": "game_five_senses",
+      "descriptionKey": "game_five_senses_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 59,
+      "offlineAvailable": true
+    },
+    {
+      "id": "body_actions",
+      "categoryId": "body",
+      "titleKey": "game_body_actions",
+      "descriptionKey": "game_body_actions_desc",
+      "mechanic": "matching",
+      "sortOrder": 60,
+      "offlineAvailable": true
+    },
+    {
+      "id": "weather_match",
+      "categoryId": "weather",
+      "titleKey": "game_weather_match",
+      "descriptionKey": "game_weather_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 61,
+      "offlineAvailable": true
+    },
+    {
+      "id": "dress_for_weather",
+      "categoryId": "weather",
+      "titleKey": "game_dress_for_weather",
+      "descriptionKey": "game_dress_for_weather_desc",
+      "mechanic": "simulation",
+      "sortOrder": 62,
+      "offlineAvailable": true
+    },
+    {
+      "id": "season_sorting",
+      "categoryId": "weather",
+      "titleKey": "game_season_sorting",
+      "descriptionKey": "game_season_sorting_desc",
+      "mechanic": "sorting",
+      "sortOrder": 63,
+      "offlineAvailable": true
+    },
+    {
+      "id": "weather_puzzle",
+      "categoryId": "weather",
+      "titleKey": "game_weather_puzzle",
+      "descriptionKey": "game_weather_puzzle_desc",
+      "mechanic": "matching",
+      "sortOrder": 64,
+      "offlineAvailable": true
+    },
+    {
+      "id": "build_a_day",
+      "categoryId": "weather",
+      "titleKey": "game_build_a_day",
+      "descriptionKey": "game_build_a_day_desc",
+      "mechanic": "puzzle",
+      "sortOrder": 65,
+      "offlineAvailable": true
+    },
+    {
+      "id": "profession_match",
+      "categoryId": "professions",
+      "titleKey": "game_profession_match",
+      "descriptionKey": "game_profession_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 66,
+      "offlineAvailable": true
+    },
+    {
+      "id": "tools_for_jobs",
+      "categoryId": "professions",
+      "titleKey": "game_tools_for_jobs",
+      "descriptionKey": "game_tools_for_jobs_desc",
+      "mechanic": "matching",
+      "sortOrder": 67,
+      "offlineAvailable": true
+    },
+    {
+      "id": "who_does_what",
+      "categoryId": "professions",
+      "titleKey": "game_who_does_what",
+      "descriptionKey": "game_who_does_what_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 68,
+      "offlineAvailable": true
+    },
+    {
+      "id": "dress_worker",
+      "categoryId": "professions",
+      "titleKey": "game_dress_worker",
+      "descriptionKey": "game_dress_worker_desc",
+      "mechanic": "simulation",
+      "sortOrder": 69,
+      "offlineAvailable": true
+    },
+    {
+      "id": "community_helpers",
+      "categoryId": "professions",
+      "titleKey": "game_community_helpers",
+      "descriptionKey": "game_community_helpers_desc",
+      "mechanic": "communication",
+      "sortOrder": 70,
+      "offlineAvailable": true
+    },
+    {
+      "id": "shopping_list",
+      "categoryId": "shopping",
+      "titleKey": "game_shopping_list",
+      "descriptionKey": "game_shopping_list_desc",
+      "mechanic": "simulation",
+      "sortOrder": 71,
+      "offlineAvailable": true
+    },
+    {
+      "id": "find_product",
+      "categoryId": "shopping",
+      "titleKey": "game_find_product",
+      "descriptionKey": "game_find_product_desc",
+      "mechanic": "tap_selection",
+      "sortOrder": 72,
+      "offlineAvailable": true
+    },
+    {
+      "id": "checkout",
+      "categoryId": "shopping",
+      "titleKey": "game_checkout",
+      "descriptionKey": "game_checkout_desc",
+      "mechanic": "simulation",
+      "sortOrder": 73,
+      "offlineAvailable": true
+    },
+    {
+      "id": "coin_match",
+      "categoryId": "shopping",
+      "titleKey": "game_coin_match",
+      "descriptionKey": "game_coin_match_desc",
+      "mechanic": "matching",
+      "sortOrder": 74,
+      "offlineAvailable": true
+    },
+    {
+      "id": "simple_budget",
+      "categoryId": "shopping",
+      "titleKey": "game_simple_budget",
+      "descriptionKey": "game_simple_budget_desc",
+      "mechanic": "counting",
+      "sortOrder": 75,
+      "offlineAvailable": true
+    }
+  ]
+}

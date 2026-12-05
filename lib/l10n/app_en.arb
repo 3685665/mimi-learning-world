@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "Mimi Learning World",
+  "@appTitle": {
+    "description": "Application title"
+  }
+}
