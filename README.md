@@ -54,7 +54,7 @@ Default UI language: **English** (`tr` still supported via device locale).
 python tool/sync_mimi_visuals.py
 ```
 
-Copies WebP art from sibling projects on your Desktop (`mimi-kids-home`, `mimi-kids-clothes`, `mimi-kids-animals-world`, `mimi-kids-supermarket`, `mimi-kids-vehicles`, `mimi-kids-daily-routine`, `mimi-kids-people-feelings`, `MyWorld`) into `assets/mimi/`:
+Copies WebP art **and** themed watercolor backgrounds (`assets/mimi/backgrounds/`) from sibling projects on your Desktop (`mimi-kids-home`, `mimi-kids-clothes`, `mimi-kids-animals-world`, `mimi-kids-supermarket`, `mimi-kids-vehicles`, `mimi-kids-daily-routine`, `mimi-kids-people-feelings`, `MyWorld`) into `assets/mimi/`:
 
 - `categories/` — aisle icons
 - `products/<category>/` — 15 product images per category (from source game aisles)
@@ -62,6 +62,14 @@ Copies WebP art from sibling projects on your Desktop (`mimi-kids-home`, `mimi-k
 - `gameItems` in manifest — 6 distinct product images per mini-game for tap choices
 
 Manifest: `assets/data/mimi_visuals.json`.
+
+Paint mode (colouring book) pictures are synced separately into `assets/images/coloring/`:
+
+```bash
+python tool/sync_mimi_coloring.py
+```
+
+This runs automatically at the end of `sync_mimi_visuals.py`. It copies packed colouring WebPs and palette data from the same sibling apps, keyed to each Learning World product id.
 
 ## Project layout
 

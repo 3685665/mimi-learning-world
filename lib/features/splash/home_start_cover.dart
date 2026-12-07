@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/layout/plate_layout.dart';
+import '../world/data/world_backgrounds.dart';
 
 /// Start plate: home-world watercolor cast (1024×576) + START pill overlay.
 abstract final class HomeStartCover {
@@ -8,10 +9,10 @@ abstract final class HomeStartCover {
   static const artHeight = 576.0;
 
   /// Full mise-en-scène: Mimi and cozy home watercolor (single JPEG).
-  static const cast = 'assets/clothes/images/start/start_cast.jpg';
+  static const cast = WorldBackgrounds.startCast;
 
-  /// Empty meadow variant for pipeline / fallbacks.
-  static const meadow = 'assets/clothes/images/start/cover.jpg';
+  /// Meadow gate — Hayvanlar Alemi–style start plate.
+  static const meadow = WorldBackgrounds.startMeadow;
 
   static const startPill = 'assets/clothes/images/ui/start_button.webp';
 

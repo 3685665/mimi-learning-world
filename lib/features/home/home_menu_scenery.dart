@@ -402,12 +402,10 @@ class HomeMenuPlateBackdrop extends StatelessWidget {
   static const baseColor = Color(0xFFFAFAF8);
 
   /// Calm meadow wash for the simplified home menu (cards sit on a light scrim).
-  static const calmMenuAsset =
-      'assets/clothes/images/ui/menu_calm_backdrop.jpg';
+  static const calmMenuAsset = WorldBackgrounds.globalCalmMenu;
 
-  /// Full-width watercolor: sky and meadow at the edges, open glade in the middle.
-  static const mainMenuAsset =
-      'assets/clothes/images/ui/menu_reference_backdrop.jpg';
+  /// Full-width watercolor from themed Mimi habitat art.
+  static const mainMenuAsset = WorldBackgrounds.globalMenuPlate;
 
   @override
   Widget build(BuildContext context) {

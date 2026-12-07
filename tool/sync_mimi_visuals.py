@@ -549,3 +549,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    import subprocess
+    import sys
+
+    tool_dir = Path(__file__).resolve().parent
+    subprocess.run([sys.executable, str(tool_dir / "sync_mimi_backgrounds.py")], check=True)
+    subprocess.run([sys.executable, str(tool_dir / "sync_mimi_coloring.py")], check=True)

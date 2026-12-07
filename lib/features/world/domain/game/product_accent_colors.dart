@@ -63,7 +63,27 @@ abstract final class ProductAccentColors {
     return dr * dr + dg * dg + db * db;
   }
 
+  /// Teaching shapes in [colors_shapes] carry a kid-visible fill hue.
+  static const shapeDisplayColors = <String, Color>{
+    'shapeArrow': Color(0xFF89C4E6),
+    'shapeCircle': Color(0xFF8EC8E8),
+    'shapeCloud': Color(0xFFB9D8F0),
+    'shapeCrescent': Color(0xFFF4D27A),
+    'shapeDiamond': Color(0xFF7EC4DE),
+    'shapeHeart': Color(0xFFF0A3B8),
+    'shapeHexagon': Color(0xFF86D0B0),
+  };
+
+  static bool _isLessonColorId(String productId) =>
+      AppColors.colorSwatches.containsKey(productId);
+
   static bool hasDominantColor(String productId) {
+    if (_isLessonColorId(productId)) {
+      return true;
+    }
+    if (shapeDisplayColors.containsKey(productId)) {
+      return true;
+    }
     if (ProductAccentMap.quizDisplayArgbByProductId.containsKey(productId)) {
       return ProductAccentMap.paletteIndexByProductId.containsKey(productId);
     }
@@ -74,6 +94,14 @@ abstract final class ProductAccentColors {
   }
 
   static Color displayColorForProductId(String productId) {
+    final lesson = AppColors.colorSwatches[productId];
+    if (lesson != null) {
+      return lesson;
+    }
+    final shape = shapeDisplayColors[productId];
+    if (shape != null) {
+      return shape;
+    }
     final homeArgb = ProductAccentMap.quizDisplayArgbByProductId[productId];
     if (homeArgb != null) {
       return Color(homeArgb);
@@ -86,10 +114,21 @@ abstract final class ProductAccentColors {
   }
 
   static int indexForProductId(String productId) {
-    final homeIndex =
-        ClothesAccentMap.paletteIndexByProductId[productId];
-    if (homeIndex != null) {
-      return homeIndex.clamp(0, colorIds.length - 1);
+    final lesson = AppColors.colorSwatches[productId];
+    if (lesson != null) {
+      final idx = colorIds.indexOf(productId);
+      if (idx >= 0) {
+        return idx;
+      }
+      return indexForColor(lesson);
+    }
+    final shape = shapeDisplayColors[productId];
+    if (shape != null) {
+      return indexForColor(shape);
+    }
+    final clothesIndex = ClothesAccentMap.paletteIndexByProductId[productId];
+    if (clothesIndex != null) {
+      return clothesIndex.clamp(0, colorIds.length - 1);
     }
     final index = ProductAccentMap.paletteIndexByProductId[productId];
     if (index != null) {
@@ -101,8 +140,15 @@ abstract final class ProductAccentColors {
   static Color forProductId(String productId) =>
       colorAt(indexForProductId(productId));
 
-  static String colorIdForProductId(String productId) =>
-      colorIdAt(indexForProductId(productId));
+  static String colorIdForProductId(String productId) {
+    if (_isLessonColorId(productId)) {
+      return productId;
+    }
+    if (shapeDisplayColors.containsKey(productId)) {
+      return 'shape_$productId';
+    }
+    return colorIdAt(indexForProductId(productId));
+  }
 
   static bool sameAccent(Color a, Color b) => a.toARGB32() == b.toARGB32();
 

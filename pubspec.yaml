@@ -83,6 +83,25 @@ flutter:
     - assets/mimi/games/vehicles/
     - assets/mimi/games/weather/
     - assets/mimi/characters/
+    - assets/mimi/backgrounds/global/
+    - assets/mimi/backgrounds/categories/
+    - assets/mimi/backgrounds/menu_scenes/
+    - assets/mimi/backgrounds/games/animals/
+    - assets/mimi/backgrounds/games/food/
+    - assets/mimi/backgrounds/games/daily_routines/
+    - assets/mimi/backgrounds/games/clothes/
+    - assets/mimi/backgrounds/games/colors_shapes/
+    - assets/mimi/backgrounds/games/vehicles/
+    - assets/mimi/backgrounds/games/emotions/
+    - assets/mimi/backgrounds/games/home/
+    - assets/mimi/backgrounds/games/social_skills/
+    - assets/mimi/backgrounds/games/alphabet/
+    - assets/mimi/backgrounds/games/numbers/
+    - assets/mimi/backgrounds/games/body/
+    - assets/mimi/backgrounds/games/weather/
+    - assets/mimi/backgrounds/games/professions/
+    - assets/mimi/backgrounds/games/shopping/
+    - assets/data/mimi_backgrounds.json
     # Shared Clothes play chrome (menu, start, dock) — categories/products stay under assets/mimi/.
     - assets/clothes/images/start/
     - assets/clothes/images/ui/

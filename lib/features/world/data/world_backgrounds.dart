@@ -5,31 +5,31 @@ import '../../../domain/models/play_mode.dart';
 import '../domain/models/world_game_mode.dart';
 import 'world_catalog.dart';
 
-/// Habitat backdrops — category webp art with safe fallbacks.
+/// Themed watercolor plates — synced from sibling Mimi games (see tool/sync_mimi_backgrounds.py).
 abstract final class WorldBackgrounds {
-  static const _categoryBase = 'assets/mimi/categories';
-  static const _gameBase = 'assets/mimi/games';
+  static const _prefix = 'assets/mimi/backgrounds';
 
-  static String get storefront => interiorWide;
+  static const storefront = '$_prefix/global/storefront.jpg';
+  static const startMeadow = '$_prefix/global/start_meadow.jpg';
+  static const startCast = '$_prefix/global/start_cast.jpg';
+  static const interiorWide = '$_prefix/global/interior_wide.jpg';
+  static const globalMenuPlate = '$_prefix/global/menu_home.jpg';
+  static const globalCalmMenu = '$_prefix/global/menu_calm.jpg';
 
-  static String startPlate(String categoryId) => categoryAsset(categoryId);
-
-  static String get interiorWide => '$_categoryBase/animals.webp';
-
-  static String globalHome = interiorWide;
-  static String globalAisleGallery = interiorWide;
+  static String globalHome = '$_prefix/global/home.jpg';
+  static String globalAisleGallery = '$_prefix/global/aisle_gallery.jpg';
 
   static String categoryAsset(String categoryId) =>
-      WorldCatalog.categoryIconAsset(categoryId);
+      '$_prefix/categories/$categoryId.jpg';
 
   static String? _gameFileName(WorldGameModeId mode) {
     return switch (mode) {
-      WorldGameModeId.shoppingList => 'shopping_list',
-      WorldGameModeId.findTheProduct => 'find_product',
+      WorldGameModeId.shoppingList => 'shoppingList',
+      WorldGameModeId.findTheProduct => 'findTheProduct',
       WorldGameModeId.memory => 'memory',
-      WorldGameModeId.colorMatching => 'color_match',
-      WorldGameModeId.countProducts => 'count_objects',
-      WorldGameModeId.sizeCompare => 'size_compare',
+      WorldGameModeId.colorMatching => 'colorMatching',
+      WorldGameModeId.countProducts => 'countProducts',
+      WorldGameModeId.sizeCompare => 'sizeCompare',
     };
   }
 
@@ -39,19 +39,19 @@ abstract final class WorldBackgrounds {
       PlayMode.listen => 'listen',
       PlayMode.match => 'match',
       PlayMode.puzzle => 'puzzle',
-      PlayMode.color => 'color',
+      PlayMode.color => 'paint',
     };
   }
 
   static String categoryMenuSceneAsset(String categoryId) =>
-      categoryAsset(categoryId);
+      '$_prefix/menu_scenes/$categoryId.webp';
 
   static String gameAsset({
     required String categoryId,
     required WorldGameModeId gameMode,
   }) {
     final file = _gameFileName(gameMode)!;
-    return '$_gameBase/$categoryId/$file.webp';
+    return '$_prefix/games/$categoryId/$file.jpg';
   }
 
   static String classicPlayAsset({
@@ -59,14 +59,14 @@ abstract final class WorldBackgrounds {
     required PlayMode playMode,
   }) {
     final file = classicPlayFileName(playMode)!;
-    return '$_gameBase/$categoryId/$file.webp';
+    return '$_prefix/games/$categoryId/$file.jpg';
   }
 
   static String signatureGameAsset({
     required String categoryId,
     required String sceneId,
   }) =>
-      '$_gameBase/$categoryId/$sceneId.webp';
+      '$_prefix/games/$categoryId/$sceneId.jpg';
 
   static String resolve({
     required MarketBackdropKind kind,
@@ -75,9 +75,7 @@ abstract final class WorldBackgrounds {
   }) {
     switch (kind) {
       case MarketBackdropKind.start:
-        return categoryId != null && categoryId.isNotEmpty
-            ? startPlate(categoryId)
-            : interiorWide;
+        return startCast;
       case MarketBackdropKind.home:
         return globalHome;
       case MarketBackdropKind.aisleGallery:

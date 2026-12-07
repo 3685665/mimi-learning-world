@@ -1,0 +1,329 @@
+{
+  "global": {
+    "home": "assets/mimi/backgrounds/global/home.jpg",
+    "aisleGallery": "assets/mimi/backgrounds/global/aisle_gallery.jpg",
+    "interiorWide": "assets/mimi/backgrounds/global/interior_wide.jpg",
+    "storefront": "assets/mimi/backgrounds/global/storefront.jpg",
+    "startMeadow": "assets/mimi/backgrounds/global/start_meadow.jpg",
+    "startCast": "assets/mimi/backgrounds/global/start_cast.jpg",
+    "menuHome": "assets/mimi/backgrounds/global/menu_home.jpg",
+    "menuCalm": "assets/mimi/backgrounds/global/menu_calm.jpg"
+  },
+  "categories": {
+    "animals": {
+      "category": "assets/mimi/backgrounds/categories/animals.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/animals.webp",
+      "source": "animals-world:pets",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/animals/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/animals/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/animals/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/animals/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/animals/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/animals/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/animals/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/animals/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/animals/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/animals/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/animals/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/animals/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/animals/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/animals/word_sticker.jpg"
+      }
+    },
+    "food": {
+      "category": "assets/mimi/backgrounds/categories/food.jpg",
+      "menuScene": null,
+      "source": "supermarket:fruits",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/food/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/food/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/food/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/food/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/food/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/food/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/food/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/food/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/food/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/food/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/food/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/food/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/food/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/food/word_sticker.jpg"
+      }
+    },
+    "daily_routines": {
+      "category": "assets/mimi/backgrounds/categories/daily_routines.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/daily_routines.webp",
+      "source": "daily:wash_care",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/daily_routines/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/daily_routines/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/daily_routines/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/daily_routines/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/daily_routines/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/daily_routines/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/daily_routines/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/daily_routines/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/daily_routines/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/daily_routines/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/daily_routines/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/daily_routines/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/daily_routines/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/daily_routines/word_sticker.jpg"
+      }
+    },
+    "clothes": {
+      "category": "assets/mimi/backgrounds/categories/clothes.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/clothes.webp",
+      "source": "home:kids_room",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/clothes/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/clothes/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/clothes/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/clothes/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/clothes/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/clothes/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/clothes/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/clothes/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/clothes/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/clothes/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/clothes/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/clothes/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/clothes/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/clothes/word_sticker.jpg"
+      }
+    },
+    "colors_shapes": {
+      "category": "assets/mimi/backgrounds/categories/colors_shapes.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/colors_shapes.webp",
+      "source": "home:kids_room",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/colors_shapes/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/colors_shapes/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/colors_shapes/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/colors_shapes/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/colors_shapes/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/colors_shapes/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/colors_shapes/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/colors_shapes/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/colors_shapes/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/colors_shapes/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/colors_shapes/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/colors_shapes/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/colors_shapes/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/colors_shapes/word_sticker.jpg"
+      }
+    },
+    "vehicles": {
+      "category": "assets/mimi/backgrounds/categories/vehicles.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/vehicles.webp",
+      "source": "vehicles:road",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/vehicles/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/vehicles/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/vehicles/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/vehicles/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/vehicles/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/vehicles/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/vehicles/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/vehicles/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/vehicles/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/vehicles/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/vehicles/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/vehicles/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/vehicles/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/vehicles/word_sticker.jpg"
+      }
+    },
+    "emotions": {
+      "category": "assets/mimi/backgrounds/categories/emotions.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/emotions.webp",
+      "source": "people:feelings",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/emotions/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/emotions/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/emotions/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/emotions/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/emotions/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/emotions/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/emotions/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/emotions/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/emotions/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/emotions/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/emotions/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/emotions/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/emotions/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/emotions/word_sticker.jpg"
+      }
+    },
+    "home": {
+      "category": "assets/mimi/backgrounds/categories/home.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/home.webp",
+      "source": "home:living_room",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/home/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/home/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/home/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/home/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/home/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/home/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/home/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/home/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/home/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/home/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/home/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/home/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/home/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/home/word_sticker.jpg"
+      }
+    },
+    "social_skills": {
+      "category": "assets/mimi/backgrounds/categories/social_skills.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/social_skills.webp",
+      "source": "people:social_verbs",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/social_skills/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/social_skills/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/social_skills/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/social_skills/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/social_skills/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/social_skills/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/social_skills/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/social_skills/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/social_skills/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/social_skills/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/social_skills/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/social_skills/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/social_skills/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/social_skills/word_sticker.jpg"
+      }
+    },
+    "alphabet": {
+      "category": "assets/mimi/backgrounds/categories/alphabet.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/alphabet.webp",
+      "source": "home:kids_room",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/alphabet/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/alphabet/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/alphabet/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/alphabet/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/alphabet/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/alphabet/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/alphabet/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/alphabet/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/alphabet/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/alphabet/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/alphabet/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/alphabet/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/alphabet/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/alphabet/word_sticker.jpg"
+      }
+    },
+    "numbers": {
+      "category": "assets/mimi/backgrounds/categories/numbers.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/numbers.webp",
+      "source": "home:kids_room",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/numbers/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/numbers/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/numbers/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/numbers/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/numbers/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/numbers/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/numbers/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/numbers/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/numbers/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/numbers/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/numbers/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/numbers/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/numbers/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/numbers/word_sticker.jpg"
+      }
+    },
+    "body": {
+      "category": "assets/mimi/backgrounds/categories/body.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/body.webp",
+      "source": "people:body",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/body/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/body/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/body/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/body/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/body/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/body/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/body/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/body/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/body/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/body/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/body/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/body/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/body/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/body/word_sticker.jpg"
+      }
+    },
+    "weather": {
+      "category": "assets/mimi/backgrounds/categories/weather.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/weather.webp",
+      "source": "home:house_garden",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/weather/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/weather/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/weather/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/weather/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/weather/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/weather/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/weather/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/weather/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/weather/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/weather/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/weather/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/weather/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/weather/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/weather/word_sticker.jpg"
+      }
+    },
+    "professions": {
+      "category": "assets/mimi/backgrounds/categories/professions.jpg",
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/professions.webp",
+      "source": "people:jobs",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/professions/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/professions/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/professions/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/professions/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/professions/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/professions/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/professions/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/professions/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/professions/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/professions/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/professions/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/professions/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/professions/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/professions/word_sticker.jpg"
+      }
+    },
+    "shopping": {
+      "category": "assets/mimi/backgrounds/categories/shopping.jpg",
+      "menuScene": null,
+      "source": "supermarket:bakery",
+      "play": {
+        "explore": "assets/mimi/backgrounds/games/shopping/explore.jpg",
+        "listen": "assets/mimi/backgrounds/games/shopping/listen.jpg",
+        "match": "assets/mimi/backgrounds/games/shopping/match.jpg",
+        "puzzle": "assets/mimi/backgrounds/games/shopping/puzzle.jpg",
+        "paint": "assets/mimi/backgrounds/games/shopping/paint.jpg",
+        "shoppingList": "assets/mimi/backgrounds/games/shopping/shoppingList.jpg",
+        "findTheProduct": "assets/mimi/backgrounds/games/shopping/findTheProduct.jpg",
+        "memory": "assets/mimi/backgrounds/games/shopping/memory.jpg",
+        "colorMatching": "assets/mimi/backgrounds/games/shopping/colorMatching.jpg",
+        "countProducts": "assets/mimi/backgrounds/games/shopping/countProducts.jpg",
+        "sizeCompare": "assets/mimi/backgrounds/games/shopping/sizeCompare.jpg",
+        "picture_word": "assets/mimi/backgrounds/games/shopping/picture_word.jpg",
+        "group_photo": "assets/mimi/backgrounds/games/shopping/group_photo.jpg",
+        "word_sticker": "assets/mimi/backgrounds/games/shopping/word_sticker.jpg"
+      }
+    }
+  }
+}

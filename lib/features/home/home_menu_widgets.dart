@@ -9,6 +9,7 @@ import '../../domain/models/mimi_mood.dart';
 import '../../shared/widgets/home_atmosphere.dart'
     show SweetBob, SweetPopIn, SweetTap;
 import '../../shared/widgets/mimi_bunny.dart';
+import '../world/data/world_backgrounds.dart';
 import '../world/data/world_catalog.dart';
 import 'home_menu_arc_text.dart';
 import 'home_menu_reference_layout.dart';
@@ -26,9 +27,27 @@ Color homeMenuTintFor(String categoryId) {
       AppColors.cream;
 }
 
-/// Category art for the main menu carousel (Learning World webp).
-String homeMenuIllustrationAsset(String categoryId) =>
-    WorldCatalog.categoryIconAsset(categoryId);
+/// Main-menu cards that keep the original Learning World category webp art.
+const _legacyHomeMenuCategoryArt = <String>{
+  'animals',
+  'food',
+  'clothes',
+  'alphabet',
+  'numbers',
+  'shopping',
+};
+
+/// Asset fallbacks for a category card illustration (first match wins).
+List<String> homeMenuIllustrationPaths(String categoryId) {
+  if (_legacyHomeMenuCategoryArt.contains(categoryId)) {
+    return [WorldCatalog.categoryIconAsset(categoryId)];
+  }
+  return [
+    WorldBackgrounds.categoryMenuSceneAsset(categoryId),
+    WorldBackgrounds.categoryAsset(categoryId),
+    WorldCatalog.categoryIconAsset(categoryId),
+  ];
+}
 
 /// Activity watercolor icons for the game carousel.
 String homeMenuActivityIllustrationAsset(String sceneId) =>
@@ -947,10 +966,7 @@ class _StillLife extends StatelessWidget {
   Widget build(BuildContext context) {
     return HomeMenuCardIllustration(
       fit: fit,
-      paths: [
-        WorldCatalog.categoryIconAsset(categoryId),
-        homeMenuIllustrationAsset(categoryId),
-      ],
+      paths: homeMenuIllustrationPaths(categoryId),
     );
   }
 }
