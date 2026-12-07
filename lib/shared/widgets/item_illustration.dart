@@ -71,10 +71,13 @@ class ItemIllustration extends StatelessWidget {
     return child;
   }
 
+  static bool _isTeachingVisualId(String id) =>
+      id.startsWith('color') || id.startsWith('shape');
+
   @override
   Widget build(BuildContext context) {
     final worldProduct = WorldCatalog.productById(itemId);
-    if (worldProduct != null) {
+    if (worldProduct != null && !_isTeachingVisualId(itemId)) {
       final aisle =
           WorldCatalog.categoryById(worldProduct.categoryId);
       return ProductArt(

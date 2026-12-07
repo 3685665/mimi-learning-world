@@ -125,11 +125,12 @@ class _ColorMatchingScreenState extends State<ColorMatchingScreen>
     final panelWidth = metrics?.stageWidth ?? MediaQuery.sizeOf(context).width;
     final panelHeight = metrics?.size.height ?? MediaQuery.sizeOf(context).height;
     const headerSlack = 58.0;
+    final itemCount = _session.shelfProductIds.length;
     final shelfLayout = WorldPlayChrome.findProductShelfLayout(
       width: panelWidth,
       height: panelHeight - headerSlack,
-      itemCount: _session.shelfProductIds.length,
-      footerReserve: WorldPlayChrome.colorMatchingFooterReserve,
+      itemCount: itemCount < 1 ? 3 : itemCount,
+      footerReserve: 0,
     );
     final swatchSize = (shelfLayout.artSize * 0.34).clamp(44.0, 88.0);
 
@@ -189,40 +190,59 @@ class _ColorMatchingScreenState extends State<ColorMatchingScreen>
             ),
           ),
       ],
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final layout = WorldPlayChrome.findProductShelfLayout(
-            width: constraints.maxWidth,
-            height: constraints.maxHeight,
-            itemCount: _session.shelfProductIds.length,
-            footerReserve: WorldPlayChrome.colorMatchingFooterReserve,
-          );
-          return WorldShelfGrid(
-            itemCount: _session.shelfProductIds.length,
-            crossAxisCount: 3,
-            childAspectRatio: layout.aspectRatio,
-            itemBuilder: (context, index) {
-              final id = _session.shelfProductIds[index];
-              final product = _session.product(id);
-              if (product == null) {
-                return const SizedBox.shrink();
-              }
-              final found = _session.isFound(id);
-              return ProductShelfTile(
-                key: ValueKey(id),
-                product: product,
-                tint: target,
-                artSize: layout.artSize,
-                selected: _hintMatchingIds?.contains(id) ?? false,
-                dimmed: found,
-                shaking: _shakeId == id,
-                shakeAnimation: _shake,
-                onTap: found ? null : () => _onTap(id),
-              );
-            },
-          );
-        },
-      ),
+      child: !_session.isPlayable
+          ? Center(
+              child: Text(
+                WorldCopy.of(context, 'world_try_again'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            )
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                const footerClearance = 88.0;
+                final shelfHeight =
+                    (constraints.maxHeight - footerClearance).clamp(72.0, 520.0);
+                final layout = WorldPlayChrome.findProductShelfLayout(
+                  width: constraints.maxWidth,
+                  height: shelfHeight,
+                  itemCount: _session.shelfProductIds.length,
+                  footerReserve: 0,
+                );
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    height: shelfHeight,
+                    child: WorldShelfGrid(
+                      itemCount: _session.shelfProductIds.length,
+                      crossAxisCount: 3,
+                      childAspectRatio: layout.aspectRatio,
+                      shrinkWrap: true,
+                      scrollPhysics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(6, 4, 6, 8),
+                      itemBuilder: (context, index) {
+                        final id = _session.shelfProductIds[index];
+                        final product = _session.product(id);
+                        if (product == null) {
+                          return const SizedBox.shrink();
+                        }
+                        final found = _session.isFound(id);
+                        return ProductShelfTile(
+                          key: ValueKey(id),
+                          product: product,
+                          tint: target,
+                          artSize: layout.artSize,
+                          selected: _hintMatchingIds?.contains(id) ?? false,
+                          dimmed: found,
+                          shaking: _shakeId == id,
+                          shakeAnimation: _shake,
+                          onTap: found ? null : () => _onTap(id),
+                        );
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
     );
   }
 }

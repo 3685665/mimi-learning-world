@@ -2,9 +2,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../../../shared/widgets/item_illustration.dart';
 import '../../../game/wooden_board.dart';
 import '../../data/product_pictogram_bridge.dart';
 import '../../domain/models/world_product.dart';
+
+bool _isTeachingVisualId(String productId) =>
+    productId.startsWith('color') || productId.startsWith('shape');
 
 /// Supermarket shelf art — product PNGs first, soft floating shadow.
 class ProductArt extends StatelessWidget {
@@ -32,6 +36,15 @@ class ProductArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (_isTeachingVisualId(product.id)) {
+      return _FloatingVectorArt(
+        itemId: product.id,
+        tint: tint,
+        size: size,
+        selected: selected,
+        lifted: lifted,
+      );
+    }
     return _FloatingProductImage(
       assetPath: product.imageAsset,
       pictogramItemId: product.id,
@@ -40,6 +53,70 @@ class ProductArt extends StatelessWidget {
       selected: selected,
       lifted: lifted,
       fallbackItemId: legacyItemId(product),
+    );
+  }
+}
+
+class _FloatingVectorArt extends StatelessWidget {
+  const _FloatingVectorArt({
+    required this.itemId,
+    required this.tint,
+    required this.size,
+    required this.selected,
+    required this.lifted,
+  });
+
+  final String itemId;
+  final Color tint;
+  final double size;
+  final bool selected;
+  final bool lifted;
+
+  @override
+  Widget build(BuildContext context) {
+    final blur = lifted ? 10.0 : selected ? 8.0 : 6.0;
+    final dropY = lifted ? 7.0 : selected ? 5.0 : 4.0;
+    final shadowAlpha = lifted ? 0.42 : selected ? 0.38 : 0.34;
+    final cell = MatchArtMetrics.cellExtent(size);
+    final art = CustomPaint(
+      size: Size.square(size),
+      painter: ItemPainter(itemId: itemId, outlined: false),
+    );
+
+    return SizedBox(
+      width: cell,
+      height: cell,
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Transform.translate(
+            offset: Offset(0, dropY),
+            child: ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+              child: ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  WoodenColors.grooveDeep.withValues(alpha: shadowAlpha),
+                  BlendMode.srcIn,
+                ),
+                child: art,
+              ),
+            ),
+          ),
+          if (selected)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: tint.withValues(alpha: 0.85),
+                  width: 3,
+                ),
+              ),
+              child: SizedBox(width: cell * 0.92, height: cell * 0.92),
+            ),
+          art,
+        ],
+      ),
     );
   }
 }
@@ -140,6 +217,12 @@ class _ProductImage extends StatelessWidget {
       alignment: Alignment.center,
       filterQuality: FilterQuality.high,
       errorBuilder: (context, error, stackTrace) {
+        if (_isTeachingVisualId(pictogramItemId)) {
+          return CustomPaint(
+            size: Size.square(size),
+            painter: ItemPainter(itemId: pictogramItemId, outlined: false),
+          );
+        }
         final legacy = fallbackItemId;
         if (legacy != null) {
           return MatchFloatingArt(

@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/item_lesson.dart';
 import 'tone_synth.dart';
+import 'wav_playback_source.dart';
 
 /// Plays the app's sound effects and background music.
 ///
@@ -54,7 +55,7 @@ class AudioHub {
       if (epoch != _tapEpoch) {
         return;
       }
-      await player.play(BytesSource(bytes, mimeType: 'audio/wav'));
+      await player.play(wavPlaybackSource(bytes, bucket: 'tap'));
     } catch (_) {}
   }
 
@@ -96,7 +97,7 @@ class AudioHub {
   /// Android low-latency mode uses SoundPool, which does not report playback
   /// completion and struggles with longer WAV cues — use MediaPlayer for SFX.
   Future<void> _configurePlatformAudio() async {
-    if (_inTest || _audioConfigured) {
+    if (_inTest || kIsWeb || _audioConfigured) {
       return;
     }
     _audioConfigured = true;
@@ -126,7 +127,9 @@ class AudioHub {
       return;
     }
     try {
-      await player.setPlayerMode(PlayerMode.mediaPlayer);
+      if (!kIsWeb) {
+        await player.setPlayerMode(PlayerMode.mediaPlayer);
+      }
       await player.setReleaseMode(ReleaseMode.stop);
       await player.setVolume(0.7);
     } catch (_) {}
@@ -138,10 +141,35 @@ class AudioHub {
       return;
     }
     try {
-      await player.setPlayerMode(PlayerMode.mediaPlayer);
+      if (!kIsWeb) {
+        await player.setPlayerMode(PlayerMode.mediaPlayer);
+      }
       await player.setReleaseMode(ReleaseMode.stop);
       await player.setVolume(0.78);
     } catch (_) {}
+  }
+
+  /// On web, [audioplayers_web] tears down the `<audio>` element on [stop]; any
+  /// overlapping [play] can surface as an empty `src` MediaError.
+  Future<void> _playWav(
+    AudioPlayer player,
+    String bucket,
+    Uint8List bytes, {
+    bool stopFirst = true,
+    bool fireAndForget = false,
+  }) async {
+    Future<void> run() async {
+      if (stopFirst) {
+        await player.stop();
+      }
+      await player.play(wavPlaybackSource(bytes, bucket: bucket));
+    }
+
+    if (kIsWeb || !fireAndForget) {
+      await run();
+      return;
+    }
+    unawaited(run());
   }
 
   Future<void> _warmWorldCues() async {
@@ -267,7 +295,7 @@ class AudioHub {
       }
       await player.setReleaseMode(ReleaseMode.loop);
       await player.setVolume(0.14);
-      await player.play(BytesSource(loop, mimeType: 'audio/wav'));
+      await _playWav(player, 'music', loop, stopFirst: false);
       _musicOn = true;
     } catch (_) {}
   }
@@ -299,14 +327,17 @@ class AudioHub {
       }
       if (immediate) {
         // Do not stop the current note: tap must feel instant even mid-speech.
-        unawaited(
-          player.play(BytesSource(bytes, mimeType: 'audio/wav')),
+        await _playWav(
+          player,
+          'sfx',
+          bytes,
+          stopFirst: false,
+          fireAndForget: !kIsWeb,
         );
         return;
       }
       if (awaitCompletion) {
-        await player.stop();
-        await player.play(BytesSource(bytes, mimeType: 'audio/wav'));
+        await _playWav(player, 'sfx', bytes);
         final clip = ToneSynth.wavDuration(bytes);
         final wait = clip == Duration.zero
             ? const Duration(milliseconds: 400)
@@ -317,10 +348,12 @@ class AudioHub {
         ]);
         return;
       }
-      // Stop the previous note but do not wait for playback to finish.
-      unawaited(player.stop());
-      unawaited(
-        player.play(BytesSource(bytes, mimeType: 'audio/wav')),
+      // Stop the previous note but do not wait for playback to finish (native).
+      await _playWav(
+        player,
+        'sfx',
+        bytes,
+        fireAndForget: !kIsWeb,
       );
     } catch (_) {}
   }
