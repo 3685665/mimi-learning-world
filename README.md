@@ -19,16 +19,30 @@ flutter run
 
 ### Web build
 
+Clothes-style play shell (menu, start video, lottie) lives under `assets/clothes/` and
+`assets/lottie/`. Copy once from **mimi-kids-clothes** on your Desktop:
+
 ```bash
-flutter build web --no-wasm-dry-run
+python tool/sync_play_chrome.py
+flutter pub get
+flutter build web --release --no-wasm-dry-run
+```
+
+Or on Windows:
+
+```powershell
+.\build_web.ps1
+# full clean + serve:
+.\run_web_fresh.ps1
 ```
 
 Output: `build/web/`.
 
 **Notes:**
 
-- Game catalog JSON no longer uses Freezed (Dart 3.13 + web compiler fix).
-- SQLite on web requires `web/sqlite3.wasm` and `web/drift_worker.js` (committed in repo). Regenerate worker after drift upgrade: `dart compile js -O2 -o web/drift_worker.js tool/compile_drift_worker.dart`
+- Use `--no-wasm-dry-run` so Flutter does not treat the wasm dry-run as a failed build.
+- Game categories and product art are only under `assets/mimi/` (this app’s content).
+- The Riverpod/Drift scaffold under `lib/app/` is legacy; web entry is `lib/main.dart` → Clothes play stack.
 
 Default parent PIN: `1234` (change in parent dashboard).
 

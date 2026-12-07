@@ -1,0 +1,27 @@
+Celebration animations bundled in this folder are from LottieFiles
+(https://lottiefiles.com) under the Lottie Simple License
+(https://lottiefiles.com/page/license). Commercial use in this app is permitted.
+
+Files and sources (free animations selected for this app):
+- fireworks_teal_red.lottie
+  https://lottiefiles.com/free-animation/fireworks-teal-and-red-lPo0ITloUx
+- celebration_01.lottie
+  https://lottiefiles.com/free-animation/celebration-6VFgJeZ9bs
+- celebration_02.lottie
+  https://lottiefiles.com/free-animation/celebration-A4od3Azk5z
+- animation_celebrate.lottie
+  https://lottiefiles.com/free-animation/animation-celebrate-B3QT9XNXtp
+- pink_confetti.lottie
+  https://lottiefiles.com/free-animation/pink-confetti-yadiqsW3Zg
+- confetti.lottie
+  https://lottiefiles.com/free-animation/confetti-qWAa4cIOAE
+- free_fireworks.lottie
+  https://lottiefiles.com/free-animation/free-fireworks-K75yamr7ee
+- balloons_flying_up.lottie
+  https://lottiefiles.com/free-animation/ballons-flying-up-De6ui9SvaD
+- ribbon_celebration.lottie
+  https://lottiefiles.com/free-animation/ribboncelebration-grTXP2fUsO
+- celebrations_animation.lottie
+  https://lottiefiles.com/free-animation/celebrations-animation-qf7yeDb4v0
+- celebration_0101ft.lottie
+  https://lottiefiles.com/free-animation/0101ft-03-r51m10DLlQ

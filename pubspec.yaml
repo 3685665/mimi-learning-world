@@ -29,6 +29,12 @@ dependencies:
   flutter_tts: ^4.2.3
   google_fonts: ^6.2.1
   uuid: ^4.5.1
+  audioplayers: ^6.5.1
+  video_player: ^2.14.0
+  lottie: ^3.6.1
+  in_app_purchase: ^3.2.0
+  share_plus: ^11.0.0
+  url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:
@@ -45,8 +51,66 @@ flutter:
   assets:
     - assets/data/
     - assets/mimi/categories/
-    - assets/mimi/products/
-    - assets/mimi/games/
+    # Flutter bundles only direct children; list each category folder:
+    - assets/mimi/products/alphabet/
+    - assets/mimi/products/animals/
+    - assets/mimi/products/body/
+    - assets/mimi/products/clothes/
+    - assets/mimi/products/colors_shapes/
+    - assets/mimi/products/daily_routines/
+    - assets/mimi/products/emotions/
+    - assets/mimi/products/food/
+    - assets/mimi/products/home/
+    - assets/mimi/products/numbers/
+    - assets/mimi/products/professions/
+    - assets/mimi/products/shopping/
+    - assets/mimi/products/social_skills/
+    - assets/mimi/products/vehicles/
+    - assets/mimi/products/weather/
+    - assets/mimi/games/alphabet/
+    - assets/mimi/games/animals/
+    - assets/mimi/games/body/
+    - assets/mimi/games/clothes/
+    - assets/mimi/games/colors_shapes/
+    - assets/mimi/games/daily_routines/
+    - assets/mimi/games/emotions/
+    - assets/mimi/games/food/
+    - assets/mimi/games/home/
+    - assets/mimi/games/numbers/
+    - assets/mimi/games/professions/
+    - assets/mimi/games/shopping/
+    - assets/mimi/games/social_skills/
+    - assets/mimi/games/vehicles/
+    - assets/mimi/games/weather/
     - assets/mimi/characters/
+    # Shared Clothes play chrome (menu, start, dock) — categories/products stay under assets/mimi/.
+    - assets/clothes/images/start/
+    - assets/clothes/images/ui/
     - assets/images/ui/
+    - assets/images/ui/mimi/
+    - assets/images/ui/sky/
+    - assets/images/coloring/
+    - assets/video/
+    - assets/video/opening.mp4
+    - assets/lottie/fireworks_teal_red.lottie
+    - assets/lottie/celebration_01.lottie
+    - assets/lottie/celebration_02.lottie
+    - assets/lottie/animation_celebrate.lottie
+    - assets/lottie/pink_confetti.lottie
+    - assets/lottie/confetti.lottie
+    - assets/lottie/free_fireworks.lottie
+    - assets/lottie/balloons_flying_up.lottie
+    - assets/lottie/ribbon_celebration.lottie
+    - assets/lottie/celebrations_animation.lottie
+    - assets/lottie/celebration_0101ft.lottie
+    - assets/lottie/LICENSE.txt
     - assets/audio/feedback/
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fredoka-Bold.ttf
+          weight: 700

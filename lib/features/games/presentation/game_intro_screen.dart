@@ -65,8 +65,20 @@ class GameIntroScreen extends ConsumerWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'No timer. Play as many times as you like.',
+                Text(
+                  CatalogCopy.gameHowToPlay(
+                    context,
+                    game.id,
+                    mechanicWire: game.mechanic,
+                  ),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  Localizations.localeOf(context).languageCode == 'tr'
+                      ? 'Zamanlayıcı yok. İstediğin kadar tekrar oynayabilirsin.'
+                      : 'No timer. Play as many times as you like.',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),

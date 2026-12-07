@@ -1,12 +1,12 @@
 {
-    "name": "mimi_learning_world",
-    "short_name": "mimi_learning_world",
+    "name": "Mimi Learning World",
+    "short_name": "Mimi Learn",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#FFF6EE",
+    "theme_color": "#83C9BB",
+    "description": "Sensory-friendly learning mini-games for children. Calm, offline-friendly, no ads.",
+    "orientation": "landscape",
     "prefer_related_applications": false,
     "icons": [
         {

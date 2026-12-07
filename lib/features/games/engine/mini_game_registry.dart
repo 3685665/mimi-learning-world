@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'game_config.dart';
-import '../presentation/generic_mini_game_screen.dart';
+import '../presentation/mechanic_game_screen.dart';
 
 typedef MiniGameBuilder = Widget Function(
   BuildContext context,
@@ -20,7 +20,7 @@ class MiniGameRegistry {
     required GameConfig config,
     required VoidCallback onCompleted,
   }) {
-    return GenericMiniGameScreen(
+    return MechanicGameScreen(
       config: config,
       onCompleted: onCompleted,
     );

@@ -216,6 +216,235 @@ def collect_category_products(category_id: str) -> list[Path]:
     return collected[:15]
 
 
+def folder_item_specs(
+    project_key: str, rel_folder: str, *, start: int = 0, count: int = GAMEPLAY_ITEM_COUNT
+) -> list[tuple[str, str]]:
+    folder = resolve_path(project_key, rel_folder)
+    if not folder.is_dir():
+        return []
+    files = sorted(folder.glob("*.webp"))
+    picked = files[start : start + count]
+    base = rel_folder.rstrip("/")
+    return [(project_key, f"{base}/{f.name}") for f in picked]
+
+
+def interleave_pairs(
+    left: list[tuple[str, str]],
+    right: list[tuple[str, str]],
+    *,
+    pairs: int = 3,
+) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for i in range(pairs):
+        if i < len(left):
+            out.append(left[i])
+        if i < len(right):
+            out.append(right[i])
+    return out[:GAMEPLAY_ITEM_COUNT]
+
+
+def build_game_item_specs() -> dict[str, list[tuple[str, str]]]:
+    """Ordered six-tuples per game id (from sibling Mimi apps)."""
+    specs: dict[str, list[tuple[str, str]]] = {}
+    wash = "assets/daily/images/products/wash_care"
+    wake = "assets/daily/images/products/wake_morning"
+    rest = "assets/daily/images/products/rest_night"
+    specs["brush_teeth"] = folder_item_specs("daily", wash, start=0)
+    specs["wash_hands"] = folder_item_specs("daily", wash, start=6)
+    specs["morning_routine"] = folder_item_specs("daily", wake)
+    specs["bedtime_routine"] = folder_item_specs("daily", rest)
+    specs["toilet_routine"] = folder_item_specs(
+        "home", "assets/home/images/products/bathroom"
+    )
+    specs["make_a_plate"] = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/fruits"
+    )
+    specs["grocery_shopping"] = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/vegetables"
+    )
+    specs["dress_up"] = folder_item_specs(
+        "clothes", "assets/clothes/images/products/dress_up"
+    )
+    specs["kitchen_helper"] = folder_item_specs(
+        "home", "assets/home/images/products/kitchen"
+    )
+    specs["shopping_list"] = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/bakery"
+    )
+    specs["checkout"] = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/drinks"
+    )
+    specs["dress_for_weather"] = folder_item_specs(
+        "clothes", "assets/clothes/images/products/outerwear"
+    )
+    specs["dress_worker"] = folder_item_specs(
+        "people", "assets/people_feelings/images/products/jobs"
+    )
+    fruits = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/fruits", count=3
+    )
+    veggies = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/vegetables", count=3
+    )
+    specs["fruit_or_vegetable"] = fruits + veggies
+    land = folder_item_specs(
+        "vehicles", "assets/vehicles/images/products/road", count=2
+    )
+    air = folder_item_specs(
+        "vehicles", "assets/vehicles/images/products/air", count=2
+    )
+    sea = folder_item_specs(
+        "vehicles", "assets/vehicles/images/products/sea", count=2
+    )
+    specs["land_air_sea"] = land + air + sea
+    season = folder_item_specs("myworld", "assets/images/items", count=15)
+    specs["season_sorting"] = season[:6] if season else []
+
+    homes = folder_item_specs(
+        "home", "assets/home/images/products/house_garden", count=3
+    )
+    pets = folder_item_specs(
+        "animals", "assets/animals/images/products/pets", count=3
+    )
+    specs["animal_homes"] = interleave_pairs(homes, pets)
+    farm = folder_item_specs(
+        "animals", "assets/animals/images/products/farm", count=3
+    )
+    specs["animal_food"] = interleave_pairs(pets, farm)
+    specs["animal_sounds"] = interleave_pairs(
+        pets,
+        folder_item_specs("animals", "assets/animals/images/products/pets", start=3, count=3),
+    )
+    colors = folder_item_specs("myworld", "assets/images/items", count=12)
+    colors = [c for c in colors if "color" in c[1].lower()][:3]
+    specs["food_by_color"] = interleave_pairs(
+        colors,
+        folder_item_specs(
+            "supermarket", "assets/supermarket/images/products/fruits", count=3
+        ),
+    )
+    specs["weather_clothes"] = interleave_pairs(
+        [c for c in season if "weather" in c[1].lower()][:3],
+        folder_item_specs("clothes", "assets/clothes/images/products/outerwear", count=3),
+    )
+    feelings = folder_item_specs(
+        "people", "assets/people_feelings/images/products/feelings", count=3
+    )
+    specs["name_emotion"] = interleave_pairs(
+        feelings,
+        folder_item_specs(
+            "people", "assets/people_feelings/images/products/feelings", start=3, count=3
+        ),
+    )
+    specs["how_do_i_feel"] = interleave_pairs(
+        folder_item_specs(
+            "people", "assets/people_feelings/images/products/feeling_verbs", count=3
+        ),
+        feelings,
+    )
+    specs["what_helps_me"] = interleave_pairs(feelings, feelings)
+    specs["five_senses"] = interleave_pairs(
+        folder_item_specs("people", "assets/people_feelings/images/products/face", count=3),
+        folder_item_specs("people", "assets/people_feelings/images/products/body", count=3),
+    )
+    specs["home_safety"] = interleave_pairs(
+        folder_item_specs("home", "assets/home/images/products/home_parts", count=3),
+        folder_item_specs("home", "assets/home/images/products/bathroom", count=3),
+    )
+    specs["tools_for_jobs"] = interleave_pairs(
+        folder_item_specs("people", "assets/people_feelings/images/products/jobs", count=3),
+        folder_item_specs("people", "assets/people_feelings/images/products/jobs", start=3, count=3),
+    )
+    specs["who_does_what"] = interleave_pairs(
+        folder_item_specs(
+            "people", "assets/people_feelings/images/products/social_verbs", count=3
+        ),
+        folder_item_specs("people", "assets/people_feelings/images/products/jobs", count=3),
+    )
+    specs["complete_vehicle"] = interleave_pairs(land, land)
+    specs["vehicle_sounds"] = interleave_pairs(
+        folder_item_specs(
+            "vehicles", "assets/vehicles/images/products/emergency", count=3
+        ),
+        folder_item_specs("vehicles", "assets/vehicles/images/products/road", count=3),
+    )
+    letters = folder_item_specs("myworld", "assets/images/items", count=26)
+    letters = [x for x in letters if "/letter" in x[1].lower()][:6]
+    specs["first_letter"] = letters + folder_item_specs(
+        "myworld", "assets/images/items", count=6
+    )[:6]
+    specs["letter_sounds"] = letters[:6] if letters else []
+    specs["find_letter"] = letters[:6] if letters else []
+    specs["find_object"] = folder_item_specs(
+        "home", "assets/home/images/products/living_room"
+    )
+    specs["find_product"] = folder_item_specs(
+        "supermarket", "assets/supermarket/images/products/fruits"
+    )
+    specs["emotion_stories"] = folder_item_specs(
+        "people", "assets/people_feelings/images/products/feeling_verbs"
+    )
+    specs["color_match"] = interleave_pairs(colors[:3], colors[:3])
+    specs["find_the_color"] = specs["food_by_color"]
+    specs["body_actions"] = interleave_pairs(
+        folder_item_specs("daily", "assets/daily/images/products/move_body", count=3),
+        folder_item_specs("people", "assets/people_feelings/images/products/body", count=3),
+    )
+    specs["room_sorting"] = interleave_pairs(
+        folder_item_specs("home", "assets/home/images/products/living_room", count=3),
+        folder_item_specs("home", "assets/home/images/products/bedroom", count=3),
+    )
+    specs["clean_my_room"] = interleave_pairs(
+        folder_item_specs("home", "assets/home/images/products/kids_room", count=3),
+        folder_item_specs("home", "assets/home/images/products/living_room", count=3),
+    )
+    specs["sort_clothes"] = interleave_pairs(
+        folder_item_specs("clothes", "assets/clothes/images/products/tops", count=3),
+        folder_item_specs("clothes", "assets/clothes/images/products/footwear", count=3),
+    )
+    specs["organize_wardrobe"] = interleave_pairs(
+        folder_item_specs("clothes", "assets/clothes/images/products/tops", count=3),
+        folder_item_specs("home", "assets/home/images/products/bedroom", count=3),
+    )
+    specs["say_hello"] = folder_item_specs(
+        "people", "assets/people_feelings/images/products/polite_words"
+    )
+    specs["ask_for_help"] = specs["say_hello"]
+    specs["taking_turns"] = folder_item_specs(
+        "people", "assets/people_feelings/images/products/social_verbs"
+    )
+    specs["everyday_conversations"] = specs["taking_turns"]
+    specs["personal_space"] = specs["taking_turns"]
+    specs["community_helpers"] = folder_item_specs(
+        "people", "assets/people_feelings/images/products/jobs"
+    )
+    specs["coin_match"] = folder_item_specs("myworld", "assets/images/items", count=6)
+    specs["weather_puzzle"] = [
+        x for x in season if "weather" in x[1].lower()
+    ][:6] or season[:6]
+    day = [x for x in season if x[1].lower().split("/")[-1].startswith("time")][:6]
+    specs["build_a_day"] = day or season[:6]
+
+    return {k: v for k, v in specs.items() if v}
+
+
+GAME_ITEM_SPECS = build_game_item_specs()
+
+
+def copy_gameplay_items(
+    gid: str, cid: str, specs: list[tuple[str, str]]
+) -> list[str]:
+    assets: list[str] = []
+    for i, (pkey, rel) in enumerate(specs):
+        src = resolve_path(pkey, rel)
+        assets.append(
+            copy_asset(src, PRODUCT_DIR / cid / f"{gid}_item{i}.webp")
+        )
+    while len(assets) < GAMEPLAY_ITEM_COUNT:
+        assets.append(assets[-1])
+    return assets[:GAMEPLAY_ITEM_COUNT]
+
+
 def pick_fallback(category_id: str, index: int) -> Path:
     pool = CATEGORY_POOLS.get(category_id, [])
     if pool:
@@ -278,18 +507,31 @@ def main() -> None:
         except (FileNotFoundError, KeyError) as exc:
             missing.append(f"game:{gid}:{exc}")
 
-        pool = category_product_assets.get(cid) or []
-        if pool:
-            start = (slot * GAMEPLAY_ITEM_COUNT) % len(pool)
-            items = [pool[(start + i) % len(pool)] for i in range(GAMEPLAY_ITEM_COUNT)]
-            visuals["gameItems"][gid] = items
-        elif gid in GAME_OVERRIDES:
-            pkey, rel = GAME_OVERRIDES[gid]
+        if gid in GAME_ITEM_SPECS:
             try:
-                asset = copy_asset(resolve_path(pkey, rel), PRODUCT_DIR / cid / f"{gid}_0.webp")
-                visuals["gameItems"][gid] = [asset] * GAMEPLAY_ITEM_COUNT
+                visuals["gameItems"][gid] = copy_gameplay_items(
+                    gid, cid, GAME_ITEM_SPECS[gid]
+                )
             except FileNotFoundError as exc:
                 missing.append(f"gameItems:{gid}:{exc}")
+        else:
+            pool = category_product_assets.get(cid) or []
+            if pool:
+                start = (slot * GAMEPLAY_ITEM_COUNT) % len(pool)
+                items = [
+                    pool[(start + i) % len(pool)] for i in range(GAMEPLAY_ITEM_COUNT)
+                ]
+                visuals["gameItems"][gid] = items
+            elif gid in GAME_OVERRIDES:
+                pkey, rel = GAME_OVERRIDES[gid]
+                try:
+                    asset = copy_asset(
+                        resolve_path(pkey, rel),
+                        PRODUCT_DIR / cid / f"{gid}_0.webp",
+                    )
+                    visuals["gameItems"][gid] = [asset] * GAMEPLAY_ITEM_COUNT
+                except FileNotFoundError as exc:
+                    missing.append(f"gameItems:{gid}:{exc}")
 
     OUT_VISUALS.write_text(json.dumps(visuals, indent=2), encoding="utf-8")
     product_count = sum(len(v) for v in visuals["categoryProducts"].values())

@@ -1043,28 +1043,28 @@
       "assets/mimi/products/animals/parrot.webp"
     ],
     "animal_homes": [
-      "assets/mimi/products/animals/puppy.webp",
-      "assets/mimi/products/animals/tropical_fish.webp",
-      "assets/mimi/products/animals/turtle.webp",
-      "assets/mimi/products/animals/budgie.webp",
-      "assets/mimi/products/animals/canary.webp",
-      "assets/mimi/products/animals/cat.webp"
+      "assets/mimi/products/animals/animal_homes_item0.webp",
+      "assets/mimi/products/animals/animal_homes_item1.webp",
+      "assets/mimi/products/animals/animal_homes_item2.webp",
+      "assets/mimi/products/animals/animal_homes_item3.webp",
+      "assets/mimi/products/animals/animal_homes_item4.webp",
+      "assets/mimi/products/animals/animal_homes_item5.webp"
     ],
     "animal_sounds": [
-      "assets/mimi/products/animals/chinchilla.webp",
-      "assets/mimi/products/animals/corn_snake.webp",
-      "assets/mimi/products/animals/dog.webp",
-      "assets/mimi/products/animals/ferret.webp",
-      "assets/mimi/products/animals/goldfish.webp",
-      "assets/mimi/products/animals/guinea_pig.webp"
+      "assets/mimi/products/animals/animal_sounds_item0.webp",
+      "assets/mimi/products/animals/animal_sounds_item1.webp",
+      "assets/mimi/products/animals/animal_sounds_item2.webp",
+      "assets/mimi/products/animals/animal_sounds_item3.webp",
+      "assets/mimi/products/animals/animal_sounds_item4.webp",
+      "assets/mimi/products/animals/animal_sounds_item5.webp"
     ],
     "animal_food": [
-      "assets/mimi/products/animals/hamster.webp",
-      "assets/mimi/products/animals/kitten.webp",
-      "assets/mimi/products/animals/parrot.webp",
-      "assets/mimi/products/animals/puppy.webp",
-      "assets/mimi/products/animals/tropical_fish.webp",
-      "assets/mimi/products/animals/turtle.webp"
+      "assets/mimi/products/animals/animal_food_item0.webp",
+      "assets/mimi/products/animals/animal_food_item1.webp",
+      "assets/mimi/products/animals/animal_food_item2.webp",
+      "assets/mimi/products/animals/animal_food_item3.webp",
+      "assets/mimi/products/animals/animal_food_item4.webp",
+      "assets/mimi/products/animals/animal_food_item5.webp"
     ],
     "fruit_match": [
       "assets/mimi/products/food/apple.webp",
@@ -1075,84 +1075,84 @@
       "assets/mimi/products/food/kiwi.webp"
     ],
     "fruit_or_vegetable": [
-      "assets/mimi/products/food/lemon.webp",
-      "assets/mimi/products/food/mandarin.webp",
-      "assets/mimi/products/food/melon.webp",
-      "assets/mimi/products/food/orange.webp",
-      "assets/mimi/products/food/peach.webp",
-      "assets/mimi/products/food/pear.webp"
+      "assets/mimi/products/food/fruit_or_vegetable_item0.webp",
+      "assets/mimi/products/food/fruit_or_vegetable_item1.webp",
+      "assets/mimi/products/food/fruit_or_vegetable_item2.webp",
+      "assets/mimi/products/food/fruit_or_vegetable_item3.webp",
+      "assets/mimi/products/food/fruit_or_vegetable_item4.webp",
+      "assets/mimi/products/food/fruit_or_vegetable_item5.webp"
     ],
     "make_a_plate": [
-      "assets/mimi/products/food/pineapple.webp",
-      "assets/mimi/products/food/strawberry.webp",
-      "assets/mimi/products/food/watermelon.webp",
-      "assets/mimi/products/food/apple.webp",
-      "assets/mimi/products/food/banana.webp",
-      "assets/mimi/products/food/cherry.webp"
+      "assets/mimi/products/food/make_a_plate_item0.webp",
+      "assets/mimi/products/food/make_a_plate_item1.webp",
+      "assets/mimi/products/food/make_a_plate_item2.webp",
+      "assets/mimi/products/food/make_a_plate_item3.webp",
+      "assets/mimi/products/food/make_a_plate_item4.webp",
+      "assets/mimi/products/food/make_a_plate_item5.webp"
     ],
     "grocery_shopping": [
-      "assets/mimi/products/food/coconut.webp",
-      "assets/mimi/products/food/grape.webp",
-      "assets/mimi/products/food/kiwi.webp",
-      "assets/mimi/products/food/lemon.webp",
-      "assets/mimi/products/food/mandarin.webp",
-      "assets/mimi/products/food/melon.webp"
+      "assets/mimi/products/food/grocery_shopping_item0.webp",
+      "assets/mimi/products/food/grocery_shopping_item1.webp",
+      "assets/mimi/products/food/grocery_shopping_item2.webp",
+      "assets/mimi/products/food/grocery_shopping_item3.webp",
+      "assets/mimi/products/food/grocery_shopping_item4.webp",
+      "assets/mimi/products/food/grocery_shopping_item5.webp"
     ],
     "food_by_color": [
-      "assets/mimi/products/food/orange.webp",
-      "assets/mimi/products/food/peach.webp",
-      "assets/mimi/products/food/pear.webp",
-      "assets/mimi/products/food/pineapple.webp",
-      "assets/mimi/products/food/strawberry.webp",
-      "assets/mimi/products/food/watermelon.webp"
+      "assets/mimi/products/food/food_by_color_item0.webp",
+      "assets/mimi/products/food/food_by_color_item1.webp",
+      "assets/mimi/products/food/food_by_color_item2.webp",
+      "assets/mimi/products/food/food_by_color_item2.webp",
+      "assets/mimi/products/food/food_by_color_item2.webp",
+      "assets/mimi/products/food/food_by_color_item2.webp"
     ],
     "brush_teeth": [
-      "assets/mimi/products/daily_routines/bath_to_clothes.webp",
-      "assets/mimi/products/daily_routines/brush_teeth.webp",
-      "assets/mimi/products/daily_routines/check_nails.webp",
-      "assets/mimi/products/daily_routines/comb_hair.webp",
-      "assets/mimi/products/daily_routines/dry_hands.webp",
-      "assets/mimi/products/daily_routines/dry_with_towel.webp"
+      "assets/mimi/products/daily_routines/brush_teeth_item0.webp",
+      "assets/mimi/products/daily_routines/brush_teeth_item1.webp",
+      "assets/mimi/products/daily_routines/brush_teeth_item2.webp",
+      "assets/mimi/products/daily_routines/brush_teeth_item3.webp",
+      "assets/mimi/products/daily_routines/brush_teeth_item4.webp",
+      "assets/mimi/products/daily_routines/brush_teeth_item5.webp"
     ],
     "wash_hands": [
-      "assets/mimi/products/daily_routines/feel_clean.webp",
-      "assets/mimi/products/daily_routines/look_mirror.webp",
-      "assets/mimi/products/daily_routines/pick_clean_clothes.webp",
-      "assets/mimi/products/daily_routines/soap_bubbles.webp",
-      "assets/mimi/products/daily_routines/take_shower.webp",
-      "assets/mimi/products/daily_routines/towel_hands.webp"
+      "assets/mimi/products/daily_routines/wash_hands_item0.webp",
+      "assets/mimi/products/daily_routines/wash_hands_item1.webp",
+      "assets/mimi/products/daily_routines/wash_hands_item2.webp",
+      "assets/mimi/products/daily_routines/wash_hands_item3.webp",
+      "assets/mimi/products/daily_routines/wash_hands_item4.webp",
+      "assets/mimi/products/daily_routines/wash_hands_item5.webp"
     ],
     "morning_routine": [
-      "assets/mimi/products/daily_routines/wash_face.webp",
-      "assets/mimi/products/daily_routines/wash_hands.webp",
-      "assets/mimi/products/daily_routines/wipe_nose.webp",
-      "assets/mimi/products/daily_routines/bath_to_clothes.webp",
-      "assets/mimi/products/daily_routines/brush_teeth.webp",
-      "assets/mimi/products/daily_routines/check_nails.webp"
+      "assets/mimi/products/daily_routines/morning_routine_item0.webp",
+      "assets/mimi/products/daily_routines/morning_routine_item1.webp",
+      "assets/mimi/products/daily_routines/morning_routine_item2.webp",
+      "assets/mimi/products/daily_routines/morning_routine_item3.webp",
+      "assets/mimi/products/daily_routines/morning_routine_item4.webp",
+      "assets/mimi/products/daily_routines/morning_routine_item5.webp"
     ],
     "bedtime_routine": [
-      "assets/mimi/products/daily_routines/comb_hair.webp",
-      "assets/mimi/products/daily_routines/dry_hands.webp",
-      "assets/mimi/products/daily_routines/dry_with_towel.webp",
-      "assets/mimi/products/daily_routines/feel_clean.webp",
-      "assets/mimi/products/daily_routines/look_mirror.webp",
-      "assets/mimi/products/daily_routines/pick_clean_clothes.webp"
+      "assets/mimi/products/daily_routines/bedtime_routine_item0.webp",
+      "assets/mimi/products/daily_routines/bedtime_routine_item1.webp",
+      "assets/mimi/products/daily_routines/bedtime_routine_item2.webp",
+      "assets/mimi/products/daily_routines/bedtime_routine_item3.webp",
+      "assets/mimi/products/daily_routines/bedtime_routine_item4.webp",
+      "assets/mimi/products/daily_routines/bedtime_routine_item5.webp"
     ],
     "toilet_routine": [
-      "assets/mimi/products/daily_routines/soap_bubbles.webp",
-      "assets/mimi/products/daily_routines/take_shower.webp",
-      "assets/mimi/products/daily_routines/towel_hands.webp",
-      "assets/mimi/products/daily_routines/wash_face.webp",
-      "assets/mimi/products/daily_routines/wash_hands.webp",
-      "assets/mimi/products/daily_routines/wipe_nose.webp"
+      "assets/mimi/products/daily_routines/toilet_routine_item0.webp",
+      "assets/mimi/products/daily_routines/toilet_routine_item1.webp",
+      "assets/mimi/products/daily_routines/toilet_routine_item2.webp",
+      "assets/mimi/products/daily_routines/toilet_routine_item3.webp",
+      "assets/mimi/products/daily_routines/toilet_routine_item4.webp",
+      "assets/mimi/products/daily_routines/toilet_routine_item5.webp"
     ],
     "dress_up": [
-      "assets/mimi/products/clothes/apron.webp",
-      "assets/mimi/products/clothes/blouse.webp",
-      "assets/mimi/products/clothes/cardigan.webp",
-      "assets/mimi/products/clothes/hoodie.webp",
-      "assets/mimi/products/clothes/long_sleeve_shirt.webp",
-      "assets/mimi/products/clothes/plaid_shirt.webp"
+      "assets/mimi/products/clothes/dress_up_item0.webp",
+      "assets/mimi/products/clothes/dress_up_item1.webp",
+      "assets/mimi/products/clothes/dress_up_item2.webp",
+      "assets/mimi/products/clothes/dress_up_item3.webp",
+      "assets/mimi/products/clothes/dress_up_item4.webp",
+      "assets/mimi/products/clothes/dress_up_item5.webp"
     ],
     "sock_match": [
       "assets/mimi/products/clothes/polo_shirt.webp",
@@ -1163,28 +1163,28 @@
       "assets/mimi/products/clothes/t_shirt.webp"
     ],
     "weather_clothes": [
-      "assets/mimi/products/clothes/tank_top.webp",
-      "assets/mimi/products/clothes/turtleneck.webp",
-      "assets/mimi/products/clothes/vest.webp",
-      "assets/mimi/products/clothes/apron.webp",
-      "assets/mimi/products/clothes/blouse.webp",
-      "assets/mimi/products/clothes/cardigan.webp"
+      "assets/mimi/products/clothes/weather_clothes_item0.webp",
+      "assets/mimi/products/clothes/weather_clothes_item1.webp",
+      "assets/mimi/products/clothes/weather_clothes_item2.webp",
+      "assets/mimi/products/clothes/weather_clothes_item2.webp",
+      "assets/mimi/products/clothes/weather_clothes_item2.webp",
+      "assets/mimi/products/clothes/weather_clothes_item2.webp"
     ],
     "sort_clothes": [
-      "assets/mimi/products/clothes/hoodie.webp",
-      "assets/mimi/products/clothes/long_sleeve_shirt.webp",
-      "assets/mimi/products/clothes/plaid_shirt.webp",
-      "assets/mimi/products/clothes/polo_shirt.webp",
-      "assets/mimi/products/clothes/raincoat_top.webp",
-      "assets/mimi/products/clothes/striped_shirt.webp"
+      "assets/mimi/products/clothes/sort_clothes_item0.webp",
+      "assets/mimi/products/clothes/sort_clothes_item1.webp",
+      "assets/mimi/products/clothes/sort_clothes_item2.webp",
+      "assets/mimi/products/clothes/sort_clothes_item3.webp",
+      "assets/mimi/products/clothes/sort_clothes_item4.webp",
+      "assets/mimi/products/clothes/sort_clothes_item5.webp"
     ],
     "organize_wardrobe": [
-      "assets/mimi/products/clothes/sweater.webp",
-      "assets/mimi/products/clothes/sweatshirt.webp",
-      "assets/mimi/products/clothes/t_shirt.webp",
-      "assets/mimi/products/clothes/tank_top.webp",
-      "assets/mimi/products/clothes/turtleneck.webp",
-      "assets/mimi/products/clothes/vest.webp"
+      "assets/mimi/products/clothes/organize_wardrobe_item0.webp",
+      "assets/mimi/products/clothes/organize_wardrobe_item1.webp",
+      "assets/mimi/products/clothes/organize_wardrobe_item2.webp",
+      "assets/mimi/products/clothes/organize_wardrobe_item3.webp",
+      "assets/mimi/products/clothes/organize_wardrobe_item4.webp",
+      "assets/mimi/products/clothes/organize_wardrobe_item5.webp"
     ],
     "color_match": [
       "assets/mimi/products/colors_shapes/colorBlack.webp",
@@ -1203,12 +1203,12 @@
       "assets/mimi/products/colors_shapes/shapeCrescent.webp"
     ],
     "find_the_color": [
-      "assets/mimi/products/colors_shapes/shapeDiamond.webp",
-      "assets/mimi/products/colors_shapes/shapeHeart.webp",
-      "assets/mimi/products/colors_shapes/shapeHexagon.webp",
-      "assets/mimi/products/colors_shapes/colorBlack.webp",
-      "assets/mimi/products/colors_shapes/colorBlue.webp",
-      "assets/mimi/products/colors_shapes/colorBrown.webp"
+      "assets/mimi/products/colors_shapes/find_the_color_item0.webp",
+      "assets/mimi/products/colors_shapes/find_the_color_item1.webp",
+      "assets/mimi/products/colors_shapes/find_the_color_item2.webp",
+      "assets/mimi/products/colors_shapes/find_the_color_item2.webp",
+      "assets/mimi/products/colors_shapes/find_the_color_item2.webp",
+      "assets/mimi/products/colors_shapes/find_the_color_item2.webp"
     ],
     "build_a_picture": [
       "assets/mimi/products/colors_shapes/colorGold.webp",
@@ -1235,28 +1235,28 @@
       "assets/mimi/products/vehicles/taxi.webp"
     ],
     "land_air_sea": [
-      "assets/mimi/products/vehicles/tram.webp",
-      "assets/mimi/products/vehicles/vehicleBicycle.webp",
-      "assets/mimi/products/vehicles/vehicleBus.webp",
-      "assets/mimi/products/vehicles/vehicleCar.webp",
-      "assets/mimi/products/vehicles/vehicleMotorcycle.webp",
-      "assets/mimi/products/vehicles/vehicleScooter.webp"
+      "assets/mimi/products/vehicles/land_air_sea_item0.webp",
+      "assets/mimi/products/vehicles/land_air_sea_item1.webp",
+      "assets/mimi/products/vehicles/land_air_sea_item2.webp",
+      "assets/mimi/products/vehicles/land_air_sea_item3.webp",
+      "assets/mimi/products/vehicles/land_air_sea_item4.webp",
+      "assets/mimi/products/vehicles/land_air_sea_item5.webp"
     ],
     "complete_vehicle": [
-      "assets/mimi/products/vehicles/vehicleTractor.webp",
-      "assets/mimi/products/vehicles/vehicleTrain.webp",
-      "assets/mimi/products/vehicles/vehicleTruck.webp",
-      "assets/mimi/products/vehicles/caravan.webp",
-      "assets/mimi/products/vehicles/double_decker.webp",
-      "assets/mimi/products/vehicles/metro.webp"
+      "assets/mimi/products/vehicles/complete_vehicle_item0.webp",
+      "assets/mimi/products/vehicles/complete_vehicle_item1.webp",
+      "assets/mimi/products/vehicles/complete_vehicle_item2.webp",
+      "assets/mimi/products/vehicles/complete_vehicle_item3.webp",
+      "assets/mimi/products/vehicles/complete_vehicle_item3.webp",
+      "assets/mimi/products/vehicles/complete_vehicle_item3.webp"
     ],
     "vehicle_sounds": [
-      "assets/mimi/products/vehicles/minibus.webp",
-      "assets/mimi/products/vehicles/semi_truck.webp",
-      "assets/mimi/products/vehicles/taxi.webp",
-      "assets/mimi/products/vehicles/tram.webp",
-      "assets/mimi/products/vehicles/vehicleBicycle.webp",
-      "assets/mimi/products/vehicles/vehicleBus.webp"
+      "assets/mimi/products/vehicles/vehicle_sounds_item0.webp",
+      "assets/mimi/products/vehicles/vehicle_sounds_item1.webp",
+      "assets/mimi/products/vehicles/vehicle_sounds_item2.webp",
+      "assets/mimi/products/vehicles/vehicle_sounds_item3.webp",
+      "assets/mimi/products/vehicles/vehicle_sounds_item4.webp",
+      "assets/mimi/products/vehicles/vehicle_sounds_item5.webp"
     ],
     "traffic_puzzle": [
       "assets/mimi/products/vehicles/vehicleCar.webp",
@@ -1275,116 +1275,116 @@
       "assets/mimi/products/emotions/happy.webp"
     ],
     "name_emotion": [
-      "assets/mimi/products/emotions/proud.webp",
-      "assets/mimi/products/emotions/sad.webp",
-      "assets/mimi/products/emotions/scared.webp",
-      "assets/mimi/products/emotions/shy.webp",
-      "assets/mimi/products/emotions/sick.webp",
-      "assets/mimi/products/emotions/sleepy.webp"
+      "assets/mimi/products/emotions/name_emotion_item0.webp",
+      "assets/mimi/products/emotions/name_emotion_item1.webp",
+      "assets/mimi/products/emotions/name_emotion_item2.webp",
+      "assets/mimi/products/emotions/name_emotion_item3.webp",
+      "assets/mimi/products/emotions/name_emotion_item4.webp",
+      "assets/mimi/products/emotions/name_emotion_item5.webp"
     ],
     "how_do_i_feel": [
-      "assets/mimi/products/emotions/surprised.webp",
-      "assets/mimi/products/emotions/tired.webp",
-      "assets/mimi/products/emotions/worried.webp",
-      "assets/mimi/products/emotions/angry.webp",
-      "assets/mimi/products/emotions/bored.webp",
-      "assets/mimi/products/emotions/calm.webp"
+      "assets/mimi/products/emotions/how_do_i_feel_item0.webp",
+      "assets/mimi/products/emotions/how_do_i_feel_item1.webp",
+      "assets/mimi/products/emotions/how_do_i_feel_item2.webp",
+      "assets/mimi/products/emotions/how_do_i_feel_item3.webp",
+      "assets/mimi/products/emotions/how_do_i_feel_item4.webp",
+      "assets/mimi/products/emotions/how_do_i_feel_item5.webp"
     ],
     "what_helps_me": [
-      "assets/mimi/products/emotions/curious.webp",
-      "assets/mimi/products/emotions/excited.webp",
-      "assets/mimi/products/emotions/happy.webp",
-      "assets/mimi/products/emotions/proud.webp",
-      "assets/mimi/products/emotions/sad.webp",
-      "assets/mimi/products/emotions/scared.webp"
+      "assets/mimi/products/emotions/what_helps_me_item0.webp",
+      "assets/mimi/products/emotions/what_helps_me_item1.webp",
+      "assets/mimi/products/emotions/what_helps_me_item2.webp",
+      "assets/mimi/products/emotions/what_helps_me_item3.webp",
+      "assets/mimi/products/emotions/what_helps_me_item4.webp",
+      "assets/mimi/products/emotions/what_helps_me_item5.webp"
     ],
     "emotion_stories": [
-      "assets/mimi/products/emotions/shy.webp",
-      "assets/mimi/products/emotions/sick.webp",
-      "assets/mimi/products/emotions/sleepy.webp",
-      "assets/mimi/products/emotions/surprised.webp",
-      "assets/mimi/products/emotions/tired.webp",
-      "assets/mimi/products/emotions/worried.webp"
+      "assets/mimi/products/emotions/emotion_stories_item0.webp",
+      "assets/mimi/products/emotions/emotion_stories_item1.webp",
+      "assets/mimi/products/emotions/emotion_stories_item2.webp",
+      "assets/mimi/products/emotions/emotion_stories_item3.webp",
+      "assets/mimi/products/emotions/emotion_stories_item4.webp",
+      "assets/mimi/products/emotions/emotion_stories_item5.webp"
     ],
     "room_sorting": [
-      "assets/mimi/products/home/armchair.webp",
-      "assets/mimi/products/home/book.webp",
-      "assets/mimi/products/home/bookshelf.webp",
-      "assets/mimi/products/home/ceiling_fan.webp",
-      "assets/mimi/products/home/coffee_table.webp",
-      "assets/mimi/products/home/curtain.webp"
+      "assets/mimi/products/home/room_sorting_item0.webp",
+      "assets/mimi/products/home/room_sorting_item1.webp",
+      "assets/mimi/products/home/room_sorting_item2.webp",
+      "assets/mimi/products/home/room_sorting_item3.webp",
+      "assets/mimi/products/home/room_sorting_item4.webp",
+      "assets/mimi/products/home/room_sorting_item5.webp"
     ],
     "clean_my_room": [
-      "assets/mimi/products/home/cushion.webp",
-      "assets/mimi/products/home/floor_lamp.webp",
-      "assets/mimi/products/home/houseplant.webp",
-      "assets/mimi/products/home/picture_frame.webp",
-      "assets/mimi/products/home/remote.webp",
-      "assets/mimi/products/home/rug.webp"
+      "assets/mimi/products/home/clean_my_room_item0.webp",
+      "assets/mimi/products/home/clean_my_room_item1.webp",
+      "assets/mimi/products/home/clean_my_room_item2.webp",
+      "assets/mimi/products/home/clean_my_room_item3.webp",
+      "assets/mimi/products/home/clean_my_room_item4.webp",
+      "assets/mimi/products/home/clean_my_room_item5.webp"
     ],
     "find_object": [
-      "assets/mimi/products/home/sofa.webp",
-      "assets/mimi/products/home/tv.webp",
-      "assets/mimi/products/home/wall_clock.webp",
-      "assets/mimi/products/home/armchair.webp",
-      "assets/mimi/products/home/book.webp",
-      "assets/mimi/products/home/bookshelf.webp"
+      "assets/mimi/products/home/find_object_item0.webp",
+      "assets/mimi/products/home/find_object_item1.webp",
+      "assets/mimi/products/home/find_object_item2.webp",
+      "assets/mimi/products/home/find_object_item3.webp",
+      "assets/mimi/products/home/find_object_item4.webp",
+      "assets/mimi/products/home/find_object_item5.webp"
     ],
     "kitchen_helper": [
-      "assets/mimi/products/home/ceiling_fan.webp",
-      "assets/mimi/products/home/coffee_table.webp",
-      "assets/mimi/products/home/curtain.webp",
-      "assets/mimi/products/home/cushion.webp",
-      "assets/mimi/products/home/floor_lamp.webp",
-      "assets/mimi/products/home/houseplant.webp"
+      "assets/mimi/products/home/kitchen_helper_item0.webp",
+      "assets/mimi/products/home/kitchen_helper_item1.webp",
+      "assets/mimi/products/home/kitchen_helper_item2.webp",
+      "assets/mimi/products/home/kitchen_helper_item3.webp",
+      "assets/mimi/products/home/kitchen_helper_item4.webp",
+      "assets/mimi/products/home/kitchen_helper_item5.webp"
     ],
     "home_safety": [
-      "assets/mimi/products/home/picture_frame.webp",
-      "assets/mimi/products/home/remote.webp",
-      "assets/mimi/products/home/rug.webp",
-      "assets/mimi/products/home/sofa.webp",
-      "assets/mimi/products/home/tv.webp",
-      "assets/mimi/products/home/wall_clock.webp"
+      "assets/mimi/products/home/home_safety_item0.webp",
+      "assets/mimi/products/home/home_safety_item1.webp",
+      "assets/mimi/products/home/home_safety_item2.webp",
+      "assets/mimi/products/home/home_safety_item3.webp",
+      "assets/mimi/products/home/home_safety_item4.webp",
+      "assets/mimi/products/home/home_safety_item5.webp"
     ],
     "say_hello": [
-      "assets/mimi/products/social_skills/celebrate.webp",
-      "assets/mimi/products/social_skills/comfort.webp",
-      "assets/mimi/products/social_skills/forgive.webp",
-      "assets/mimi/products/social_skills/help.webp",
-      "assets/mimi/products/social_skills/hug.webp",
-      "assets/mimi/products/social_skills/invite.webp"
+      "assets/mimi/products/social_skills/say_hello_item0.webp",
+      "assets/mimi/products/social_skills/say_hello_item1.webp",
+      "assets/mimi/products/social_skills/say_hello_item2.webp",
+      "assets/mimi/products/social_skills/say_hello_item3.webp",
+      "assets/mimi/products/social_skills/say_hello_item4.webp",
+      "assets/mimi/products/social_skills/say_hello_item5.webp"
     ],
     "ask_for_help": [
-      "assets/mimi/products/social_skills/kiss.webp",
-      "assets/mimi/products/social_skills/learn.webp",
-      "assets/mimi/products/social_skills/listen.webp",
-      "assets/mimi/products/social_skills/play.webp",
-      "assets/mimi/products/social_skills/share.webp",
-      "assets/mimi/products/social_skills/talk.webp"
+      "assets/mimi/products/social_skills/ask_for_help_item0.webp",
+      "assets/mimi/products/social_skills/ask_for_help_item1.webp",
+      "assets/mimi/products/social_skills/ask_for_help_item2.webp",
+      "assets/mimi/products/social_skills/ask_for_help_item3.webp",
+      "assets/mimi/products/social_skills/ask_for_help_item4.webp",
+      "assets/mimi/products/social_skills/ask_for_help_item5.webp"
     ],
     "taking_turns": [
-      "assets/mimi/products/social_skills/teach.webp",
-      "assets/mimi/products/social_skills/wait.webp",
-      "assets/mimi/products/social_skills/wave.webp",
-      "assets/mimi/products/social_skills/celebrate.webp",
-      "assets/mimi/products/social_skills/comfort.webp",
-      "assets/mimi/products/social_skills/forgive.webp"
+      "assets/mimi/products/social_skills/taking_turns_item0.webp",
+      "assets/mimi/products/social_skills/taking_turns_item1.webp",
+      "assets/mimi/products/social_skills/taking_turns_item2.webp",
+      "assets/mimi/products/social_skills/taking_turns_item3.webp",
+      "assets/mimi/products/social_skills/taking_turns_item4.webp",
+      "assets/mimi/products/social_skills/taking_turns_item5.webp"
     ],
     "everyday_conversations": [
-      "assets/mimi/products/social_skills/help.webp",
-      "assets/mimi/products/social_skills/hug.webp",
-      "assets/mimi/products/social_skills/invite.webp",
-      "assets/mimi/products/social_skills/kiss.webp",
-      "assets/mimi/products/social_skills/learn.webp",
-      "assets/mimi/products/social_skills/listen.webp"
+      "assets/mimi/products/social_skills/everyday_conversations_item0.webp",
+      "assets/mimi/products/social_skills/everyday_conversations_item1.webp",
+      "assets/mimi/products/social_skills/everyday_conversations_item2.webp",
+      "assets/mimi/products/social_skills/everyday_conversations_item3.webp",
+      "assets/mimi/products/social_skills/everyday_conversations_item4.webp",
+      "assets/mimi/products/social_skills/everyday_conversations_item5.webp"
     ],
     "personal_space": [
-      "assets/mimi/products/social_skills/play.webp",
-      "assets/mimi/products/social_skills/share.webp",
-      "assets/mimi/products/social_skills/talk.webp",
-      "assets/mimi/products/social_skills/teach.webp",
-      "assets/mimi/products/social_skills/wait.webp",
-      "assets/mimi/products/social_skills/wave.webp"
+      "assets/mimi/products/social_skills/personal_space_item0.webp",
+      "assets/mimi/products/social_skills/personal_space_item1.webp",
+      "assets/mimi/products/social_skills/personal_space_item2.webp",
+      "assets/mimi/products/social_skills/personal_space_item3.webp",
+      "assets/mimi/products/social_skills/personal_space_item4.webp",
+      "assets/mimi/products/social_skills/personal_space_item5.webp"
     ],
     "letter_match": [
       "assets/mimi/products/alphabet/letterA.webp",
@@ -1411,12 +1411,12 @@
       "assets/mimi/products/alphabet/letterC.webp"
     ],
     "first_letter": [
-      "assets/mimi/products/alphabet/letterD.webp",
-      "assets/mimi/products/alphabet/letterE.webp",
-      "assets/mimi/products/alphabet/letterF.webp",
-      "assets/mimi/products/alphabet/letterG.webp",
-      "assets/mimi/products/alphabet/letterH.webp",
-      "assets/mimi/products/alphabet/letterI.webp"
+      "assets/mimi/products/alphabet/first_letter_item0.webp",
+      "assets/mimi/products/alphabet/first_letter_item1.webp",
+      "assets/mimi/products/alphabet/first_letter_item2.webp",
+      "assets/mimi/products/alphabet/first_letter_item3.webp",
+      "assets/mimi/products/alphabet/first_letter_item4.webp",
+      "assets/mimi/products/alphabet/first_letter_item5.webp"
     ],
     "letter_puzzle": [
       "assets/mimi/products/alphabet/letterJ.webp",
@@ -1491,20 +1491,20 @@
       "assets/mimi/products/body/belly.webp"
     ],
     "five_senses": [
-      "assets/mimi/products/body/chest.webp",
-      "assets/mimi/products/body/elbow.webp",
-      "assets/mimi/products/body/finger.webp",
-      "assets/mimi/products/body/foot.webp",
-      "assets/mimi/products/body/hand.webp",
-      "assets/mimi/products/body/head.webp"
+      "assets/mimi/products/body/five_senses_item0.webp",
+      "assets/mimi/products/body/five_senses_item1.webp",
+      "assets/mimi/products/body/five_senses_item2.webp",
+      "assets/mimi/products/body/five_senses_item3.webp",
+      "assets/mimi/products/body/five_senses_item4.webp",
+      "assets/mimi/products/body/five_senses_item5.webp"
     ],
     "body_actions": [
-      "assets/mimi/products/body/heart.webp",
-      "assets/mimi/products/body/knee.webp",
-      "assets/mimi/products/body/leg.webp",
-      "assets/mimi/products/body/neck.webp",
-      "assets/mimi/products/body/shoulder.webp",
-      "assets/mimi/products/body/toe.webp"
+      "assets/mimi/products/body/body_actions_item0.webp",
+      "assets/mimi/products/body/body_actions_item1.webp",
+      "assets/mimi/products/body/body_actions_item2.webp",
+      "assets/mimi/products/body/body_actions_item3.webp",
+      "assets/mimi/products/body/body_actions_item4.webp",
+      "assets/mimi/products/body/body_actions_item5.webp"
     ],
     "weather_match": [
       "assets/mimi/products/weather/weatherCloudy.webp",
@@ -1515,36 +1515,36 @@
       "assets/mimi/products/weather/weatherMoon.webp"
     ],
     "dress_for_weather": [
-      "assets/mimi/products/weather/weatherRainbow.webp",
-      "assets/mimi/products/weather/weatherRainy.webp",
-      "assets/mimi/products/weather/weatherSnowy.webp",
-      "assets/mimi/products/weather/weatherStars.webp",
-      "assets/mimi/products/weather/weatherStormy.webp",
-      "assets/mimi/products/weather/weatherSunny.webp"
+      "assets/mimi/products/weather/dress_for_weather_item0.webp",
+      "assets/mimi/products/weather/dress_for_weather_item1.webp",
+      "assets/mimi/products/weather/dress_for_weather_item2.webp",
+      "assets/mimi/products/weather/dress_for_weather_item3.webp",
+      "assets/mimi/products/weather/dress_for_weather_item4.webp",
+      "assets/mimi/products/weather/dress_for_weather_item5.webp"
     ],
     "season_sorting": [
-      "assets/mimi/products/weather/weatherSunrise.webp",
-      "assets/mimi/products/weather/weatherUmbrella.webp",
-      "assets/mimi/products/weather/weatherWindy.webp",
-      "assets/mimi/products/weather/weatherCloudy.webp",
-      "assets/mimi/products/weather/weatherCold.webp",
-      "assets/mimi/products/weather/weatherFoggy.webp"
+      "assets/mimi/products/weather/season_sorting_item0.webp",
+      "assets/mimi/products/weather/season_sorting_item1.webp",
+      "assets/mimi/products/weather/season_sorting_item2.webp",
+      "assets/mimi/products/weather/season_sorting_item3.webp",
+      "assets/mimi/products/weather/season_sorting_item4.webp",
+      "assets/mimi/products/weather/season_sorting_item5.webp"
     ],
     "weather_puzzle": [
-      "assets/mimi/products/weather/weatherHot.webp",
-      "assets/mimi/products/weather/weatherLightning.webp",
-      "assets/mimi/products/weather/weatherMoon.webp",
-      "assets/mimi/products/weather/weatherRainbow.webp",
-      "assets/mimi/products/weather/weatherRainy.webp",
-      "assets/mimi/products/weather/weatherSnowy.webp"
+      "assets/mimi/products/weather/weather_puzzle_item0.webp",
+      "assets/mimi/products/weather/weather_puzzle_item1.webp",
+      "assets/mimi/products/weather/weather_puzzle_item2.webp",
+      "assets/mimi/products/weather/weather_puzzle_item3.webp",
+      "assets/mimi/products/weather/weather_puzzle_item4.webp",
+      "assets/mimi/products/weather/weather_puzzle_item5.webp"
     ],
     "build_a_day": [
-      "assets/mimi/products/weather/weatherStars.webp",
-      "assets/mimi/products/weather/weatherStormy.webp",
-      "assets/mimi/products/weather/weatherSunny.webp",
-      "assets/mimi/products/weather/weatherSunrise.webp",
-      "assets/mimi/products/weather/weatherUmbrella.webp",
-      "assets/mimi/products/weather/weatherWindy.webp"
+      "assets/mimi/products/weather/build_a_day_item0.webp",
+      "assets/mimi/products/weather/build_a_day_item1.webp",
+      "assets/mimi/products/weather/build_a_day_item2.webp",
+      "assets/mimi/products/weather/build_a_day_item3.webp",
+      "assets/mimi/products/weather/build_a_day_item4.webp",
+      "assets/mimi/products/weather/build_a_day_item5.webp"
     ],
     "profession_match": [
       "assets/mimi/products/professions/builder.webp",
@@ -1555,68 +1555,68 @@
       "assets/mimi/products/professions/farmer.webp"
     ],
     "tools_for_jobs": [
-      "assets/mimi/products/professions/firefighter.webp",
-      "assets/mimi/products/professions/gardener.webp",
-      "assets/mimi/products/professions/mail_carrier.webp",
-      "assets/mimi/products/professions/musician.webp",
-      "assets/mimi/products/professions/nurse.webp",
-      "assets/mimi/products/professions/pharmacist.webp"
+      "assets/mimi/products/professions/tools_for_jobs_item0.webp",
+      "assets/mimi/products/professions/tools_for_jobs_item1.webp",
+      "assets/mimi/products/professions/tools_for_jobs_item2.webp",
+      "assets/mimi/products/professions/tools_for_jobs_item3.webp",
+      "assets/mimi/products/professions/tools_for_jobs_item4.webp",
+      "assets/mimi/products/professions/tools_for_jobs_item5.webp"
     ],
     "who_does_what": [
-      "assets/mimi/products/professions/police.webp",
-      "assets/mimi/products/professions/teacher.webp",
-      "assets/mimi/products/professions/vet.webp",
-      "assets/mimi/products/professions/builder.webp",
-      "assets/mimi/products/professions/chef.webp",
-      "assets/mimi/products/professions/dentist.webp"
+      "assets/mimi/products/professions/who_does_what_item0.webp",
+      "assets/mimi/products/professions/who_does_what_item1.webp",
+      "assets/mimi/products/professions/who_does_what_item2.webp",
+      "assets/mimi/products/professions/who_does_what_item3.webp",
+      "assets/mimi/products/professions/who_does_what_item4.webp",
+      "assets/mimi/products/professions/who_does_what_item5.webp"
     ],
     "dress_worker": [
-      "assets/mimi/products/professions/doctor.webp",
-      "assets/mimi/products/professions/driver.webp",
-      "assets/mimi/products/professions/farmer.webp",
-      "assets/mimi/products/professions/firefighter.webp",
-      "assets/mimi/products/professions/gardener.webp",
-      "assets/mimi/products/professions/mail_carrier.webp"
+      "assets/mimi/products/professions/dress_worker_item0.webp",
+      "assets/mimi/products/professions/dress_worker_item1.webp",
+      "assets/mimi/products/professions/dress_worker_item2.webp",
+      "assets/mimi/products/professions/dress_worker_item3.webp",
+      "assets/mimi/products/professions/dress_worker_item4.webp",
+      "assets/mimi/products/professions/dress_worker_item5.webp"
     ],
     "community_helpers": [
-      "assets/mimi/products/professions/musician.webp",
-      "assets/mimi/products/professions/nurse.webp",
-      "assets/mimi/products/professions/pharmacist.webp",
-      "assets/mimi/products/professions/police.webp",
-      "assets/mimi/products/professions/teacher.webp",
-      "assets/mimi/products/professions/vet.webp"
+      "assets/mimi/products/professions/community_helpers_item0.webp",
+      "assets/mimi/products/professions/community_helpers_item1.webp",
+      "assets/mimi/products/professions/community_helpers_item2.webp",
+      "assets/mimi/products/professions/community_helpers_item3.webp",
+      "assets/mimi/products/professions/community_helpers_item4.webp",
+      "assets/mimi/products/professions/community_helpers_item5.webp"
     ],
     "shopping_list": [
-      "assets/mimi/products/shopping/acma.webp",
-      "assets/mimi/products/shopping/baguette.webp",
-      "assets/mimi/products/shopping/borek.webp",
-      "assets/mimi/products/shopping/bread.webp",
-      "assets/mimi/products/shopping/cake.webp",
-      "assets/mimi/products/shopping/cookie.webp"
+      "assets/mimi/products/shopping/shopping_list_item0.webp",
+      "assets/mimi/products/shopping/shopping_list_item1.webp",
+      "assets/mimi/products/shopping/shopping_list_item2.webp",
+      "assets/mimi/products/shopping/shopping_list_item3.webp",
+      "assets/mimi/products/shopping/shopping_list_item4.webp",
+      "assets/mimi/products/shopping/shopping_list_item5.webp"
     ],
     "find_product": [
-      "assets/mimi/products/shopping/croissant.webp",
-      "assets/mimi/products/shopping/hamburger_bun.webp",
-      "assets/mimi/products/shopping/lavash.webp",
-      "assets/mimi/products/shopping/pide.webp",
-      "assets/mimi/products/shopping/pogaca.webp",
-      "assets/mimi/products/shopping/sandwich_bread.webp"
+      "assets/mimi/products/shopping/find_product_item0.webp",
+      "assets/mimi/products/shopping/find_product_item1.webp",
+      "assets/mimi/products/shopping/find_product_item2.webp",
+      "assets/mimi/products/shopping/find_product_item3.webp",
+      "assets/mimi/products/shopping/find_product_item4.webp",
+      "assets/mimi/products/shopping/find_product_item5.webp"
     ],
     "checkout": [
-      "assets/mimi/products/shopping/simit.webp",
-      "assets/mimi/products/shopping/toast_bread.webp",
-      "assets/mimi/products/shopping/whole_wheat_bread.webp",
-      "assets/mimi/products/shopping/acma.webp",
-      "assets/mimi/products/shopping/baguette.webp",
-      "assets/mimi/products/shopping/borek.webp"
+      "assets/mimi/products/shopping/checkout_item0.webp",
+      "assets/mimi/products/shopping/checkout_item1.webp",
+      "assets/mimi/products/shopping/checkout_item2.webp",
+      "assets/mimi/products/shopping/checkout_item3.webp",
+      "assets/mimi/products/shopping/checkout_item4.webp",
+      "assets/mimi/products/shopping/checkout_item5.webp"
     ],
     "coin_match": [
-      "assets/mimi/products/shopping/bread.webp",
-      "assets/mimi/products/shopping/cake.webp",
-      "assets/mimi/products/shopping/cookie.webp",
-      "assets/mimi/products/shopping/croissant.webp",
-      "assets/mimi/products/shopping/hamburger_bun.webp",
-      "assets/mimi/products/shopping/lavash.webp"
+      "assets/mimi/products/shopping/coin_match_item0.webp",
+      "assets/mimi/products/shopping/coin_match_item1.webp",
+      "assets/mimi/products/shopping/coin_match_item2.webp",
+      "assets/mimi/products/shopping/coin_match_item3.webp",
+      "assets/mimi/products/shopping/coin_match_item4.webp",
+      "assets/mimi/products/shopping/coin_match_item5.webp"
     ],
     "simple_budget": [
       "assets/mimi/products/shopping/pide.webp",
