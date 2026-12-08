@@ -29,12 +29,9 @@ Color homeMenuTintFor(String categoryId) {
 
 /// Main-menu cards that keep the original Learning World category webp art.
 const _legacyHomeMenuCategoryArt = <String>{
-  'animals',
-  'food',
   'clothes',
   'alphabet',
   'numbers',
-  'shopping',
 };
 
 /// Asset fallbacks for a category card illustration (first match wins).

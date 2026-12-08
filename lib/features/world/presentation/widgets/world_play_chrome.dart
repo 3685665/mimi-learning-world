@@ -24,10 +24,46 @@ abstract final class WorldPlayChrome {
   /// Overlaid target hint on [FindProductScreen] (picture + label).
   static const findProductFooterReserve = 88.0;
 
-  /// Overlaid color choices on the Colors quiz (prompt + swatches).
+  /// Legacy cap for the overlaid pick-color hint row (icon + label + swatch).
   static const colorMatchingFooterReserve = 156.0;
 
+  /// Space to leave above the overlaid footer on [ColorMatchingScreen].
+  static double colorMatchingFooterBand({
+    required bool compact,
+    required double swatchDiameter,
+    required double stageHeight,
+  }) {
+    final row = swatchDiameter + (compact ? 34.0 : 40.0);
+    final capped = math.min(row, stageHeight * 0.38);
+    return capped.clamp(compact ? 64.0 : 72.0, colorMatchingFooterReserve);
+  }
+
+  /// Vertical chrome around [ProductShelfTile] (plate + padding) inside a cell.
+  static const shelfTilePadV = 14.0;
+
   static const _pictureFirstShelfColumns = 3;
+
+  /// Art size for the three pick-one tiles on [ColorMatchingScreen].
+  static double colorMatchingShelfArtSize({
+    required double width,
+    required double height,
+    int itemCount = 3,
+  }) {
+    const edgePad = 10.0;
+    const gap = 8.0;
+    const cols = 3;
+    const shadow = MatchArtMetrics.shadowMargin;
+    const shadowBleed = 4.0;
+    final count = itemCount.clamp(1, cols);
+    final cellW =
+        (width - edgePad * 2 - gap * (count - 1)) / count;
+    final cellH = (height - edgePad).clamp(24.0, height);
+    final fitted = math.min(
+      cellW - shadow - shadowBleed,
+      cellH - shelfTilePadV - shadow - shadowBleed,
+    );
+    return fitted.clamp(28.0, 128.0);
+  }
 
   /// Bul / Renk eşle: fill each grid cell with art up to panel size.
   static FindProductShelfLayout findProductShelfLayout({
@@ -40,7 +76,7 @@ abstract final class WorldPlayChrome {
     const gridPadH = 12.0;
     const gridPadV = 16.0;
     const spacing = 10.0;
-    const tilePadV = 8.0;
+    const tilePadV = shelfTilePadV;
     const shadow = MatchArtMetrics.shadowMargin;
     const shadowBleed = 4.0;
     const minArt = 56.0;
@@ -50,18 +86,19 @@ abstract final class WorldPlayChrome {
 
     final usableW = (width - gridPadH).clamp(48.0, width);
     final usableH =
-        (height - footerReserve - gridPadV).clamp(64.0, height);
+        (height - footerReserve - gridPadV).clamp(28.0, height);
 
     final cellW = (usableW - spacing * (cols - 1)) / cols;
     final cellH = (usableH - spacing * (rows - 1)) / rows;
 
-    final art = math.max(
-      minArt,
-      math.min(
-        cellW - shadow - shadowBleed,
-        cellH - tilePadV - shadow - shadowBleed,
-      ),
+    final fitted = math.min(
+      cellW - shadow - shadowBleed,
+      cellH - tilePadV - shadow - shadowBleed,
     );
+    // Never upscale past the cell — oversized art clips every tile on short stages.
+    final art = fitted < minArt
+        ? fitted.clamp(28.0, 240.0)
+        : math.max(minArt, fitted);
 
     final tileHeight = MatchArtMetrics.cellExtent(art) + tilePadV;
     final aspectRatio = cellW / tileHeight;

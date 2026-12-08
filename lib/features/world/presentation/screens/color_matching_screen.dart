@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,6 @@ import '../../l10n/world_copy.dart';
 import '../widgets/market_cute_icons.dart';
 import '../widgets/product_shelf_tile.dart';
 import '../widgets/world_play_chrome.dart';
-import '../widgets/world_shelf_grid.dart';
 
 class ColorMatchingScreen extends StatefulWidget {
   const ColorMatchingScreen({super.key, required this.categoryId});
@@ -124,19 +124,23 @@ class _ColorMatchingScreenState extends State<ColorMatchingScreen>
     final metrics = StageMetrics.maybeOf(context);
     final panelWidth = metrics?.stageWidth ?? MediaQuery.sizeOf(context).width;
     final panelHeight = metrics?.size.height ?? MediaQuery.sizeOf(context).height;
+    final compact = metrics?.compact ?? panelHeight < 400;
     const headerSlack = 58.0;
     final itemCount = _session.shelfProductIds.length;
-    final shelfLayout = WorldPlayChrome.findProductShelfLayout(
+    final footerGuess = compact ? 72.0 : 92.0;
+    final playGuessH = math.max(56.0, panelHeight - headerSlack - footerGuess);
+    final shelfArt = WorldPlayChrome.colorMatchingShelfArtSize(
       width: panelWidth,
-      height: panelHeight - headerSlack,
+      height: playGuessH,
       itemCount: itemCount < 1 ? 3 : itemCount,
-      footerReserve: 0,
     );
-    final swatchSize = (shelfLayout.artSize * 0.34).clamp(44.0, 88.0);
+    final swatchSize = compact
+        ? (shelfArt * 0.3).clamp(32.0, 48.0)
+        : (shelfArt * 0.34).clamp(40.0, 64.0);
 
     return PlayStage(
       pictureOnly: true,
-      picturePadding: WorldPlayChrome.picturePadding,
+      picturePadding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
       backdrop: WorldPlayChrome.backdrop(
         context,
         widget.categoryId,
@@ -199,50 +203,71 @@ class _ColorMatchingScreenState extends State<ColorMatchingScreen>
             )
           : LayoutBuilder(
               builder: (context, constraints) {
-                const footerClearance = 88.0;
-                final shelfHeight =
-                    (constraints.maxHeight - footerClearance).clamp(72.0, 520.0);
-                final layout = WorldPlayChrome.findProductShelfLayout(
-                  width: constraints.maxWidth,
-                  height: shelfHeight,
-                  itemCount: _session.shelfProductIds.length,
-                  footerReserve: 0,
+                final stageCompact =
+                    metrics?.compact ?? constraints.maxHeight < 220;
+                const minPlayHeight = 72.0;
+                final footerBand = math.min(
+                  WorldPlayChrome.colorMatchingFooterBand(
+                    compact: stageCompact,
+                    swatchDiameter: swatchSize,
+                    stageHeight: constraints.maxHeight,
+                  ),
+                  math.max(0.0, constraints.maxHeight - minPlayHeight),
                 );
-                return Align(
-                  alignment: Alignment.topCenter,
+                final playHeight = constraints.maxHeight - footerBand;
+                final artSize = WorldPlayChrome.colorMatchingShelfArtSize(
+                  width: constraints.maxWidth,
+                  height: playHeight,
+                  itemCount: _session.shelfProductIds.length,
+                );
+                final ids = _session.shelfProductIds;
+                return Padding(
+                  padding: EdgeInsets.only(bottom: footerBand),
                   child: SizedBox(
-                    height: shelfHeight,
-                    child: WorldShelfGrid(
-                      itemCount: _session.shelfProductIds.length,
-                      crossAxisCount: 3,
-                      childAspectRatio: layout.aspectRatio,
-                      shrinkWrap: true,
-                      scrollPhysics: const NeverScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(6, 4, 6, 8),
-                      itemBuilder: (context, index) {
-                        final id = _session.shelfProductIds[index];
-                        final product = _session.product(id);
-                        if (product == null) {
-                          return const SizedBox.shrink();
-                        }
-                        final found = _session.isFound(id);
-                        return ProductShelfTile(
-                          key: ValueKey(id),
-                          product: product,
-                          tint: target,
-                          artSize: layout.artSize,
-                          selected: _hintMatchingIds?.contains(id) ?? false,
-                          dimmed: found,
-                          shaking: _shakeId == id,
-                          shakeAnimation: _shake,
-                          onTap: found ? null : () => _onTap(id),
-                        );
-                      },
+                    height: playHeight,
+                    width: constraints.maxWidth,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        for (var i = 0; i < ids.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          Expanded(
+                            child: _buildShelfTile(
+                              id: ids[i],
+                              artSize: artSize,
+                              target: target,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 );
               },
             ),
+    );
+  }
+
+  Widget _buildShelfTile({
+    required String id,
+    required double artSize,
+    required Color target,
+  }) {
+    final product = _session.product(id);
+    if (product == null) {
+      return const SizedBox.shrink();
+    }
+    final found = _session.isFound(id);
+    return ProductShelfTile(
+      key: ValueKey('color-shelf-$id'),
+      product: product,
+      tint: target,
+      artSize: artSize,
+      selected: _hintMatchingIds?.contains(id) ?? false,
+      dimmed: found,
+      shaking: _shakeId == id,
+      shakeAnimation: _shake,
+      onTap: found ? null : () => _onTap(id),
     );
   }
 }

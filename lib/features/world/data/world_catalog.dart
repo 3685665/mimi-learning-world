@@ -18,7 +18,8 @@ abstract final class WorldCatalog {
     return '$assetRoot/categories/$categoryId.webp';
   }
 
-  static String groupPhotoAsset(String categoryId) => categoryIconAsset(categoryId);
+  static String groupPhotoAsset(String categoryId) =>
+      '$assetRoot/group_photos/$categoryId.jpg';
 
   static String pictureWordSceneAsset(String categoryId, String productId) {
     return productImageAsset(categoryId, productId);

@@ -13,7 +13,7 @@ abstract final class GroupPhotoRoster {
     return List<GameItem>.unmodifiable(items.take(visibleCount));
   }
 
-  /// Cast for [categoryId] — matches [tools/group_photo_cast.json] / prompt art.
+  /// Cast for [categoryId] — matches [tools/learning_group_photo_cast.json].
   static List<GameItem> castForCategory(String categoryId) {
     final byId = {
       for (final item in GameCatalog.byId(categoryId).items) item.id: item,

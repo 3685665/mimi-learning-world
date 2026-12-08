@@ -1,0 +1,19 @@
+{
+  "designWidth": 1024,
+  "designHeight": 576,
+  "comment": "Foot anchor (x, y) and max character height in design pixels. Centered group — daily-life class photo, not a side booth.",
+  "backRow": [
+    [162, 272, 98],
+    [336, 268, 102],
+    [512, 265, 106],
+    [688, 268, 102],
+    [862, 272, 98]
+  ],
+  "frontRow": [
+    [162, 448, 128],
+    [336, 452, 132],
+    [512, 455, 136],
+    [688, 452, 132],
+    [862, 448, 128]
+  ]
+}

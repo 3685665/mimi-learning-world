@@ -59,13 +59,14 @@ class PlayStartScreen extends StatefulWidget {
     532 / artHeight,
   );
 
-  static const bunnyIdleAsset = 'assets/clothes/images/ui/start_bunny_idle.gif';
+  /// MyWorld start Mimi loops (see `assets/images/ui/mimi/mimi_*.gif`).
+  static const bunnyIdleAsset = 'assets/images/ui/mimi/mimi_encouraging.gif';
   static const bunnyCelebrateAsset =
-      'assets/clothes/images/ui/start_bunny_celebrate.gif';
+      'assets/images/ui/mimi/mimi_celebrating.gif';
 
   /// Still used for reduced motion and store marketing captures.
-  static const bunnyStillAsset = 'assets/clothes/images/ui/start_bunny.webp';
-  static const signAsset = 'assets/clothes/images/ui/start_sign.webp';
+  static const bunnyStillAsset = 'assets/images/ui/mimi/encourage_1.webp';
+  static const signAsset = 'assets/images/ui/start_sign_learning_world.webp';
   static const buttonAsset = 'assets/clothes/images/ui/start_button.webp';
 
   @override

@@ -3,6 +3,7 @@ import 'package:mimi_learning_world/data/learning_catalog_bootstrap.dart';
 import 'package:mimi_learning_world/features/world/data/world_catalog.dart';
 import 'package:mimi_learning_world/features/world/domain/game/color_matching_session.dart';
 import 'package:mimi_learning_world/features/world/domain/game/product_accent_colors.dart';
+import 'package:mimi_learning_world/features/world/presentation/widgets/world_play_chrome.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -28,5 +29,16 @@ void main() {
     for (final id in session.shelfProductIds) {
       expect(WorldCatalog.productById(id), isNotNull);
     }
+  });
+
+  test('color shelf art fits a short phone stage', () {
+    const width = 640.0;
+    const height = 88.0;
+    final art = WorldPlayChrome.colorMatchingShelfArtSize(
+      width: width,
+      height: height,
+    );
+    expect(art, greaterThan(24));
+    expect(art, lessThan(height));
   });
 }

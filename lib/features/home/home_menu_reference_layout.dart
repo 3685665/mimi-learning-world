@@ -351,8 +351,17 @@ abstract final class HomeMenuReferenceLayout {
 
   static const categoryLaneTop = 0.238;
 
-  static double categorySlideGapFor(Size screen) =>
-      (screen.shortestSide * 0.018).clamp(10.0, 20.0);
+  /// Visual width boost for main-menu category pills (lane is already full width).
+  static const categoryCardWidthScale = 1.20;
+
+  /// Tighter than [contentMarginH] so the carousel band uses more of the screen.
+  static double categoryLaneEdgeInset(Size screen) =>
+      math.max(4.0, contentMarginH(screen) * 0.42);
+
+  static double categorySlideGapFor(Size screen) {
+    final base = (screen.shortestSide * 0.018).clamp(10.0, 20.0);
+    return (base / categoryCardWidthScale).clamp(6.0, 14.0);
+  }
 
   /// Top chrome (Mimi, bubble, sign, home) mapped to the reference plate.
   static Rect headerBandRect(Size screen) {
@@ -397,7 +406,7 @@ abstract final class HomeMenuReferenceLayout {
                     ).bottom,
             );
           }();
-    final pad = contentMarginH(screen);
+    final pad = categoryLaneEdgeInset(screen);
     final bottom = dock.top - carouselAboveDockGap(screen);
     return Rect.fromLTRB(
       pad,
@@ -409,15 +418,15 @@ abstract final class HomeMenuReferenceLayout {
 
   static int categoriesPerSlideFor(Size screen, Rect lane, Axis cardAxis) {
     final gap = categorySlideGapFor(screen);
+    final maxPerSlide = categoriesPerSlide;
     if (cardAxis == Axis.vertical) {
       const minCardH = 96.0;
-      final slots =
-          ((lane.height + gap) / (minCardH + gap)).floor().clamp(1, 2);
-      return slots;
+      final slots = ((lane.height + gap) / (minCardH + gap)).floor();
+      return slots.clamp(1, maxPerSlide);
     }
     const minCardW = 120.0;
-    final slots = ((lane.width + gap) / (minCardW + gap)).floor().clamp(1, 2);
-    return slots;
+    final slots = ((lane.width + gap) / (minCardW + gap)).floor();
+    return slots.clamp(1, maxPerSlide);
   }
 
   /// Horizontal [PageView] metrics — paged category carousel.
@@ -434,14 +443,30 @@ abstract final class HomeMenuReferenceLayout {
     bool minimalTopChrome = false,
   }) {
     final lane = categorySlideLane(screen, minimalTopChrome: minimalTopChrome);
-    final portrait = screen.height >= screen.width;
-    final cardAxis = portrait ? Axis.vertical : Axis.horizontal;
-    final perSlide = categoriesPerSlideFor(screen, lane, cardAxis);
     final gap = categorySlideGapFor(screen);
+    final portrait = screen.height >= screen.width;
+    // Match the reference 3×3 plate: three categories per row, read left-to-right.
+    final horizontalFit =
+        categoriesPerSlideFor(screen, lane, Axis.horizontal);
+    final verticalFit = categoriesPerSlideFor(screen, lane, Axis.vertical);
+    final Axis cardAxis;
+    final int perSlide;
+    if (horizontalFit >= categoriesPerSlide) {
+      cardAxis = Axis.horizontal;
+      perSlide = categoriesPerSlide;
+    } else if (verticalFit >= categoriesPerSlide) {
+      cardAxis = Axis.vertical;
+      perSlide = categoriesPerSlide;
+    } else {
+      cardAxis = portrait ? Axis.vertical : Axis.horizontal;
+      perSlide = cardAxis == Axis.horizontal ? horizontalFit : verticalFit;
+    }
     final pageCount = (categoryCount / perSlide).ceil();
-    final pageWidth = lane.width * (portrait ? 0.88 : 0.86);
+    // PageView lives inside [categorySlideLane] (not full screen); fraction is
+    // relative to lane width so cards use the full carousel band.
+    const pageWidthFraction = 1.0;
     final viewportFraction =
-        (pageWidth / screen.width).clamp(portrait ? 0.76 : 0.72, 0.90);
+        (pageWidthFraction).clamp(0.92, 1.0);
     return (
       lane: lane,
       viewportFraction: viewportFraction,

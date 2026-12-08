@@ -24,7 +24,7 @@ PROJECTS = {
 
 # Learning category -> (project, backgrounds path under assets/, source aisle id)
 CATEGORY_AISLES: dict[str, tuple[str, str, str]] = {
-    "animals": ("animals-world", "supermarket/images/backgrounds", "pets"),
+    "animals": ("animals-world", "supermarket/images/backgrounds", "safari"),
     "food": ("supermarket", "supermarket/images/backgrounds", "fruits"),
     "daily_routines": ("daily", "daily/images/backgrounds", "wash_care"),
     "clothes": ("home", "home/images/backgrounds", "kids_room"),
@@ -39,6 +39,11 @@ CATEGORY_AISLES: dict[str, tuple[str, str, str]] = {
     "weather": ("home", "home/images/backgrounds", "house_garden"),
     "professions": ("people", "people_feelings/images/backgrounds", "jobs"),
     "shopping": ("supermarket", "supermarket/images/backgrounds", "bakery"),
+}
+
+# Home-menu card art can use a different aisle than gameplay backgrounds.
+MENU_SCENE_AISLES: dict[str, str] = {
+    "animals": "safari",
 }
 
 FALLBACK_PROJECT = "home"
@@ -74,11 +79,26 @@ def copy_file(src: Path, dst: Path) -> str | None:
     if not src.is_file():
         return None
     dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, dst)
+    if src.suffix.lower() in {".jpg", ".jpeg"} and dst.suffix.lower() == ".webp":
+        try:
+            from PIL import Image
+
+            with Image.open(src) as im:
+                im.convert("RGB").save(dst, "WEBP", quality=88)
+        except OSError:
+            return None
+    else:
+        shutil.copy2(src, dst)
     return dst.relative_to(ROOT).as_posix()
 
 
-def resolve_play_file(games_dir: Path, name: str, fallback_dir: Path) -> Path | None:
+def resolve_play_file(
+    games_dir: Path,
+    name: str,
+    fallback_dir: Path,
+    *,
+    aisle_category: Path | None = None,
+) -> Path | None:
     direct = games_dir / name
     if direct.is_file():
         return direct
@@ -86,6 +106,18 @@ def resolve_play_file(games_dir: Path, name: str, fallback_dir: Path) -> Path | 
         candidate = games_dir / alt
         if candidate.is_file():
             return candidate
+    for fb_name in (
+        "colorMatching.jpg",
+        "findTheProduct.jpg",
+        "memory.jpg",
+        "shoppingList.jpg",
+        "countProducts.jpg",
+    ):
+        candidate = games_dir / fb_name
+        if candidate.is_file():
+            return candidate
+    if aisle_category is not None and aisle_category.is_file():
+        return aisle_category
     fb = fallback_dir / name
     if fb.is_file():
         return fb
@@ -110,7 +142,6 @@ def sync_globals(manifest: dict) -> None:
         ("interiorWide", home_bg / "interior_wide.jpg", "interior_wide.jpg"),
         ("storefront", home_bg / "storefront.jpg", "storefront.jpg"),
         ("startMeadow", aw / "animals/images/start/meadow_gate.jpg", "start_meadow.jpg"),
-        ("startCast", aw / "animals/images/start/meadow_gate.jpg", "start_cast.jpg"),
         (
             "menuHome",
             aw / "supermarket/images/backgrounds/global/home.jpg",
@@ -122,6 +153,18 @@ def sync_globals(manifest: dict) -> None:
         rel = copy_file(src, global_dir / fname)
         if rel:
             g[key] = rel
+
+    # Learning World start plate (1024×576): Mimi + sign + START hotspots in code.
+    start_cast = global_dir / "start_cast.jpg"
+    if start_cast.is_file():
+        g["startCast"] = start_cast.relative_to(ROOT).as_posix()
+    else:
+        rel = copy_file(
+            aw / "animals/images/start/meadow_gate.jpg",
+            start_cast,
+        )
+        if rel:
+            g["startCast"] = rel
 
     calm_src = project_assets("clothes") / "clothes/images/ui/menu_calm_backdrop.jpg"
     calm_rel = copy_file(calm_src, global_dir / "menu_calm.jpg")
@@ -150,8 +193,14 @@ def sync_category(cid: str, manifest: dict) -> None:
     games_dst.mkdir(parents=True, exist_ok=True)
     play_paths: dict[str, str] = {}
 
+    aisle_cat = base / "categories" / f"{aisle}.jpg"
     for fname in PLAY_FILES:
-        src = resolve_play_file(games_src, fname, fallback_games)
+        src = resolve_play_file(
+            games_src,
+            fname,
+            fallback_games,
+            aisle_category=aisle_cat,
+        )
         if src is None:
             continue
         rel = copy_file(src, games_dst / fname)
@@ -166,16 +215,19 @@ def sync_category(cid: str, manifest: dict) -> None:
         "vehicles": "vehicles/images/ui",
         "people": "people_feelings/images/ui",
     }
+    scene_aisle = MENU_SCENE_AISLES.get(cid, aisle)
     menu_scene_candidates = []
     ui_rel = ui_roots.get(project_key)
     if ui_rel:
-        menu_scene_candidates.append(
-            project_assets(project_key) / ui_rel / f"menu_scene_{aisle}.webp"
-        )
+        ui_dir = project_assets(project_key) / ui_rel
+        if project_key in ("supermarket", "animals-world"):
+            menu_scene_candidates.append(ui_dir / f"menu_{scene_aisle}.jpg")
+        menu_scene_candidates.append(ui_dir / f"menu_scene_{scene_aisle}.webp")
     menu_scene_candidates.extend(
         [
-            project_assets("people") / f"people_feelings/images/ui/menu_scene_{aisle}.webp",
-            project_assets("home") / f"home/images/ui/menu_scene_{aisle}.webp",
+            project_assets("people")
+            / f"people_feelings/images/ui/menu_scene_{scene_aisle}.webp",
+            project_assets("home") / f"home/images/ui/menu_scene_{scene_aisle}.webp",
         ]
     )
     menu_rel = None
@@ -188,7 +240,7 @@ def sync_category(cid: str, manifest: dict) -> None:
     manifest["categories"][cid] = {
         "category": cat_rel,
         "menuScene": menu_rel,
-        "source": f"{project_key}:{aisle}",
+        "source": f"{project_key}:{scene_aisle}",
         "play": play_paths,
     }
 

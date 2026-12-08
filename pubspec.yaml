@@ -52,6 +52,7 @@ flutter:
   assets:
     - assets/data/
     - assets/mimi/categories/
+    - assets/mimi/group_photos/
     # Flutter bundles only direct children; list each category folder:
     - assets/mimi/products/alphabet/
     - assets/mimi/products/animals/

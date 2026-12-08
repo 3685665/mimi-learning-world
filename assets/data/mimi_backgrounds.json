@@ -13,7 +13,7 @@
     "animals": {
       "category": "assets/mimi/backgrounds/categories/animals.jpg",
       "menuScene": "assets/mimi/backgrounds/menu_scenes/animals.webp",
-      "source": "animals-world:pets",
+      "source": "animals-world:safari",
       "play": {
         "explore": "assets/mimi/backgrounds/games/animals/explore.jpg",
         "listen": "assets/mimi/backgrounds/games/animals/listen.jpg",
@@ -33,7 +33,7 @@
     },
     "food": {
       "category": "assets/mimi/backgrounds/categories/food.jpg",
-      "menuScene": null,
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/food.webp",
       "source": "supermarket:fruits",
       "play": {
         "explore": "assets/mimi/backgrounds/games/food/explore.jpg",
@@ -306,7 +306,7 @@
     },
     "shopping": {
       "category": "assets/mimi/backgrounds/categories/shopping.jpg",
-      "menuScene": null,
+      "menuScene": "assets/mimi/backgrounds/menu_scenes/shopping.webp",
       "source": "supermarket:bakery",
       "play": {
         "explore": "assets/mimi/backgrounds/games/shopping/explore.jpg",
