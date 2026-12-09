@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
+import '../home/world_play.dart';
+import '../settings/settings_screen.dart';
 import 'caregiver_challenge.dart';
 
 var _gateShowing = false;
@@ -24,6 +26,18 @@ Future<bool> showCaregiverGate(BuildContext context) async {
   } finally {
     _gateShowing = false;
   }
+}
+
+/// Ebeveyn kapısından sonra ayarlar — diğer Mimi oyunlarındaki Büyükler akışı.
+Future<void> openGrownUpSettings(BuildContext context) async {
+  if (!await showCaregiverGate(context)) {
+    return;
+  }
+  if (!context.mounted) {
+    return;
+  }
+  await Navigator.of(context)
+      .push(storybookRoute(context, const SettingsScreen()));
 }
 
 class CaregiverGateDialog extends StatefulWidget {

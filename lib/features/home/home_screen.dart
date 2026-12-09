@@ -16,10 +16,9 @@ import '../../shared/services/learn_voice.dart';
 import '../../shared/widgets/home_atmosphere.dart' show SweetPopIn;
 import '../../shared/widgets/play_card.dart' show CardBadge;
 import '../album/album_screen.dart';
-import '../caregiver_gate/caregiver_gate.dart';
+import '../caregiver_gate/caregiver_gate.dart' show openGrownUpSettings;
 import '../explore/explore_screen.dart';
 import '../paywall/paywall_screen.dart' show PremiumKeyBadge, openPaywall;
-import '../settings/settings_screen.dart';
 import '../world/l10n/world_copy.dart';
 import 'aisle_hub_screen.dart';
 import 'home_menu_scenery.dart';
@@ -123,14 +122,7 @@ class _HomeScreenState extends State<HomeScreen> with TapGuard {
 
   Future<void> _openCaregiver() async {
     FeedbackService(SettingsScope.of(context).settings).tapNow();
-    await guardNav(() async {
-      final allowed = await showCaregiverGate(context);
-      if (!mounted || !allowed) {
-        return;
-      }
-      await Navigator.of(context)
-          .push(storybookRoute(context, const SettingsScreen()));
-    });
+    await guardNav(() => openGrownUpSettings(context));
   }
 
   Future<void> _openDaily() async {

@@ -1,30 +1,84 @@
 # da-DK — Google Play listing
 
 ## App name
-Mimi Learning World
+Spil for autistiske børn
 
 ## Title (≤30 chars for icon row)
-Mimi: Learning World
+Spil for autistiske børn
 
 ## Short description (≤80 chars)
-15 worlds, 14 games! Animals, ABC, feelings. Calm, sensory-friendly. Offline.
+Rolig læring: 15 verdener, 14 spil. Ingen reklamer, offline.
 
 ## Full description
 
-**Mimi Learning World** er en rolig læringsapp for **småbørn og børnehavebørn**. Med **Mimi** udforsker de **ord om hjemmet** med store billeder og tale.
-**Ingen reklamer**, **ingen konto**, **offline** efter download.
+En rolig læringsapp designet til autistiske børn, børn på autismespektret og unge lærende, der er følsomme overfor sansebearbejdning. Der er ingen høje belønninger, ingen tidspres og ingen straf for forkert svar—kun forudsigelige skærme, store vandfarveillustrationer og aktiviteter, som børn kan gentage i deres eget tempo.
 
-**14 HUB-SPIL (hver zone)**
-Udforsk · Lyt · Match · Farvelæg · Puslespil · Find · Hukommelse · Farver · Tæl · Stor & lille · Ordliste · Billede-ord · Gruppefoto · Klistermærke
+Egnet til børn med særlige behov, udviklingsmæssige forskelle og børn i førskolealderen; især familier, der foretrækker visuel læring og støtte til rutiner og følelser.
 
-**15 LEARNING WORLDS** · **14 HUB GAMES** in each room.
+HVEM ER DET TIL?
+• Børn på autismespektret og deres søskende
+• Familier, der ønsker at undgå sensorisk overload
+• Børn, der lærer uden at blive tvunget til at tale
+• Forældre, der leder efter rolig øvelse derhjemme eller på rejser (ikke en terapeutisk app)
 
-**11 sprog** — talte ord og etiketter.
+HVORFOR ER DET ANDET?
+• Ingen timere — mindre panik og pres
+• Ingen straf eller hårde lyde for forkerte svar
+• Ingen tvungen progression — barnet vælger verdener og spil
+• Visuel vejledning i stedet for lange tekstblokke
+• Ingen overraskelsesannoncer, pop-ups eller kontooprettelse
+• Fungerer fuldt ud offline efter download
 
-**FREE TO START** — one theme free with all 14 hub games; parent gate. **Premium** unlocks every room.
-**PREMIUM** — lås alt op (månedligt, årligt eller livstid; 7 dages prøve på Google Play hvor tilgængeligt).
+15 LÆRINGSVERDENER — ægte hverdagstemaer
+1. Dyr — navne, lyde, parring
+2. Mad — frugt og grøntsager, tallerken, dagligvareord
+3. Daglige rutiner — tænder, håndvask, morgen, sengetid, toiletrutiner
+4. Tøj — påklædning, vejrpassende valg
+5. Farver & former — farvematch, formpuslespil
+6. Køretøjer — land, luft, hav, lyde, trafik
+7. Følelser — ansigtsudtryk, hvordan jeg har det, hvad der hjælper
+8. Hjem — rydde op i værelser, køkken, sikkerhed
+9. Sociale færdigheder — hilsner, vente på tur, bede om hjælp, personlig plads
+10. ABC — bogstavmatch, første lyde, simple ord
+11. Tal — tælling, mængde, manglende tal, let addition
+12. Krop — ansigt og kropsdele, sanser, handlinger
+13. Vejer & årstider — påklædning, årstider, bygge en dag
+14. Professioner — hvem laver hvad, værktøjsmatch
+15. Indkøb — lister, finde produkter, simple pengebegreber
 
-Blød pastelfarver, **ingen høje timere**. Tidligt ordforråd — **ikke medicinsk eller terapi**.
+14 SPILMODI I HVER VERDEN
+Udforsk — blad frit gennem kort, hør navne
+Lyt — find ordet ud fra et lydspor
+Match — sæt par sammen, der hører sammen
+Farv — rolig farvelægning, motorisk træning
+Puslespil — fuldfør billedet
+Find det — peg på det rigtige objekt
+Hukommelse — par-matchning med lavt pres
+Farver — sorter efter farvegrupper
+Tæl — tæl objekter
+Stor & Lille — størrelsesbegreber
+Ord liste — visuel ordforrådsbank
+Billede–ord — match billede og ord
+Gruppefoto — saml genstande fra én kategori
+Ord klistermærke — klistermærke-ord aktivitet
 
-Privatliv: https://mimi-kids-legal.web.app/privacy/
-Vilkår: https://mimi-kids-legal.web.app/terms/
+FØLELSesmæSSIG & SOCIAL STØTTE
+Følelser og sociale færdigheder dækker emner, som mange autistiske børn har brug for—hvordan jeg har det, hvordan jeg beder om hjælp, hvad det betyder at tage ture—med visuelle, gentagelige mini-spil. At tale eller have øjenkontakt er aldrig påkrævet.
+
+FORÆLDRE & OMSORGSPERSONER
+• Forældreaksesse — køb og indstillinger forbliver under omsorgspersonens kontrol
+• Sensoriske indstillinger — juster lyd- og visuelt intensitet
+• Ingen personlige data indsamlet
+• Ingen reklamer
+
+11 SPROG
+Talte ord og mærkater; vælg sprog i appen (i alt 11 sprog).
+
+PRIS & TILGANG
+Alle 15 verdener er tilgængelige at udforske. Valgfrit premiumindhold eller køb kan tilbydes; følsomme handlinger kræver fortsat godkendelse fra en voksen.
+
+VIGTIGT
+Denne app er kun til uddannelsesmæssig leg. Den stiller ikke diagnose, behandler eller hævder at forbedre autisme. Den er ikke en erstatning for medicinske, psykologiske eller terapiprogrammer. Bekræftelse fra omsorgspersonen er en kort pause – ikke en professionel sikkerhedslås.
+
+Privacy policy: https://mimi-kids-legal.web.app/privacy/
+Terms of use: https://mimi-kids-legal.web.app/terms/

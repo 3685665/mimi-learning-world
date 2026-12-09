@@ -1,33 +1,84 @@
 # zh-HK — Google Play listing
 
 ## App name
-Mimi Learning World
+自閉症兒童遊戲
 
 ## Title (≤30 chars for icon row)
-Mimi：學習世界
+自閉症兒童遊戲
 
 ## Short description (≤80 chars)
-15個主題、每主題14款遊戲！動物、字母、情緒。安靜友善、離線、無廣告。
+寧靜學習：15個主題、每主題14款遊戲。無廣告，可離線。
 
 ## Full description
 
-**Mimi Learning World** is a calm, **sensory-friendly** learning app for **toddlers and preschoolers**, including children with **diverse learning needs**. With bunny **Mimi**, explore **15 learning worlds** — from animals and ABC to emotions, routines, and social skills — through big watercolor pictures and **14 gentle games** in each world. **No ads**, **no account**, **works offline** after download.
+一款為自閉症兒童、自閉症譜系的兒童以及對感官處理敏感的年幼學習者設計的平靜學習應用程式。沒有喧鬧的獎勵、沒有時間壓力，也不會因錯誤回答而懲罰孩子——只有可預測的畫面、大幅水彩視覺效果，以及孩子可以按自己節奏重複的活動。
 
-**14 HUB GAMES (every world)**
-• **Explore** · **Listen** · **Match** · **Color** · **Puzzle**
-• **Find it** · **Memory** · **Colors** · **Count** · **Big & Small**
-• **Word List** · **Picture Word** · **Group Photo** · **Word Sticker**
+適合有特殊需求、發展差異的兒童以及學齡前兒童；特別是偏好視覺學習並需要在日常作息和情緒上提供支持的家庭。
 
-**15 LEARNING WORLDS**
-Animals · Food · Daily routines · Learning World · Colors & shapes · Vehicles · Emotions · Home · Social skills · ABC · Numbers · Body · Weather · Professions · Shopping.
+這是給誰的？
+• 自閉症兒童及其兄弟姐妹
+• 希望避免感官過載的家庭
+• 不被強迫說話而學習的兒童
+• 希望在家中或旅行時進行平靜練習的父母（非治療應用程式）
 
-**CALM BY DESIGN** — no timers, no punishment for wrong answers, caregiver sensory settings.
+為什麼它不一樣？
+• 沒有計時器——減少恐慌和壓力
+• 錯誤答案沒有懲罰或刺耳聲音
+• 不強制進度——孩子可以選擇世界和遊戲
+• 視覺指引取代長篇文字
+• 沒有突如其來的廣告、彈跳視窗或帳號註冊
+• 下載後完全離線使用
 
-**11 LANGUAGES** — spoken words & labels.
+15 個學習世界 — 真實的日常主題
+1. 動物 — 名稱、叫聲、配對
+2. 食物 — 水果和蔬菜、餐盤、雜貨詞彙
+3. 日常作息 — 刷牙、洗手、早晨、睡前、如廁步驟
+4. 服裝 — 穿衣、根據天氣選擇穿著
+5. 顏色與形狀 — 顏色配對、形狀拼圖
+6. 交通工具 — 陸上、空中、水上、聲音、交通
+7. 情緒 — 臉部表情、我的感受、幫助方法
+8. 家居 — 收拾房間、廚房、安全
+9. 社交技巧 — 打招呼、輪流、求助、個人空間
+10. 字母表 — 字母配對、首音、簡單單詞
+11. 數字 — 計數、數量、缺失數字、簡單加法
+12. 身體 — 臉部及身體部位、感官、動作
+13. 天氣與季節 — 穿衣、季節、建立一天的流程
+14. 職業 — 誰做什麼、工具配對
+15. 購物 — 清單、尋找產品、簡單的金錢概念
 
-**FREE TO EXPLORE** — all **15 worlds** open to play; parent gate; optional premium where available.
+每個世界的14種遊戲模式
+探索 — 自由瀏覽卡片，聽取名稱
+聆聽 — 從音頻提示中找到單詞
+配對 — 連接相配的組合
+填色 — 放鬆的上色，練習手部動作
+拼圖 — 完成圖片
+找出來 — 指向正確的物體
+記憶 — 低壓力匹配對
+顏色 — 按顏色分組
+數數 — 計算物體
+大與小 — 尺寸概念
+單詞列表 — 視覺詞彙庫
+圖片–單詞 — 配對圖片與單詞
+團體照 — 收集一類物品
+單詞貼紙 — 單詞貼紙活動
 
-Educational play only—not a medical or therapy app.
+情感與社交支持
+情感與社交技能領域涵蓋許多自閉症兒童所需要的主題——我感覺如何、如何尋求幫助、輪流的意義——並提供可視化、可重複的小遊戲。不需要說話或眼神接觸。
 
-Privacy: https://mimi-kids-legal.web.app/privacy/
-Terms: https://mimi-kids-legal.web.app/terms/
+家長與照護者
+• 家長守門 — 購買和設定保持在照護者控制下
+• 感官設定 — 調整聲音和視覺強度
+• 不蒐集個人資料
+• 無廣告
+
+11 種語言
+口語與標籤；在應用程式內選擇語言（共 11 種語言）。
+
+定價與存取
+所有15個世界皆可探索。可能提供可選的高級內容或購買；敏感操作需經看護者批准。
+
+重要
+此應用程式僅供教育性遊戲使用。它不診斷、治療或宣稱能改善自閉症。它不能替代醫療、心理或治療方案。照護者確認只是短暫的暫停—而非專業的安全鎖。
+
+Privacy policy: https://mimi-kids-legal.web.app/privacy/
+Terms of use: https://mimi-kids-legal.web.app/terms/
