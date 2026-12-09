@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Mimi Kids Taşıtlar';
+  String get appTitle => 'Mimi 学习世界';
 
   @override
   String get chooseWorld => '选一个世界';
@@ -121,7 +121,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Mimi Kids Taşıtlar 是给孩子的安静游戏。它不诊断、不治疗，也不声称能改善自闭症。看护人确认只是简单暂停，不是安全锁。不收集个人信息。应用可离线使用，没有广告。';
+      'Mimi Learning World 是给孩子的安静游戏。它不诊断、不治疗，也不声称能改善自闭症。看护人确认只是简单暂停，不是安全锁。不收集个人信息。应用可离线使用，没有广告。';
 
   @override
   String get home => '首页';
@@ -1090,6 +1090,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get letterZ => 'Z';
+
   @override
   String get categoryInsects => '昆虫';
 
@@ -1809,6 +1810,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get utensilPlacemat => '餐垫';
+
   @override
   String get categoryRoutines => '日常';
 

@@ -19,7 +19,7 @@ Mimi: Learning World
 • **Word List** · **Picture Word** · **Group Photo** · **Word Sticker**
 
 **15 LEARNING WORLDS**
-Animals · Food · Daily routines · Learning World · Colors & shapes · Vehicles · Emotions · Home · Social skills · ABC · Numbers · Body · Weather · Professions · Shopping.
+Animals · Food · Daily routines · Clothes · Colors & shapes · Vehicles · Emotions · Home · Social skills · ABC · Numbers · Body · Weather · Professions · Shopping.
 
 **CALM BY DESIGN** — no timers, no punishment for wrong answers, caregiver sensory settings.
 

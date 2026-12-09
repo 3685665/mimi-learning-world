@@ -56,7 +56,7 @@ python store/validate_listing.py
 • **Word List** · **Picture Word** · **Group Photo** · **Word Sticker**
 
 **15 LEARNING WORLDS**
-Animals · Food · Daily routines · Learning World · Colors & shapes · Vehicles · Emotions · Home · Social skills · ABC · Numbers · Body · Weather · Professions · Shopping.
+Animals · Food · Daily routines · Clothes · Colors & shapes · Vehicles · Emotions · Home · Social skills · ABC · Numbers · Body · Weather · Professions · Shopping.
 
 **CALM BY DESIGN** — no timers, no punishment for wrong answers, caregiver sensory settings.
 
@@ -2644,7 +2644,7 @@ Terms: https://mimi-kids-legal.web.app/terms/
 Keşfet · Dinle · Eşleştir · Boya · Yapboz · Bul · Hafıza · Renkler · Say · Büyük-küçük · Kelime listesi · Resim-kelime · Grup fotoğrafı · Çıkartma
 
 **15 ÖĞRENME DÜNYASI**
-Hayvanlar · Yemek · Günlük rutinler · Öğrenme Dünyası · Renkler ve şekiller · Araçlar · Duygular · Ev · Sosyal beceriler · ABC · Sayılar · Vücut · Hava · Meslekler · Alışveriş.
+Hayvanlar · Yemek · Günlük rutinler · Kıyafetler · Renkler ve şekiller · Araçlar · Duygular · Ev · Sosyal beceriler · ABC · Sayılar · Vücut · Hava · Meslekler · Alışveriş.
 
 **SAKİN TASARIM** — süre yok, yanlış cevap cezası yok, ebeveyn duyusal ayarları.
 

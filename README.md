@@ -3,7 +3,7 @@
 Standalone, offline-first Flutter educational app for children with diverse learning needs (including autistic children).
 
 - **15 categories** × **5 mini games** = **75 activities** (catalog in `assets/data/game_catalog.json`)
-- **Stack:** Flutter, Riverpod, GoRouter, Drift (SQLite), Freezed, ARB l10n (EN + TR)
+- **Stack:** Flutter, Riverpod, GoRouter, Drift (SQLite), Freezed, ARB l10n (**11 languages**)
 - **Not a medical device:** no diagnosis, assessment, or therapeutic outcome claims
 
 See [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) for the full product and technical specification.
@@ -46,7 +46,7 @@ Output: `build/web/`.
 
 Default parent PIN: `1234` (change in parent dashboard).
 
-Default UI language: **English** (`tr` still supported via device locale).
+In-app languages (11): **English, Turkish, Spanish, French, Portuguese, Arabic, Hindi, Urdu, Bengali, Russian, Chinese** — change under **Grown-up → Settings → Language**.
 
 ### Art from other Mimi apps + MyWorld
 

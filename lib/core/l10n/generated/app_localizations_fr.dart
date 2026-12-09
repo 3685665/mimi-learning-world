@@ -10,7 +10,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'Mimi Kids Taşıtlar';
+  String get appTitle => 'Mimi Monde d\'apprentissage';
 
   @override
   String get chooseWorld => 'Choisis un monde';
@@ -85,7 +85,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get difficulty => 'Difficulté';
 
   @override
-  String get difficultyEasy => 'Femergencye';
+  String get difficultyEasy => 'Facile';
 
   @override
   String get difficultyMedium => 'Moyen';
@@ -122,7 +122,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Mimi Kids Taşıtlar est un jeu calme pour les enfants. Il ne diagnostique pas, ne soigne pas et ne prétend pas améliorer l\'autisme. La confirmation de l\'aidant est une simple pause, pas un verrou de sécurité. Aucune donnée personnelle n\'est collectée. L\'application fonctionne hors ligne et sans publicité.';
+      'Mimi Learning World est un jeu calme pour les enfants. Il ne diagnostique pas, ne soigne pas et ne prétend pas améliorer l\'autisme. La confirmation de l\'aidant est une simple pause, pas un verrou de sécurité. Aucune donnée personnelle n\'est collectée. L\'application fonctionne hors ligne et sans publicité.';
 
   @override
   String get home => 'Accueil';
@@ -1091,6 +1091,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get letterZ => 'Z';
+
   @override
   String get categoryInsects => 'Insectes';
 
@@ -1810,6 +1811,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get utensilPlacemat => 'Set de table';
+
   @override
   String get categoryRoutines => 'Routines';
 

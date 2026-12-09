@@ -10,7 +10,7 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get appTitle => 'Mimi Kids Taşıtlar';
+  String get appTitle => 'Mimi শেখার জগৎ';
 
   @override
   String get chooseWorld => 'একটি জগৎ বেছে নাও';
@@ -121,7 +121,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Mimi Kids Taşıtlar শিশুদের জন্য একটি শান্ত খেলা। এটি অটিজম নির্ণয় বা চিকিৎসা করে না এবং উন্নতির দাবি করে না। অভিভাবক নিশ্চিতকরণ শুধু একটি ছোট বিরতি, নিরাপত্তা তালা নয়। কোনো ব্যক্তিগত তথ্য নেওয়া হয় না। অ্যাপ অফলাইনে চলে এবং বিজ্ঞাপন নেই।';
+      'Mimi Learning World শিশুদের জন্য একটি শান্ত খেলা। এটি অটিজম নির্ণয় বা চিকিৎসা করে না এবং উন্নতির দাবি করে না। অভিভাবক নিশ্চিতকরণ শুধু একটি ছোট বিরতি, নিরাপত্তা তালা নয়। কোনো ব্যক্তিগত তথ্য নেওয়া হয় না। অ্যাপ অফলাইনে চলে এবং বিজ্ঞাপন নেই।';
 
   @override
   String get home => 'ঘর';
@@ -1090,6 +1090,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get letterZ => 'Z';
+
   @override
   String get categoryInsects => 'পোকা';
 
@@ -1809,6 +1810,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get utensilPlacemat => 'প্লেসম্যাট';
+
   @override
   String get categoryRoutines => 'রুটিন';
 

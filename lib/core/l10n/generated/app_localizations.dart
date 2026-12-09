@@ -27,7 +27,7 @@ import 'app_localizations_zh.dart';
 /// `supportedLocales` list. For example:
 ///
 /// ```dart
-/// import 'msw_l10n_out/app_localizations.dart';
+/// import 'generated/app_localizations.dart';
 ///
 /// return MaterialApp(
 ///   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Mimi Kids Taşıtlar'**
+  /// **'Mimi Learning World'**
   String get appTitle;
 
   /// No description provided for @chooseWorld.
@@ -335,7 +335,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Mimi Kids Taşıtlar is a calm play app for children. It does not diagnose, treat, or claim to improve autism. Caregiver confirmation is a simple pause, not a security lock. No personal data is collected. The app works offline and has no ads.'**
+  /// **'Mimi Learning World is a calm educational app for children. It does not diagnose, treat, or claim to improve autism. Caregiver confirmation is a simple pause, not a security lock. No personal data is collected. The app works offline and has no ads.'**
   String get aboutBody;
 
   /// No description provided for @home.
@@ -2269,6 +2269,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Z'**
   String get letterZ;
+
   /// No description provided for @categoryInsects.
   ///
   /// In en, this message translates to:
@@ -3708,6 +3709,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Placemat'**
   String get utensilPlacemat;
+
   /// No description provided for @categoryRoutines.
   ///
   /// In en, this message translates to:

@@ -16,9 +16,13 @@ Bu set, oyundaki **gerçek görsel dille** üretildi:
 | `mimi_world_icon_06_morning_routine.jpg` | Günlük rutinler |
 | `mimi_world_icon_07_shopping.jpg` | Alışveriş & kasa |
 | `mimi_world_icon_08_wardrobe.jpg` | Giyinme / dolap |
-| `mimi_world_icon_09_playroom_abc.jpg` | Alfabe / sayılar oyun odası |
+| `mimi_world_icon_09_playroom_abc.jpg` | Alfabe / sayılar oyun odası — **resmî uygulama ikonu** (`mimi_world_icon_09_playroom_abc.png`, köşe beyazları şeffaf; ana dosya `assets/branding/app_icon.png`) |
 | `mimi_world_icon_10_learning_world.jpg` | Tüm öğrenme dünyası vitrin |
 
 **Mağaza önerisi:** Tek ana ikon → **10** veya **01**. Kategori tanıtımı / ekran görüntüsü seti ile eşleştirmek için 02–09.
 
-Önceki denemeler: `mimi_autism/`, `fresh/`, `vivid/` (farklı konsept; bu set öncelikli).
+## Canlı renkler (`colorful/`)
+
+Aynı 10 sahne; **doygun suluboya pigmentleri**, kategori kapaklarındaki gibi kırmızı elma / mavi daire / sarı çayır vurgusu. Mağaza için önce **03**, **10**, **02**.
+
+Önceki denemeler: `mimi_autism/`, `fresh/`, `vivid/` (farklı konsept).

@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Mimi Kids Clothes';
+  String get appTitle => 'Mimi Learning World';
 
   @override
   String get chooseWorld => 'Choose a world';
@@ -121,7 +121,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get about => 'About';
 
   @override
-  String get aboutBody => 'Mimi Kids Clothes is a calm play app for children. It does not diagnose, treat, or claim to improve autism. Caregiver confirmation is a simple pause, not a security lock. No personal data is collected. The app works offline and has no ads.';
+  String get aboutBody =>
+      'Mimi Learning World is a calm educational app for children. It does not diagnose, treat, or claim to improve autism. Caregiver confirmation is a simple pause, not a security lock. No personal data is collected. The app works offline and has no ads.';
 
   @override
   String get home => 'Home';
@@ -1090,6 +1091,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get letterZ => 'Z';
+
   @override
   String get categoryInsects => 'Bugs';
 
@@ -1809,6 +1811,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get utensilPlacemat => 'Placemat';
+
   @override
   String get categoryRoutines => 'Routines';
 

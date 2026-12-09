@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppConstants {
-  static const appName = 'Mimi Kids Clothes';
+  static const appName = 'Mimi Learning World';
   static const defaultLocaleCode = 'en';
   static const minTouchTarget = 56.0;
 
@@ -50,8 +50,8 @@ abstract final class AppConstants {
   static const legalEntityAddress =
       'Tozkoparan Mah. (Merkez) Metro Sokak, Türkiye';
 
-  static const androidApplicationId = 'com.mimikids.mimi_kids_clothes';
-  static const iosBundleId = 'com.mimikids.mimi_kids_clothes';
+  static const androidApplicationId = 'com.mimikids.mimi_learning_world';
+  static const iosBundleId = 'com.mimikids.mimi_learning_world';
 
   /// Apple App Store numeric ID — set after the app is live (App Store Connect).
   static const iosAppStoreNumericId = '';
