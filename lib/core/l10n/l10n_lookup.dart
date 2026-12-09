@@ -1,5 +1,7 @@
 import '../../features/world/l10n/world_copy.dart';
+import '../utils/humanize_id.dart';
 import 'generated/app_localizations.dart';
+import 'item_l10n_ids.dart';
 
 String localizeCategory(AppLocalizations l10n, String id) {
   return switch (id) {
@@ -43,11 +45,12 @@ String localizeCategory(AppLocalizations l10n, String id) {
     'traffic' => l10n.categoryTraffic,
     'cleaning' => l10n.categoryCleaning,
     'schoolDay' => l10n.categorySchoolDay,
-    _ => WorldCopy.lookup(l10n.localeName, id) ?? id,
+    _ => WorldCopy.lookup(l10n.localeName, id) ?? humanizeId(id),
   };
 }
 
-String localizeItem(AppLocalizations l10n, String id) {
+String localizeItem(AppLocalizations l10n, String rawId) {
+  final id = ItemL10nIds.canonical(rawId);
   return switch (id) {
     'colorRed' => l10n.colorRed,
     'colorBlue' => l10n.colorBlue,
@@ -660,6 +663,9 @@ String localizeItem(AppLocalizations l10n, String id) {
     'dayBus' => l10n.dayBus,
     'dayHomeTime' => l10n.dayHomeTime,
     'dayShowTell' => l10n.dayShowTell,
-    _ => WorldCopy.lookup(l10n.localeName, id) ?? id,
+    _ =>
+      WorldCopy.lookup(l10n.localeName, id) ??
+      WorldCopy.lookup(l10n.localeName, rawId) ??
+      humanizeId(id),
   };
 }

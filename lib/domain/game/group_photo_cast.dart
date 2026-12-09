@@ -3,20 +3,20 @@
 abstract final class GroupPhotoCast {
   static const casts = <String, List<String>>{
     'alphabet': ['letterA', 'letterB', 'letterC', 'letterD', 'letterE', 'letterF', 'letterG', 'letterH', 'letterI', 'letterJ'],
-    'animals': ['budgie', 'canary', 'cat', 'chinchilla', 'corn_snake', 'dog', 'ferret', 'goldfish', 'guinea_pig', 'hamster'],
-    'body': ['arm', 'back', 'belly', 'chest', 'elbow', 'finger', 'foot', 'hand', 'head', 'heart'],
-    'clothes': ['apron', 'blouse', 'cardigan', 'hoodie', 'long_sleeve_shirt', 'plaid_shirt', 'polo_shirt', 'raincoat_top', 'striped_shirt', 'sweater'],
-    'colors_shapes': ['colorBlack', 'colorBlue', 'colorBrown', 'colorGold', 'colorGray', 'colorGreen', 'colorNavy', 'colorOrange', 'shapeArrow', 'shapeCircle'],
-    'daily_routines': ['bath_to_clothes', 'brush_teeth', 'check_nails', 'comb_hair', 'dry_hands', 'dry_with_towel', 'feel_clean', 'look_mirror', 'pick_clean_clothes', 'soap_bubbles'],
-    'emotions': ['angry', 'bored', 'calm', 'curious', 'excited', 'happy', 'proud', 'sad', 'scared', 'shy'],
-    'food': ['apple', 'banana', 'cherry', 'coconut', 'grape', 'kiwi', 'lemon', 'mandarin', 'melon', 'orange'],
-    'home': ['armchair', 'book', 'bookshelf', 'ceiling_fan', 'coffee_table', 'curtain', 'cushion', 'floor_lamp', 'houseplant', 'picture_frame'],
+    'animals': ['dog', 'cat', 'bird', 'fish', 'rabbit', 'horse', 'cow', 'sheep', 'chicken', 'duck'],
+    'body': ['eye', 'ear', 'nose', 'mouth', 'head', 'arm', 'hand', 'leg', 'foot', 'finger'],
+    'clothes': ['t_shirt', 'pants', 'shorts', 'dress', 'skirt', 'socks', 'shoes', 'coat', 'raincoat', 'hat'],
+    'colors_shapes': ['colorRed', 'colorYellow', 'colorBlue', 'colorGreen', 'colorOrange', 'colorPurple', 'colorBlack', 'colorWhite', 'colorBrown', 'shapeCircle'],
+    'daily_routines': ['wake_up', 'toilet', 'wash_hands', 'brush_teeth', 'wash_face', 'comb_hair', 'get_dressed', 'breakfast', 'go_school', 'play_time'],
+    'emotions': ['happy', 'sad', 'angry', 'scared', 'calm', 'surprised', 'tired', 'worried', 'sleepy', 'sick'],
+    'food': ['apple', 'banana', 'orange', 'strawberry', 'watermelon', 'grape', 'pear', 'lemon', 'tomato', 'cucumber'],
+    'home': ['bed', 'table', 'chair', 'sofa', 'door', 'window', 'fridge', 'sink', 'toilet', 'plate'],
     'numbers': ['number1', 'number2', 'number3', 'number4', 'number5', 'number6', 'number7', 'number8', 'number9', 'number10'],
-    'professions': ['builder', 'chef', 'dentist', 'doctor', 'driver', 'farmer', 'firefighter', 'gardener', 'mail_carrier', 'musician'],
-    'shopping': ['acma', 'baguette', 'borek', 'bread', 'cake', 'cookie', 'croissant', 'hamburger_bun', 'lavash', 'pide'],
-    'social_skills': ['celebrate', 'comfort', 'forgive', 'help', 'hug', 'invite', 'kiss', 'learn', 'listen', 'play'],
-    'vehicles': ['caravan', 'double_decker', 'metro', 'minibus', 'semi_truck', 'taxi', 'tram', 'vehicleBicycle', 'vehicleBus', 'vehicleCar'],
-    'weather': ['weatherCloudy', 'weatherCold', 'weatherFoggy', 'weatherHot', 'weatherLightning', 'weatherMoon', 'weatherRainbow', 'weatherRainy', 'weatherSnowy', 'weatherStars'],
+    'professions': ['doctor', 'nurse', 'teacher', 'police', 'firefighter', 'vet', 'dentist', 'pharmacist', 'chef', 'farmer'],
+    'shopping': ['bread', 'milk', 'water', 'egg', 'cheese', 'yogurt', 'pasta', 'rice', 'chocolate', 'biscuit'],
+    'social_skills': ['hello', 'goodbye', 'please', 'thanks', 'sorry', 'help', 'wait', 'your_turn', 'share', 'listen'],
+    'vehicles': ['vehicleCar', 'vehicleBus', 'vehicleTrain', 'vehicleBicycle', 'vehicleTruck', 'ambulance', 'fire_truck', 'police_car', 'airplane', 'helicopter'],
+    'weather': ['weatherSunny', 'weatherCloudy', 'weatherRainy', 'weatherSnowy', 'weatherWindy', 'weatherHot', 'weatherCold', 'weatherUmbrella', 'weatherRainbow', 'weatherNight'],
   };
 
   static List<String> ids(String categoryId) {

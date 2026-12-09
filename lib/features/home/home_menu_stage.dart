@@ -245,21 +245,16 @@ class _CategorySlide extends StatelessWidget {
         final id = slice[i];
         children.add(
           Expanded(
-            child: Transform.scale(
-              scaleX: HomeMenuReferenceLayout.categoryCardWidthScale,
-              scaleY: 1,
-              alignment: Alignment.center,
-              child: HomeAisleCard(
-                motion: motion,
-                index: globalIndex,
-                categoryId: id,
-                label: categoryLabel(id),
-                stars: starsFor(id),
-                dimmed: categoryDimmed(id),
-                badge: categoryBadge(id, globalIndex),
-                onTap: () => onOpenCategory(id),
-                referenceAligned: true,
-              ),
+            child: HomeAisleCard(
+              motion: motion,
+              index: globalIndex,
+              categoryId: id,
+              label: categoryLabel(id),
+              stars: starsFor(id),
+              dimmed: categoryDimmed(id),
+              badge: categoryBadge(id, globalIndex),
+              onTap: () => onOpenCategory(id),
+              referenceAligned: true,
             ),
           ),
         );

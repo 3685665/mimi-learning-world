@@ -5,8 +5,8 @@
     "interiorWide": "assets/mimi/backgrounds/global/interior_wide.jpg",
     "storefront": "assets/mimi/backgrounds/global/storefront.jpg",
     "startMeadow": "assets/mimi/backgrounds/global/start_meadow.jpg",
-    "startCast": "assets/mimi/backgrounds/global/start_cast.jpg",
     "menuHome": "assets/mimi/backgrounds/global/menu_home.jpg",
+    "startCast": "assets/mimi/backgrounds/global/start_cast.jpg",
     "menuCalm": "assets/mimi/backgrounds/global/menu_calm.jpg"
   },
   "categories": {

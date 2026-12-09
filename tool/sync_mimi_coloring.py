@@ -52,7 +52,16 @@ CATEGORY_PROJECT: dict[str, str] = {
     "shopping": "supermarket",
 }
 
-FALLBACK_PROJECTS = ("myworld", "clothes", "home")
+FALLBACK_PROJECTS = (
+    "myworld",
+    "home",
+    "daily",
+    "people",
+    "animals",
+    "supermarket",
+    "vehicles",
+    "clothes",
+)
 
 
 def load_pictogram_bridge() -> dict[str, str]:

@@ -31,11 +31,11 @@ PROJECTS = {
 }
 
 CATEGORY_SOURCES = {
-    "animals": PROJECTS["animals"] / "assets/animals/images/categories/pets.webp",
+    "animals": PROJECTS["animals"] / "assets/animals/images/categories/farm.webp",
     "food": PROJECTS["supermarket"] / "assets/supermarket/images/categories/fruits.webp",
     "daily_routines": PROJECTS["daily"] / "assets/daily/images/categories/wake_morning.webp",
     "clothes": PROJECTS["clothes"] / "assets/clothes/images/categories/tops.webp",
-    "colors_shapes": PROJECTS["myworld"] / "assets/images/items/shapeCircle.webp",
+    "colors_shapes": PROJECTS["myworld"] / "art/source/colorRed.png",
     "vehicles": PROJECTS["vehicles"] / "assets/vehicles/images/categories/road.webp",
     "emotions": PROJECTS["people"] / "assets/people_feelings/images/ui/menu_scene_feelings.webp",
     "home": PROJECTS["home"] / "assets/home/images/categories/living_room.webp",
@@ -45,7 +45,246 @@ CATEGORY_SOURCES = {
     "body": PROJECTS["people"] / "assets/people_feelings/images/ui/menu_scene_body.webp",
     "weather": PROJECTS["myworld"] / "assets/images/items/weatherSunny.webp",
     "professions": PROJECTS["people"] / "assets/people_feelings/images/ui/menu_scene_jobs.webp",
-    "shopping": PROJECTS["supermarket"] / "assets/supermarket/images/categories/bakery.webp",
+    "shopping": PROJECTS["supermarket"] / "assets/supermarket/images/categories/cleaning.webp",
+}
+
+# Ideal 15 products per category (autism-friendly vocabulary), pulled from sibling apps.
+# Each entry: (learning_world_product_id, project_key, path_under_project)
+IDEAL_CATEGORY_PRODUCTS: dict[str, list[tuple[str, str, str]]] = {
+    "animals": [
+        ("dog", "animals", "assets/animals/images/products/pets/dog.webp"),
+        ("cat", "animals", "assets/animals/images/products/pets/cat.webp"),
+        ("bird", "myworld", "assets/images/items/animalBird.webp"),
+        ("fish", "animals", "assets/animals/images/products/pets/goldfish.webp"),
+        ("rabbit", "animals", "assets/animals/images/products/farm/rabbit.webp"),
+        ("horse", "animals", "assets/animals/images/products/farm/horse.webp"),
+        ("cow", "animals", "assets/animals/images/products/farm/cow.webp"),
+        ("sheep", "animals", "assets/animals/images/products/farm/sheep.webp"),
+        ("chicken", "animals", "assets/animals/images/products/farm/chicken.webp"),
+        ("duck", "animals", "assets/animals/images/products/farm/duck.webp"),
+        ("pig", "animals", "assets/animals/images/products/farm/pig.webp"),
+        ("mouse", "myworld", "assets/images/items/petMouse.webp"),
+        ("turtle", "animals", "assets/animals/images/products/pets/turtle.webp"),
+        ("elephant", "myworld", "assets/images/items/animalElephant.webp"),
+        ("lion", "myworld", "assets/images/items/animalLion.webp"),
+    ],
+    # Fresh / plate food only (no overlap with shopping shelf).
+    "food": [
+        ("apple", "supermarket", "assets/supermarket/images/products/fruits/apple.webp"),
+        ("banana", "supermarket", "assets/supermarket/images/products/fruits/banana.webp"),
+        ("orange", "supermarket", "assets/supermarket/images/products/fruits/orange.webp"),
+        ("strawberry", "supermarket", "assets/supermarket/images/products/fruits/strawberry.webp"),
+        ("watermelon", "supermarket", "assets/supermarket/images/products/fruits/watermelon.webp"),
+        ("grape", "supermarket", "assets/supermarket/images/products/fruits/grape.webp"),
+        ("pear", "supermarket", "assets/supermarket/images/products/fruits/pear.webp"),
+        ("lemon", "supermarket", "assets/supermarket/images/products/fruits/lemon.webp"),
+        ("tomato", "supermarket", "assets/supermarket/images/products/vegetables/tomato.webp"),
+        ("cucumber", "supermarket", "assets/supermarket/images/products/vegetables/cucumber.webp"),
+        ("carrot", "supermarket", "assets/supermarket/images/products/vegetables/carrot.webp"),
+        ("broccoli", "supermarket", "assets/supermarket/images/products/vegetables/broccoli.webp"),
+        ("potato", "supermarket", "assets/supermarket/images/products/vegetables/potato.webp"),
+        ("corn", "supermarket", "assets/supermarket/images/products/vegetables/corn.webp"),
+        ("soup", "myworld", "assets/images/items/mealSoup.webp"),
+    ],
+    "daily_routines": [
+        ("wake_up", "daily", "assets/daily/images/products/wake_morning/waking_up.webp"),
+        ("toilet", "home", "assets/home/images/products/bathroom/toilet.webp"),
+        ("wash_hands", "daily", "assets/daily/images/products/wash_care/wash_hands.webp"),
+        ("brush_teeth", "daily", "assets/daily/images/products/wash_care/brush_teeth.webp"),
+        ("wash_face", "daily", "assets/daily/images/products/wash_care/wash_face.webp"),
+        ("comb_hair", "daily", "assets/daily/images/products/wash_care/comb_hair.webp"),
+        ("get_dressed", "daily", "assets/daily/images/products/wash_care/pick_clean_clothes.webp"),
+        ("breakfast", "myworld", "assets/images/items/mealCereal.webp"),
+        ("go_school", "myworld", "assets/images/items/placeSchool.webp"),
+        ("play_time", "daily", "assets/daily/images/products/learn_play/play_blocks.webp"),
+        ("lunch", "daily", "assets/daily/images/products/rest_night/eat_dinner.webp"),
+        ("take_bath", "home", "assets/home/images/products/bathroom/bathtub.webp"),
+        ("pajamas", "home", "assets/home/images/products/bedroom/pajamas.webp"),
+        ("story_time", "daily", "assets/daily/images/products/rest_night/bedtime_story.webp"),
+        ("sleep", "daily", "assets/daily/images/products/rest_night/fall_asleep.webp"),
+    ],
+    "clothes": [
+        ("t_shirt", "clothes", "assets/clothes/images/products/tops/t_shirt.webp"),
+        ("pants", "clothes", "assets/clothes/images/products/bottoms/jeans.webp"),
+        ("shorts", "clothes", "assets/clothes/images/products/bottoms/shorts.webp"),
+        ("dress", "clothes", "assets/clothes/images/products/dresses/school_dress.webp"),
+        ("skirt", "clothes", "assets/clothes/images/products/bottoms/skirt.webp"),
+        ("socks", "clothes", "assets/clothes/images/products/footwear/ankle_socks.webp"),
+        ("shoes", "clothes", "assets/clothes/images/products/footwear/sneakers.webp"),
+        ("coat", "clothes", "assets/clothes/images/products/outerwear/winter_coat.webp"),
+        ("raincoat", "clothes", "assets/clothes/images/products/outerwear/raincoat.webp"),
+        ("hat", "clothes", "assets/clothes/images/products/hats_hands/sun_hat.webp"),
+        ("gloves", "clothes", "assets/clothes/images/products/hats_hands/gloves.webp"),
+        ("pajamas", "clothes", "assets/clothes/images/products/sleepwear/pajamas.webp"),
+        ("sweater", "clothes", "assets/clothes/images/products/tops/sweater.webp"),
+        ("vest", "clothes", "assets/clothes/images/products/tops/vest.webp"),
+        ("apron", "clothes", "assets/clothes/images/products/tops/apron.webp"),
+    ],
+    "colors_shapes": [
+        (pid, "myworld", f"art/source/{pid}.png")
+        for pid in (
+            "colorRed",
+            "colorYellow",
+            "colorBlue",
+            "colorGreen",
+            "colorOrange",
+            "colorPurple",
+            "colorBlack",
+            "colorWhite",
+            "colorBrown",
+            "shapeCircle",
+            "shapeSquare",
+            "shapeTriangle",
+            "shapeRectangle",
+            "shapeStar",
+            "shapeHeart",
+        )
+    ],
+    "vehicles": [
+        ("vehicleCar", "vehicles", "assets/vehicles/images/products/road/vehicleCar.webp"),
+        ("vehicleBus", "vehicles", "assets/vehicles/images/products/road/vehicleBus.webp"),
+        ("vehicleTrain", "vehicles", "assets/vehicles/images/products/road/vehicleTrain.webp"),
+        ("vehicleBicycle", "vehicles", "assets/vehicles/images/products/road/vehicleBicycle.webp"),
+        ("vehicleTruck", "vehicles", "assets/vehicles/images/products/road/vehicleTruck.webp"),
+        ("ambulance", "vehicles", "assets/vehicles/images/products/emergency/vehicleAmbulance.webp"),
+        ("fire_truck", "vehicles", "assets/vehicles/images/products/emergency/vehicleFireTruck.webp"),
+        ("police_car", "vehicles", "assets/vehicles/images/products/emergency/vehiclePoliceCar.webp"),
+        ("airplane", "vehicles", "assets/vehicles/images/products/air/vehicleAirplane.webp"),
+        ("helicopter", "vehicles", "assets/vehicles/images/products/air/vehicleHelicopter.webp"),
+        ("boat", "vehicles", "assets/vehicles/images/products/sea/vehicleBoat.webp"),
+        ("taxi", "vehicles", "assets/vehicles/images/products/road/taxi.webp"),
+        ("vehicleMotorcycle", "vehicles", "assets/vehicles/images/products/road/vehicleMotorcycle.webp"),
+        ("vehicleTractor", "vehicles", "assets/vehicles/images/products/road/vehicleTractor.webp"),
+        ("vehicleScooter", "vehicles", "assets/vehicles/images/products/road/vehicleScooter.webp"),
+    ],
+    "emotions": [
+        ("happy", "people", "assets/people_feelings/images/products/feelings/happy.webp"),
+        ("sad", "people", "assets/people_feelings/images/products/feelings/sad.webp"),
+        ("angry", "people", "assets/people_feelings/images/products/feelings/angry.webp"),
+        ("scared", "people", "assets/people_feelings/images/products/feelings/scared.webp"),
+        ("calm", "people", "assets/people_feelings/images/products/feelings/calm.webp"),
+        ("surprised", "people", "assets/people_feelings/images/products/feelings/surprised.webp"),
+        ("tired", "people", "assets/people_feelings/images/products/feelings/tired.webp"),
+        ("worried", "people", "assets/people_feelings/images/products/feelings/worried.webp"),
+        ("sleepy", "people", "assets/people_feelings/images/products/feelings/sleepy.webp"),
+        ("sick", "people", "assets/people_feelings/images/products/feelings/sick.webp"),
+        ("shy", "people", "assets/people_feelings/images/products/feelings/shy.webp"),
+        ("excited", "people", "assets/people_feelings/images/products/feelings/excited.webp"),
+        ("proud", "people", "assets/people_feelings/images/products/feelings/proud.webp"),
+        ("curious", "people", "assets/people_feelings/images/products/feelings/curious.webp"),
+        ("bored", "people", "assets/people_feelings/images/products/feelings/bored.webp"),
+    ],
+    "home": [
+        ("bed", "home", "assets/home/images/products/bedroom/bed.webp"),
+        ("table", "home", "assets/home/images/products/living_room/coffee_table.webp"),
+        ("chair", "home", "assets/home/images/products/living_room/armchair.webp"),
+        ("sofa", "home", "assets/home/images/products/living_room/sofa.webp"),
+        ("door", "home", "assets/home/images/products/house_garden/front_door.webp"),
+        ("window", "home", "assets/home/images/products/house_garden/window.webp"),
+        ("fridge", "home", "assets/home/images/products/kitchen/refrigerator.webp"),
+        ("sink", "home", "assets/home/images/products/kitchen/kitchen_sink.webp"),
+        ("toilet", "home", "assets/home/images/products/bathroom/toilet.webp"),
+        ("plate", "home", "assets/home/images/products/kitchen/plate.webp"),
+        ("cup", "home", "assets/home/images/products/kitchen/cup.webp"),
+        ("spoon", "home", "assets/home/images/products/kitchen/spoon.webp"),
+        ("tv", "home", "assets/home/images/products/living_room/tv.webp"),
+        ("lamp", "home", "assets/home/images/products/living_room/floor_lamp.webp"),
+        ("closet", "home", "assets/home/images/products/bedroom/wardrobe.webp"),
+    ],
+    "social_skills": [
+        ("hello", "people", "assets/people_feelings/images/products/polite_words/hello.webp"),
+        ("goodbye", "people", "assets/people_feelings/images/products/polite_words/goodbye.webp"),
+        ("please", "people", "assets/people_feelings/images/products/polite_words/please.webp"),
+        ("thanks", "people", "assets/people_feelings/images/products/polite_words/thank_you.webp"),
+        ("sorry", "people", "assets/people_feelings/images/products/polite_words/sorry.webp"),
+        ("help", "people", "assets/people_feelings/images/products/social_verbs/help.webp"),
+        ("wait", "people", "assets/people_feelings/images/products/social_verbs/wait.webp"),
+        ("your_turn", "daily", "assets/daily/images/products/learn_play/wait_turn.webp"),
+        ("share", "people", "assets/people_feelings/images/products/social_verbs/share.webp"),
+        ("listen", "people", "assets/people_feelings/images/products/social_verbs/listen.webp"),
+        ("talk", "people", "assets/people_feelings/images/products/social_verbs/talk.webp"),
+        ("play", "people", "assets/people_feelings/images/products/social_verbs/play.webp"),
+        ("stop", "people", "assets/people_feelings/images/products/polite_words/no.webp"),
+        ("look", "people", "assets/people_feelings/images/products/face/eye.webp"),
+        ("come", "people", "assets/people_feelings/images/products/social_verbs/invite.webp"),
+    ],
+    "alphabet": [
+        (f"letter{c}", "myworld", f"assets/images/items/letter{c}.webp")
+        for c in "ABCDEFGHIJKLMNO"
+    ],
+    "numbers": [
+        (f"number{n}", "myworld", f"assets/images/items/number{n}.webp")
+        for n in range(1, 16)
+    ],
+    "body": [
+        ("eye", "people", "assets/people_feelings/images/products/face/eye.webp"),
+        ("ear", "people", "assets/people_feelings/images/products/face/ear.webp"),
+        ("nose", "people", "assets/people_feelings/images/products/face/nose.webp"),
+        ("mouth", "people", "assets/people_feelings/images/products/face/mouth.webp"),
+        ("head", "people", "assets/people_feelings/images/products/body/head.webp"),
+        ("arm", "people", "assets/people_feelings/images/products/body/arm.webp"),
+        ("hand", "people", "assets/people_feelings/images/products/body/hand.webp"),
+        ("leg", "people", "assets/people_feelings/images/products/body/leg.webp"),
+        ("foot", "people", "assets/people_feelings/images/products/body/foot.webp"),
+        ("finger", "people", "assets/people_feelings/images/products/body/finger.webp"),
+        ("knee", "people", "assets/people_feelings/images/products/body/knee.webp"),
+        ("shoulder", "people", "assets/people_feelings/images/products/body/shoulder.webp"),
+        ("belly", "people", "assets/people_feelings/images/products/body/belly.webp"),
+        ("back", "people", "assets/people_feelings/images/products/body/back.webp"),
+        ("tooth", "people", "assets/people_feelings/images/products/face/tooth.webp"),
+    ],
+    "weather": [
+        ("weatherSunny", "myworld", "assets/images/items/weatherSunny.webp"),
+        ("weatherCloudy", "myworld", "assets/images/items/weatherCloudy.webp"),
+        ("weatherRainy", "myworld", "assets/images/items/weatherRainy.webp"),
+        ("weatherSnowy", "myworld", "assets/images/items/weatherSnowy.webp"),
+        ("weatherWindy", "myworld", "assets/images/items/weatherWindy.webp"),
+        ("weatherHot", "myworld", "assets/images/items/weatherHot.webp"),
+        ("weatherCold", "myworld", "assets/images/items/weatherCold.webp"),
+        ("weatherUmbrella", "myworld", "assets/images/items/weatherUmbrella.webp"),
+        ("weatherRainbow", "myworld", "assets/images/items/weatherRainbow.webp"),
+        ("weatherNight", "myworld", "assets/images/items/timeNight.webp"),
+        ("weatherDay", "myworld", "assets/images/items/timeMorning.webp"),
+        ("seasonSpring", "myworld", "assets/images/items/seasonSpring.webp"),
+        ("seasonSummer", "myworld", "assets/images/items/seasonSummer.webp"),
+        ("seasonAutumn", "myworld", "assets/images/items/seasonAutumn.webp"),
+        ("seasonWinter", "myworld", "assets/images/items/seasonWinter.webp"),
+    ],
+    "professions": [
+        ("doctor", "people", "assets/people_feelings/images/products/jobs/doctor.webp"),
+        ("nurse", "people", "assets/people_feelings/images/products/jobs/nurse.webp"),
+        ("teacher", "people", "assets/people_feelings/images/products/jobs/teacher.webp"),
+        ("police", "people", "assets/people_feelings/images/products/jobs/police.webp"),
+        ("firefighter", "people", "assets/people_feelings/images/products/jobs/firefighter.webp"),
+        ("vet", "people", "assets/people_feelings/images/products/jobs/vet.webp"),
+        ("dentist", "people", "assets/people_feelings/images/products/jobs/dentist.webp"),
+        ("pharmacist", "people", "assets/people_feelings/images/products/jobs/pharmacist.webp"),
+        ("chef", "people", "assets/people_feelings/images/products/jobs/chef.webp"),
+        ("farmer", "people", "assets/people_feelings/images/products/jobs/farmer.webp"),
+        ("driver", "people", "assets/people_feelings/images/products/jobs/driver.webp"),
+        ("mail_carrier", "people", "assets/people_feelings/images/products/jobs/mail_carrier.webp"),
+        ("builder", "people", "assets/people_feelings/images/products/jobs/builder.webp"),
+        ("gardener", "people", "assets/people_feelings/images/products/jobs/gardener.webp"),
+        ("musician", "people", "assets/people_feelings/images/products/jobs/musician.webp"),
+    ],
+    # Packaged / cart items (no fresh produce overlap with food).
+    "shopping": [
+        ("bread", "supermarket", "assets/supermarket/images/products/bakery/bread.webp"),
+        ("milk", "supermarket", "assets/supermarket/images/products/drinks/milk_drink.webp"),
+        ("water", "supermarket", "assets/supermarket/images/products/drinks/water.webp"),
+        ("egg", "supermarket", "assets/supermarket/images/products/dairy_breakfast/egg.webp"),
+        ("cheese", "supermarket", "assets/supermarket/images/products/dairy_breakfast/cheese.webp"),
+        ("yogurt", "supermarket", "assets/supermarket/images/products/dairy_breakfast/yogurt.webp"),
+        ("pasta", "supermarket", "assets/supermarket/images/products/dry_foods/pasta.webp"),
+        ("rice", "supermarket", "assets/supermarket/images/products/dry_foods/rice.webp"),
+        ("chocolate", "supermarket", "assets/supermarket/images/products/snacks/chocolate.webp"),
+        ("biscuit", "supermarket", "assets/supermarket/images/products/snacks/biscuit.webp"),
+        ("chips", "supermarket", "assets/supermarket/images/products/snacks/chips.webp"),
+        ("detergent", "supermarket", "assets/supermarket/images/products/cleaning/laundry_detergent.webp"),
+        ("soap", "supermarket", "assets/supermarket/images/products/personal_care/soap.webp"),
+        ("tissues", "supermarket", "assets/supermarket/images/products/personal_care/tissue.webp"),
+        ("toilet_paper", "supermarket", "assets/supermarket/images/products/cleaning/toilet_paper.webp"),
+    ],
 }
 
 # Source product aisles (15 items each) from sibling Mimi games.
@@ -168,10 +407,31 @@ def copy_asset(src: Path, dest: Path) -> str:
     if not src.is_file():
         raise FileNotFoundError(src)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.suffix != src.suffix:
-        dest = dest.with_suffix(src.suffix)
-    shutil.copy2(src, dest)
-    return f"assets/{dest.relative_to(ROOT / 'assets').as_posix()}"
+    out = dest.with_suffix(".webp") if dest.suffix.lower() != ".webp" else dest
+    if src.suffix.lower() == ".png":
+        try:
+            from PIL import Image
+        except ImportError as exc:
+            raise RuntimeError("Install Pillow for PNG teaching art import") from exc
+        with Image.open(src) as im:
+            im.save(out, format="WEBP", quality=92, method=6)
+    else:
+        if out.suffix != src.suffix:
+            out = out.with_suffix(src.suffix)
+        shutil.copy2(src, out)
+    return f"assets/{out.relative_to(ROOT / 'assets').as_posix()}"
+
+
+def resolve_ideal_source(pid: str, pkey: str, rel: str) -> Path:
+    """MyWorld colour/shape masters live in art/source; fall back to bundled items."""
+    primary = resolve_path(pkey, rel)
+    if primary.is_file():
+        return primary
+    if pkey == "myworld" and rel.startswith("art/source/"):
+        fallback = resolve_path(pkey, f"assets/images/items/{pid}.webp")
+        if fallback.is_file():
+            return fallback
+    return primary
 
 
 def _filter_myworld_items(category_id: str, files: list[Path]) -> list[Path]:
@@ -199,21 +459,42 @@ def _filter_myworld_items(category_id: str, files: list[Path]) -> list[Path]:
     return sorted(files)[:15]
 
 
-def collect_category_products(category_id: str) -> list[Path]:
+def collect_category_products(category_id: str) -> list[tuple[str, Path]]:
+    ideal = IDEAL_CATEGORY_PRODUCTS.get(category_id)
+    if ideal:
+        out: list[tuple[str, Path]] = []
+        for pid, pkey, rel in ideal:
+            out.append((pid, resolve_ideal_source(pid, pkey, rel)))
+        return out
+
     specs = CATEGORY_PRODUCT_SOURCES.get(category_id, [])
-    collected: list[Path] = []
+    collected: list[tuple[str, Path]] = []
     for pkey, rel in specs:
         folder = resolve_path(pkey, rel)
         if not folder.is_dir():
             continue
         files = list(folder.glob("*.webp"))
-        if category_id in ("colors_shapes", "alphabet", "numbers", "weather") and rel.endswith("items"):
-            collected.extend(_filter_myworld_items(category_id, files))
+        if category_id in ("colors_shapes", "alphabet", "numbers", "weather") and rel.endswith(
+            "items"
+        ):
+            picked = _filter_myworld_items(category_id, files)
         else:
-            collected.extend(sorted(files))
+            picked = sorted(files)
+        collected.extend((p.stem, p) for p in picked)
         if len(collected) >= 15:
             break
     return collected[:15]
+
+
+def prune_stale_category_products(category_id: str, keep_ids: set[str]) -> None:
+    folder = PRODUCT_DIR / category_id
+    if not folder.is_dir():
+        return
+    for path in folder.glob("*.webp"):
+        if "_item" in path.stem:
+            continue
+        if path.stem not in keep_ids:
+            path.unlink(missing_ok=True)
 
 
 def folder_item_specs(
@@ -475,10 +756,12 @@ def main() -> None:
         else:
             missing.append(f"category:{cid}:{src}")
 
+        picked = collect_category_products(cid)
+        prune_stale_category_products(cid, {pid for pid, _ in picked})
+
         product_entries = []
         product_paths: list[str] = []
-        for src_file in collect_category_products(cid):
-            pid = src_file.stem
+        for pid, src_file in picked:
             try:
                 asset = copy_asset(src_file, PRODUCT_DIR / cid / f"{pid}.webp")
                 product_entries.append({"id": pid, "asset": asset})

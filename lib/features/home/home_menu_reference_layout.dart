@@ -351,17 +351,12 @@ abstract final class HomeMenuReferenceLayout {
 
   static const categoryLaneTop = 0.238;
 
-  /// Visual width boost for main-menu category pills (lane is already full width).
-  static const categoryCardWidthScale = 1.20;
-
-  /// Tighter than [contentMarginH] so the carousel band uses more of the screen.
+  /// Slightly tighter than [contentMarginH] — wider lane without overlapping cards.
   static double categoryLaneEdgeInset(Size screen) =>
-      math.max(4.0, contentMarginH(screen) * 0.42);
+      math.max(6.0, contentMarginH(screen) * 0.72);
 
-  static double categorySlideGapFor(Size screen) {
-    final base = (screen.shortestSide * 0.018).clamp(10.0, 20.0);
-    return (base / categoryCardWidthScale).clamp(6.0, 14.0);
-  }
+  static double categorySlideGapFor(Size screen) =>
+      (screen.shortestSide * 0.018).clamp(10.0, 20.0);
 
   /// Top chrome (Mimi, bubble, sign, home) mapped to the reference plate.
   static Rect headerBandRect(Size screen) {
