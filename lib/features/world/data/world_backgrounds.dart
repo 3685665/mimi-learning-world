@@ -134,8 +134,9 @@ abstract final class WorldBackgrounds {
       MarketBackdropKind.start => 0,
       MarketBackdropKind.home => 0.06,
       MarketBackdropKind.aisleGallery => 0.26,
-      MarketBackdropKind.category => 0.3,
-      MarketBackdropKind.gameplay => 0.32,
+      MarketBackdropKind.category ||
+      MarketBackdropKind.gameplay =>
+        0.3,
     };
   }
 
@@ -156,8 +157,9 @@ abstract final class WorldBackgrounds {
       return 0;
     }
     return switch (kind) {
-      MarketBackdropKind.gameplay => 0.24,
-      MarketBackdropKind.category => 0.32,
+      MarketBackdropKind.category ||
+      MarketBackdropKind.gameplay =>
+        0.32,
       MarketBackdropKind.aisleGallery => 0.26,
       _ => 0,
     };
@@ -171,8 +173,9 @@ abstract final class WorldBackgrounds {
       return 1;
     }
     return switch (kind) {
-      MarketBackdropKind.gameplay => 0.88,
-      MarketBackdropKind.category => 0.82,
+      MarketBackdropKind.category ||
+      MarketBackdropKind.gameplay =>
+        0.82,
       MarketBackdropKind.aisleGallery => 0.86,
       _ => 1,
     };
@@ -186,8 +189,9 @@ abstract final class WorldBackgrounds {
       return 0;
     }
     return switch (kind) {
-      MarketBackdropKind.gameplay => 0.2,
-      MarketBackdropKind.category => 0.28,
+      MarketBackdropKind.category ||
+      MarketBackdropKind.gameplay =>
+        0.28,
       MarketBackdropKind.aisleGallery => 0.22,
       _ => 0,
     };

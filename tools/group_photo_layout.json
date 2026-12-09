@@ -1,19 +1,19 @@
 {
   "designWidth": 1024,
   "designHeight": 576,
-  "comment": "Foot anchor (x, y) and max character height in design pixels. Centered group — daily-life class photo, not a side booth.",
+  "comment": "Matches art prompt slot order: back row L→R then front row L→R for unified watercolor group photos.",
   "backRow": [
-    [162, 272, 98],
-    [336, 268, 102],
-    [512, 265, 106],
-    [688, 268, 102],
-    [862, 272, 98]
+    [128, 268, 96],
+    [300, 258, 102],
+    [512, 252, 106],
+    [724, 258, 102],
+    [896, 268, 96]
   ],
   "frontRow": [
-    [162, 448, 128],
-    [336, 452, 132],
-    [512, 455, 136],
-    [688, 452, 132],
-    [862, 448, 128]
+    [168, 448, 126],
+    [356, 455, 134],
+    [512, 458, 140],
+    [668, 455, 134],
+    [856, 448, 126]
   ]
 }

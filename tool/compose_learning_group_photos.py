@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compose unified 1024×576 group-photo JPGs for Learning World habitats.
+"""Legacy collage composer (product PNGs on category JPEG).
 
-Writes:
-  assets/mimi/group_photos/{category}.jpg — interactive stage (characters on scene)
-  assets/mimi/backgrounds/games/{category}/group_photo.jpg — soft backdrop plate
+Prefer unified suluboya paintings from art/learning_group_photo_prompts.jsonl
+→ art/staging → tool/sync_learning_group_photo_assets.py.
+Backdrops: tool/render_group_photo_backdrops.py.
 """
 
 from __future__ import annotations
@@ -88,12 +88,63 @@ def _paper_veil(size: tuple[int, int], alpha: int = 28) -> Image.Image:
     return layer
 
 
+def _paint_order(slot_count: int) -> list[int]:
+    """Back row from wings toward center; front row likewise so focal figures overlap neighbors."""
+    if slot_count <= 5:
+        return list(range(slot_count))
+    back = [0, 4, 1, 3, 2]
+    front = [5, 9, 6, 8, 7]
+    order = [i for i in back + front if i < slot_count]
+    if len(order) < slot_count:
+        order.extend(i for i in range(slot_count) if i not in order)
+    return order
+
+
+def _vignette(size: tuple[int, int], strength: int = 34) -> Image.Image:
+    w, h = size
+    sw, sh = max(w // 4, 1), max(h // 4, 1)
+    small = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    cx, cy = sw / 2, sh * 0.46
+    rx, ry = sw * 0.58, sh * 0.62
+    for y in range(sh):
+        for x in range(sw):
+            nx = (x - cx) / rx
+            ny = (y - cy) / ry
+            t = min(1.0, max(0.0, (nx * nx + ny * ny - 0.52) / 0.55))
+            if t > 0:
+                small.putpixel((x, y), (28, 32, 48, int(strength * t * t)))
+    layer = small.resize((w, h), Image.Resampling.BILINEAR)
+    return layer.filter(ImageFilter.GaussianBlur(radius=3.5))
+
+
+def _group_ground_mark(size: tuple[int, int], slots: list[tuple[int, int, int]]) -> Image.Image:
+    if not slots:
+        return Image.new("RGBA", size, (0, 0, 0, 0))
+    xs = [s[0] for s in slots]
+    ys = [s[1] for s in slots]
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    pad_x = 58
+    cx = (min(xs) + max(xs)) // 2
+    cy = max(ys) + 6
+    rx = (max(xs) - min(xs)) // 2 + pad_x
+    ry = 22
+    for i in range(ry, 0, -1):
+        t = i / ry
+        alpha = int(14 * t)
+        draw.ellipse(
+            (cx - int(rx * t), cy - i, cx + int(rx * t), cy + i),
+            fill=(72, 58, 46, alpha),
+        )
+    return layer
+
+
 def _stage_floor(category: str, size: tuple[int, int]) -> Image.Image:
     w, h = size
     tint = FLOOR_TINT.get(category, (255, 248, 242))
     layer = Image.new("RGBA", size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    y0 = int(h * 0.42)
+    y0 = int(h * 0.38)
     for y in range(y0, h):
         t = (y - y0) / max(h - y0 - 1, 1)
         alpha = int(35 + 95 * t)
@@ -137,7 +188,7 @@ def _paste_character(
 ) -> None:
     if not product.is_file():
         return
-    scale = 0.88 if back_row else 1.0
+    scale = 0.84 if back_row else 1.0
     art_h = int(art_h * scale)
     box_w = int(art_h * 1.05)
     box_h = int(art_h * 1.08)
@@ -153,9 +204,13 @@ def _paste_character(
 def compose_stage(category: str, cast: list[str], slots: list[tuple[int, int, int]], products: dict[str, Path]) -> Image.Image:
     base = _category_backdrop(category).convert("RGBA")
     base = Image.alpha_composite(base, _stage_floor(category, SIZE))
-    for i, (foot_x, foot_y, art_h) in enumerate(slots):
+    active_slots = [slots[i] for i in range(min(len(slots), len(cast)))]
+    base = Image.alpha_composite(base, _group_ground_mark(SIZE, active_slots))
+    paint = _paint_order(min(len(slots), len(cast)))
+    for i in paint:
         if i >= len(cast):
-            break
+            continue
+        foot_x, foot_y, art_h = slots[i]
         prod = products.get(cast[i])
         if prod is None:
             continue
@@ -169,6 +224,7 @@ def compose_stage(category: str, cast: list[str], slots: list[tuple[int, int, in
         )
     warm = Image.new("RGBA", SIZE, (255, 245, 235, 24))
     base = Image.alpha_composite(base, warm)
+    base = Image.alpha_composite(base, _vignette(SIZE))
     base = Image.alpha_composite(base, _paper_veil(SIZE, 20))
     rgb = base.convert("RGB")
     rgb = ImageEnhance.Color(rgb).enhance(1.06)

@@ -8,16 +8,16 @@ abstract final class GroupPhotoLayout {
 
   /// Foot anchor (x, y) and max character height, normalized to the 1024×576 artboard.
   static const slots = <({double x, double y, double height})>[
-    (x: 162 / 1024, y: 272 / 576, height: 98 / 576),
-    (x: 336 / 1024, y: 268 / 576, height: 102 / 576),
-    (x: 512 / 1024, y: 265 / 576, height: 106 / 576),
-    (x: 688 / 1024, y: 268 / 576, height: 102 / 576),
-    (x: 862 / 1024, y: 272 / 576, height: 98 / 576),
-    (x: 162 / 1024, y: 448 / 576, height: 128 / 576),
-    (x: 336 / 1024, y: 452 / 576, height: 132 / 576),
-    (x: 512 / 1024, y: 455 / 576, height: 136 / 576),
-    (x: 688 / 1024, y: 452 / 576, height: 132 / 576),
-    (x: 862 / 1024, y: 448 / 576, height: 128 / 576),
+    (x: 128 / 1024, y: 268 / 576, height: 96 / 576),
+    (x: 300 / 1024, y: 258 / 576, height: 102 / 576),
+    (x: 512 / 1024, y: 252 / 576, height: 106 / 576),
+    (x: 724 / 1024, y: 258 / 576, height: 102 / 576),
+    (x: 896 / 1024, y: 268 / 576, height: 96 / 576),
+    (x: 168 / 1024, y: 448 / 576, height: 126 / 576),
+    (x: 356 / 1024, y: 455 / 576, height: 134 / 576),
+    (x: 512 / 1024, y: 458 / 576, height: 140 / 576),
+    (x: 668 / 1024, y: 455 / 576, height: 134 / 576),
+    (x: 856 / 1024, y: 448 / 576, height: 126 / 576),
   ];
 
   /// Wider/taller than the painted figure — unified watercolors vary in size and pose.
