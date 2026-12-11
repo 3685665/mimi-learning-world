@@ -10,22 +10,24 @@ Upload under **Mağaza girişleri → Varsayılan mağaza girişi**:
 | 7" tablet | `tablet7-*.png` | 1920×1080 |
 | 10" tablet | `tablet10-*.png` | 2560×1440 |
 
-## Screenshot hikâyesi (1 → 10)
+## Screenshot story (1 → 10, ASO order)
 
-| # | Dosya | İçerik |
-|---|--------|--------|
-| 1 | `promo-01-hero` | 15 konu · 5 oyun · çok dil |
-| 2 | `promo-02-five-games` | Keşfet, Dinle, Eşleştir, Boya, Yapboz |
-| 3 | `promo-03-park` | Hayvanlar |
-| 4 | `promo-04-play` | Yemek |
-| 5 | `promo-05-kitchen` | Duygular |
-| 6 | `promo-06-town` | Taşıtlar |
-| 7 | `promo-07-home` | Ev |
-| 8 | `promo-08-school` | ABC & sayılar |
-| 9 | `promo-09-wonder` | Hava & meslekler |
-| 10 | `promo-10-trust` | Offline, reklamsız, ebeveyn kapısı |
+Export order is defined in `make_screenshots.py` (see `ASO_SCREENSHOT_PLAYBOOK.md`).
 
-**Google Play telefon limiti: 8 görsel.** Önerilen set: **1, 2, 3, 4, 5, 7, 8, 10**.
+| # | Source art | Message |
+|---|------------|---------|
+| 1 | `promo-01-hero` | Hero · 15 topics · 14 games |
+| 2 | `promo-04-play` | Core gameplay · tap & match |
+| 3 | `promo-02-five-games` | 14 game modes |
+| 4 | `promo-08-school` | ABC & numbers |
+| 5 | `promo-03-park` | Animals & skills |
+| 6 | `promo-05-kitchen` | Feelings |
+| 7 | `promo-07-home` | Home exploration |
+| 8 | `promo-06-town` | Vehicles |
+| 9 | `promo-09-wonder` | Weather & jobs |
+| 10 | `promo-10-trust` | Trust & safety |
+
+**Google Play phone max: 8 images.** Recommended: **1, 2, 3, 4, 5, 7, 8, 10**.
 
 Kaynak JPG: `promo-art/promo-*.jpg` — değiştirdikten sonra:
 

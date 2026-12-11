@@ -32,21 +32,34 @@ ROOT = root.parents[1]
 FONT_SEMI = ROOT / "assets/fonts/Fredoka-SemiBold.ttf"
 ICON = root / "icon-512.png"
 
-PROMO_NAMES = tuple(f"promo-{i:02d}-" + slug for i, slug in enumerate(
-    (
-        "hero",
-        "five-games",
-        "park",
-        "play",
-        "kitchen",
-        "town",
-        "home",
-        "school",
-        "wonder",
-        "trust",
-    ),
-    start=1,
-))
+# Export order = ASO story (see ASO_SCREENSHOT_PLAYBOOK.md). Slugs map to promo-XX files on disk.
+_ASO_EXPORT_SLUGS = (
+    "hero",  # 1 value
+    "play",  # 2 core gameplay (promo-04-play.jpg)
+    "five-games",  # 3 variety
+    "school",  # 4 learning
+    "park",  # 5 skills
+    "kitchen",  # 6 interactive (promo-05-kitchen.jpg)
+    "home",  # 7 exploration
+    "town",  # 8 depth
+    "wonder",  # 9 more
+    "trust",  # 10 trust
+)
+
+_PROMO_STEM_BY_SLUG = {
+    "hero": "promo-01-hero",
+    "five-games": "promo-02-five-games",
+    "park": "promo-03-park",
+    "play": "promo-04-play",
+    "kitchen": "promo-05-kitchen",
+    "town": "promo-06-town",
+    "home": "promo-07-home",
+    "school": "promo-08-school",
+    "wonder": "promo-09-wonder",
+    "trust": "promo-10-trust",
+}
+
+PROMO_NAMES = tuple(_PROMO_STEM_BY_SLUG[slug] for slug in _ASO_EXPORT_SLUGS)
 
 
 def _font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
